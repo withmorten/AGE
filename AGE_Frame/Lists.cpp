@@ -2870,6 +2870,7 @@ void AGE_Frame::FillListsBasedOnGameVersion()
         soundfile_filters.Add("Icon Set");
     }
     soundfile_filters.Sort();
+    RemoveUnusedFilters();
 
     for (size_t loop = 0; loop < 2; ++loop)
     {

@@ -1164,6 +1164,8 @@ void AGE_Frame::OnGameVersionChange()
         Techs_Repeatable_Holder->Show(emerge);
     }
 
+    HideUnusedFields();
+
     //  Every data area should be layouted.
     Civs_Main->Layout();
     Units_Main->Layout();

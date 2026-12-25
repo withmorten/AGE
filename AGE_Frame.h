@@ -156,6 +156,8 @@ private:
     void FillListsBasedOnGameVersion();
     void LoadLists();
     void OnGameVersionChange();
+    void HideUnusedFields();
+    void RemoveUnusedFilters();
     void OnSave(wxCommandEvent &event);
     void OnMenuOption(wxCommandEvent &event);
     void OnAnimationMenuOption(wxCommandEvent &event);
