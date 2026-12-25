@@ -1242,7 +1242,7 @@ void AGE_Frame::CreateTerrainControls()
     Terrains_UsedCount->Bind(wxEVT_KILL_FOCUS, &AGE_Frame::OnTerrainCountChange, this);
     Terrains_UsedCount->Bind(wxEVT_TEXT_ENTER, [this](wxCommandEvent &)
     {
-        TabBar_Main->ChangeSelection(10);
+        TabBar_Main->ChangeSelection(TabBar_Main->FindPage(Tab_TerrainRestrictions));
         TerRestrict_Terrains_Search->SetFocus();
     });
     Terrains_OverlayMaskName_Browse->Bind(wxEVT_BUTTON, [this](wxCommandEvent &event)
