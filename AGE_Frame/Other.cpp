@@ -1988,7 +1988,7 @@ void AGE_Frame::OnMenuOption(wxCommandEvent &event)
             slp_csv.Clear();
             obj_csv.Clear();
 
-            slp_csv.AddLine("SLP,PicFilename,Name,NumFrames,NumFacets,AnimDuration,ReplayDelay");
+            slp_csv.AddLine("SLP,PicFilename,Name,NumFrames,NumFacets,FrameDuration,ReplayDelay");
             for (size_t sprite = 0; sprite < dataset->Graphics.size(); ++sprite)
             {
                 if (dataset->GraphicPointers[sprite])
@@ -1996,7 +1996,7 @@ void AGE_Frame::OnMenuOption(wxCommandEvent &event)
                     slp_csv.AddLine(std::format("{},{},{},{},{},{},{}", dataset->Graphics[sprite].SLP,
                         dataset->Graphics[sprite].FileName, dataset->Graphics[sprite].Name,
                         dataset->Graphics[sprite].FrameCount, dataset->Graphics[sprite].AngleCount,
-                        dataset->Graphics[sprite].AnimationDuration, dataset->Graphics[sprite].ReplayDelay));
+                        dataset->Graphics[sprite].FrameDuration, dataset->Graphics[sprite].ReplayDelay));
                 }
             }
 

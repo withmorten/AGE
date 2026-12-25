@@ -190,11 +190,11 @@ void AGE_Frame::PrepGraphicSearch()
                 return "SM " + FormatFloat(graphic_ptr->SpeedMultiplier);
             });
         }
-        else if (label.compare("Animation Duration") == 0)
+        else if (label.compare("Frame Duration") == 0)
         {
             GraphicFilterFunctions.push_back([this](genie::Graphic *graphic_ptr)
             {
-                return "AD " + FormatFloat(graphic_ptr->AnimationDuration);
+                return "FD " + FormatFloat(graphic_ptr->FrameDuration);
             });
         }
         else if (label.compare("Replay Delay") == 0)
@@ -329,7 +329,7 @@ void AGE_Frame::OnGraphicSelect(wxCommandEvent &event)
         Graphics_FrameCount->prepend(&GraphicPointer->FrameCount);
         Graphics_AngleCount->prepend(&GraphicPointer->AngleCount);
         Graphics_SpeedMultiplier->prepend(&GraphicPointer->SpeedMultiplier);
-        Graphics_FrameDuration->prepend(&GraphicPointer->AnimationDuration);
+        Graphics_FrameDuration->prepend(&GraphicPointer->FrameDuration);
         Graphics_ReplayDelay->prepend(&GraphicPointer->ReplayDelay);
         Graphics_SequenceType->prepend(&GraphicPointer->SequenceType);
         Graphics_ID->prepend(&GraphicPointer->ID);
@@ -926,7 +926,7 @@ void AGE_Frame::HandleLastFrame(const uint16_t angles, bool framesleft, unsigned
 
 int AGE_Frame::ShouldAnimate(AGE_SLP &graphic, bool &framesleft)
 {
-    int fpms = graphic.fpa ? dataset->Graphics[graphic.datID].AnimationDuration / graphic.fpa * 1000 : 0;
+    int fpms = graphic.fpa ? dataset->Graphics[graphic.datID].FrameDuration * 1000 : 0;
     if ((graphic.frames > 1 && fpms == 0) || graphic.fpa == 1)
     {
         fpms = 700;
@@ -1494,9 +1494,9 @@ void AGE_Frame::CreateGraphicsControls()
     Graphics_FrameCount_Text = new SolidText(Graphics_Scroller, " Frames per Angle");
     Graphics_FrameCount = new NumberControl(CShort, Graphics_Scroller, this, &uiGroupGraphic, false);
     Graphics_FrameDuration_Holder = new wxBoxSizer(wxVERTICAL);
-    Graphics_FrameDuration_Text = new SolidText(Graphics_Scroller, " Anim Duration *");
+    Graphics_FrameDuration_Text = new SolidText(Graphics_Scroller, " Frame Duration *");
     Graphics_FrameDuration = new NumberControl(CFloat, Graphics_Scroller, this, &uiGroupGraphic, false);
-    Graphics_FrameDuration->SetToolTip("How long the frames are displayed in seconds");
+    Graphics_FrameDuration->SetToolTip("How long each frame is displayed in seconds");
     Graphics_SequenceType_Holder = new wxBoxSizer(wxVERTICAL);
     Graphics_SequenceType_Text = new SolidText(Graphics_Scroller, " Sequence Type *");
     Graphics_SequenceType = new NumberControl(CUByte, Graphics_Scroller, this, &uiGroupGraphic);

@@ -2838,7 +2838,7 @@ void AGE_Frame::FillListsBasedOnGameVersion()
     graphic_filters.Add("Frames per Angle");
     graphic_filters.Add("Angle Count");
     graphic_filters.Add("New Speed");
-    graphic_filters.Add("Animation Duration");
+    graphic_filters.Add("Frame Duration");
     graphic_filters.Add("Replay Delay");
     graphic_filters.Add("Sequence Type");
     graphic_filters.Add("Mirroring Mode");
