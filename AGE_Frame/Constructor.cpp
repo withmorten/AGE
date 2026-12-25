@@ -48,7 +48,7 @@ AGE_Frame::AGE_Frame(const wxString &title, short window, wxString aP) :
     {
         int temp;
 
-        wxConfig Config("", "", std::format("AGE2\\ConfigWindow{}", window + 1), "",
+        wxConfig Config("", "", std::format("AGE2MW\\ConfigWindow{}", window + 1), "",
             wxCONFIG_USE_LOCAL_FILE | wxCONFIG_USE_RELATIVE_PATH);
         Config.Read("/EditorVersion", &EditorVersionString, AboutDialog::AGE_VER);
         if (EditorVersionString >= AboutDialog::AGE_VER)

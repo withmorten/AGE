@@ -111,7 +111,7 @@ void AGE_Frame::OnOpen(wxCommandEvent &)
 
         int RecentItems, RecentVersion;
         {
-            wxConfig RecentOpen("", "", "AGE2\\RecentOpen", "", wxCONFIG_USE_LOCAL_FILE | wxCONFIG_USE_RELATIVE_PATH);
+            wxConfig RecentOpen("", "", "AGE2MW\\RecentOpen", "", wxCONFIG_USE_LOCAL_FILE | wxCONFIG_USE_RELATIVE_PATH);
             RecentOpen.Read("Recent/Items", &RecentItems, 0);
             RecentOpen.Read("Recent/Version", &RecentVersion, 1);
             RecentItems = std::min(30, RecentItems);
@@ -280,7 +280,7 @@ void AGE_Frame::OnOpen(wxCommandEvent &)
         ++popUp.loadedFileId;
 
         {
-            wxConfig Config("", "", std::format("AGE2\\ConfigWindow{}", window_num + 1), "",
+            wxConfig Config("", "", std::format("AGE2MW\\ConfigWindow{}", window_num + 1), "",
                 wxCONFIG_USE_LOCAL_FILE | wxCONFIG_USE_RELATIVE_PATH);
             Config.Write("DefaultFiles/DriveLetter", DriveLetter);
             Config.Write("DefaultFiles/CustomFolder", CustomFolder);
@@ -340,7 +340,7 @@ void AGE_Frame::OnOpen(wxCommandEvent &)
         latest.Add(PathPlayerColorPalette);
         latest.Add(PathCustomNames);
         int items = produceRecentValues(latest, OpenBox.RecentValues);
-        wxConfig RecentOpen("", "", "AGE2\\RecentOpen", "", wxCONFIG_USE_LOCAL_FILE | wxCONFIG_USE_RELATIVE_PATH);
+        wxConfig RecentOpen("", "", "AGE2MW\\RecentOpen", "", wxCONFIG_USE_LOCAL_FILE | wxCONFIG_USE_RELATIVE_PATH);
         RecentOpen.Write("Recent/Items", items);
         RecentOpen.Write("Recent/Version", 5);
         for (int i = 0; i < items; ++i)
@@ -1206,7 +1206,7 @@ void AGE_Frame::OnSave(wxCommandEvent &)
 
     int RecentItems, RecentVersion;
     {
-        wxConfig RecentSave("", "", "AGE2\\RecentSave", "", wxCONFIG_USE_LOCAL_FILE | wxCONFIG_USE_RELATIVE_PATH);
+        wxConfig RecentSave("", "", "AGE2MW\\RecentSave", "", wxCONFIG_USE_LOCAL_FILE | wxCONFIG_USE_RELATIVE_PATH);
         RecentSave.Read("Recent/Items", &RecentItems, 0);
         RecentSave.Read("Recent/Version", &RecentVersion, 1);
         RecentItems = std::min(30, RecentItems);
@@ -1326,7 +1326,7 @@ void AGE_Frame::OnSave(wxCommandEvent &)
     }
 
     {
-        wxConfig Config("", "", std::format("AGE2\\ConfigWindow{}", window_num + 1), "",
+        wxConfig Config("", "", std::format("AGE2MW\\ConfigWindow{}", window_num + 1), "",
             wxCONFIG_USE_LOCAL_FILE | wxCONFIG_USE_RELATIVE_PATH);
         Config.Write("DefaultFiles/SyncSaveWithOpen", SyncSaveWithOpen);
         Config.Write("DefaultFiles/SaveVersion", SaveGameVersion);
@@ -1361,7 +1361,7 @@ void AGE_Frame::OnSave(wxCommandEvent &)
         latest.Add(SaveLangX1FileName);
         latest.Add(SaveLangX1P1FileName);
         RecentItems = produceRecentValues(latest, SaveBox.RecentValues);
-        wxConfig RecentSave("", "", "AGE2\\RecentSave", "", wxCONFIG_USE_LOCAL_FILE | wxCONFIG_USE_RELATIVE_PATH);
+        wxConfig RecentSave("", "", "AGE2MW\\RecentSave", "", wxCONFIG_USE_LOCAL_FILE | wxCONFIG_USE_RELATIVE_PATH);
         RecentSave.Write("Recent/Items", RecentItems);
         RecentSave.Write("Recent/Version", 4);
         for (int i = 0; i < RecentItems; ++i)
@@ -2392,7 +2392,7 @@ wxString AGE_Frame::CurrentTime()
 void AGE_Frame::OnExit(wxCloseEvent &event)
 {
     {
-        wxConfig Config("", "", std::format("AGE2\\ConfigWindow{}", window_num + 1), "",
+        wxConfig Config("", "", std::format("AGE2MW\\ConfigWindow{}", window_num + 1), "",
             wxCONFIG_USE_LOCAL_FILE | wxCONFIG_USE_RELATIVE_PATH);
         Config.Write("DefaultFiles/AutoBackups", AutoBackups);
         Config.Write("Interaction/PromptForFilesOnOpen", PromptForFilesOnOpen);
