@@ -432,6 +432,11 @@ void AGE_Frame::OnOpen(wxCommandEvent &)
             LoadTXT(LangX1P1FileName);
         }
     }
+    else if (LangFileName.size() && 'i' == LangFileName[LangFileName.size() - 1])
+    {
+        UseTXT = true;
+        LoadINI(LangFileName);
+    }
     else
     {
         UseTXT = false;
@@ -2222,6 +2227,25 @@ void AGE_Frame::LoadTXT(const wxString &filename)
                 ReplaceAll(LangTxt[ID], "\\\\", "\\");
                 ReplaceAll(LangTxt[ID], "\\\"", "\"");
             }
+        }
+    }
+}
+
+// Reads the language.ini format, which has a line like 1004=Some\ntext for each string.
+void AGE_Frame::LoadINI(const wxString &filename)
+{
+    std::string line(filename);
+    std::ifstream infile(line);
+    while (getline(infile, line))
+    {
+        size_t split = line.find('=');
+        size_t ID;
+        // Lines that don't start with a number are comments.
+        if (split != std::string::npos && TryParse(line.substr(0, line.find_first_of(" \t=")), ID))
+        {
+            LangTxt[ID] = line.substr(split + 1);
+            ReplaceAll(LangTxt[ID], "\\r", "");
+            ReplaceAll(LangTxt[ID], "\\n", "\r\n");
         }
     }
 }

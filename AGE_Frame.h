@@ -986,6 +986,7 @@ private:
     //void WriteTranslatedText(int ID, wxString Name);
     bool exportFrame = false;
     void LoadTXT(const wxString &filename);
+    void LoadINI(const wxString &filename);
     bool LoadSLP(AGE_SLP *);
     void FrameToBitmap(AGE_SLP *, bool = false);
     void BitmapToSLP(AGE_SLP *);

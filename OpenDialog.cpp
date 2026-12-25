@@ -14,9 +14,9 @@ OpenDialog::OpenDialog(wxWindow *parent, const wxFont &font) : OpenSaveDialog(pa
     Path_RawDecompress = new wxFilePickerCtrl(this, wxID_ANY, "", "Select a file", "Compressed genie file|*",
         wxDefaultPosition, wxDefaultSize, wxFLP_OPEN | wxFLP_USE_TEXTCTRL | wxFLP_FILE_MUST_EXIST);
 
-    Path_LangFileLocation =
-        new wxFilePickerCtrl(this, wxID_ANY, "", "Select a file", "DLL or text (*.dll, *.txt)|*.dll;*.txt",
-            wxDefaultPosition, wxDefaultSize, wxFLP_OPEN | wxFLP_USE_TEXTCTRL | wxFLP_FILE_MUST_EXIST);
+    Path_LangFileLocation = new wxFilePickerCtrl(this, wxID_ANY, "", "Select a file",
+        "DLL, text or ini (*.dll, *.txt, *.ini)|*.dll;*.txt;*.ini", wxDefaultPosition, wxDefaultSize,
+        wxFLP_OPEN | wxFLP_USE_TEXTCTRL | wxFLP_FILE_MUST_EXIST);
     Path_LangX1FileLocation =
         new wxFilePickerCtrl(this, wxID_ANY, "", "Select a file", "DLL or text (*.dll, *.txt)|*.dll;*.txt",
             wxDefaultPosition, wxDefaultSize, wxFLP_OPEN | wxFLP_USE_TEXTCTRL | wxFLP_FILE_MUST_EXIST);

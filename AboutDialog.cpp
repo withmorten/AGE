@@ -30,7 +30,8 @@ AboutDialog::AboutDialog(wxWindow *parent, const wxFont &font) :
         "\nScenario_t_c - GeniEd 2 source code\nAlexandra \"Taichi San\", DarkRain654 - data file research"
         "\nDiGiT, JustTesting1234, AOHH - genie file structure\nCysion, Kris, Sarthos - important help"
         "\nTevious - SMX support\nGrenadier (RvA) - terrain patch\nwithmorten - UserPatch effect support"
-        "\nBF_Tanks - some help\nDonnieboy, Sarn, chab - tooltip texts\ngagman - new icon");
+        "\ngoto-bus-stop - language.ini support\nBF_Tanks - some help\nDonnieboy, Sarn, chab - tooltip texts\ngagman - "
+        "new icon");
     SolidText *LibCredits = new SolidText(this,
         "Libraries used:"
         "\nwxWidgets - wxWindows Library Licence, Version 3.1, 2005"
