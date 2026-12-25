@@ -6,3 +6,5 @@ enc_temp_folder/
 *.ini
 *.user
 gulog.txt
+msvc/bin
+msvc/build
