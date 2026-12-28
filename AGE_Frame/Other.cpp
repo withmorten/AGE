@@ -119,7 +119,7 @@ void AGE_Frame::OnOpen(wxCommandEvent &)
             for (int i = 0; i < RecentItems; ++i)
             {
                 OpenBox.RecentValues[i].Alloc(13);
-                wxString temp, entry = "Recent" + std::format("%04d", i + 1);
+                wxString temp, entry = "Recent" + std::format("{:04}", i + 1);
                 RecentOpen.Read(entry + "/DatVersion", &temp, "-1");
                 if (RecentVersion < 2 && wxAtoi(temp) > EV_TC)
                 {
@@ -345,7 +345,7 @@ void AGE_Frame::OnOpen(wxCommandEvent &)
         RecentOpen.Write("Recent/Version", 5);
         for (int i = 0; i < items; ++i)
         {
-            wxString entry = "Recent" + std::format("%04d", i + 1);
+            wxString entry = "Recent" + std::format("{:04}", i + 1);
             RecentOpen.Write(entry + "/DatVersion", OpenBox.RecentValues[i][0]);
             RecentOpen.Write(entry + "/DatPath", OpenBox.RecentValues[i][1]);
             RecentOpen.Write(entry + "/Lang", OpenBox.RecentValues[i][2]);
@@ -1214,7 +1214,7 @@ void AGE_Frame::OnSave(wxCommandEvent &)
         for (int i = 0; i < RecentItems; ++i)
         {
             SaveBox.RecentValues[i].Alloc(5);
-            wxString temp, entry = "Recent" + std::format("%04d", i + 1);
+            wxString temp, entry = "Recent" + std::format("{:04}", i + 1);
             RecentSave.Read(entry + "/DatVersion", &temp, "-1");
             if (RecentVersion < 2 && wxAtoi(temp) > EV_TC)
             {
@@ -1366,7 +1366,7 @@ void AGE_Frame::OnSave(wxCommandEvent &)
         RecentSave.Write("Recent/Version", 4);
         for (int i = 0; i < RecentItems; ++i)
         {
-            wxString entry = "Recent" + std::format("%04d", i + 1);
+            wxString entry = "Recent" + std::format("{:04}", i + 1);
             RecentSave.Write(entry + "/DatVersion", SaveBox.RecentValues[i][0]);
             RecentSave.Write(entry + "/DatPath", SaveBox.RecentValues[i][1]);
             RecentSave.Write(entry + "/Lang", SaveBox.RecentValues[i][2]);
