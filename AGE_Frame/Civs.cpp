@@ -10,8 +10,8 @@ void AGE_Frame::OnCivsSearch(wxCommandEvent &event)
 std::string AGE_Frame::GetCivName(int index) const
 {
     return std::format("{} ({})",
-        (GenieVersion < genie::GV_SWGB ? dataset->Civs[index].Name : dataset->Civs[index].Name2),
-        dataset->Civs[index].IconSet);
+        (GenieVersion < genie::GV_SWGB ? dataset->master_players[index].name : dataset->master_players[index].Name2),
+        dataset->master_players[index].culture);
 }
 
 void AGE_Frame::ListCivs(bool all)
@@ -30,12 +30,12 @@ void AGE_Frame::InitCivs(bool all)
     {
         civ_names.Clear();
         civ_names_only.Clear();
-        civ_names.Alloc(1 + dataset->Civs.size());
-        civ_names_only.Alloc(dataset->Civs.size());
+        civ_names.Alloc(1 + dataset->master_players.size());
+        civ_names_only.Alloc(dataset->master_players.size());
         civ_names.Add("-1 - Any");
     }
 
-    for (size_t loop = 0; loop < dataset->Civs.size(); ++loop)
+    for (size_t loop = 0; loop < dataset->master_players.size(); ++loop)
     {
         std::string Name = std::format("{} - {}", FormatInt(loop), GetCivName(loop));
         if (SearchMatches(Name))
@@ -72,19 +72,19 @@ void AGE_Frame::OnCivSelect(wxCommandEvent &event)
         box->clear();
     }
 
-    genie::Civ *CivPointer;
+    genie::RGE_Master_Player *CivPointer;
     for (size_t sel = selections; sel-- > 0;)
     {
-        CivPointer = &dataset->Civs[CivIDs[sel]];
+        CivPointer = &dataset->master_players[CivIDs[sel]];
 
-        Civs_One->prepend(&CivPointer->PlayerType);
-        Civs_Name[0]->prepend(&CivPointer->Name);
+        Civs_One->prepend(&CivPointer->type);
+        Civs_Name[0]->prepend(&CivPointer->name);
         if (GenieVersion >= genie::GV_MIK)
         {
-            Civs_TechTree->prepend(&CivPointer->TechTreeID);
+            Civs_TechTree->prepend(&CivPointer->tribe_effect);
             if (GenieVersion >= genie::GV_AoKB)
             {
-                Civs_TeamBonus->prepend(&CivPointer->TeamBonusID);
+                Civs_TeamBonus->prepend(&CivPointer->team_effect);
                 if (GenieVersion >= genie::GV_SWGB)
                 {
                     Civs_Name[1]->prepend(&CivPointer->Name2);
@@ -95,7 +95,7 @@ void AGE_Frame::OnCivSelect(wxCommandEvent &event)
                 }
             }
         }
-        Civs_GraphicSet->prepend(&CivPointer->IconSet);
+        Civs_GraphicSet->prepend(&CivPointer->culture);
     }
     SetStatusText(
         std::format("Selections: {}    Selected civilization: {}", selections, selections > 0 ? CivIDs.front() : -1),
@@ -116,16 +116,16 @@ void AGE_Frame::OnCivsAdd(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    genie::Civ Temp;
+    genie::RGE_Master_Player Temp;
     Temp.setGameVersion(GenieVersion);
-    if (dataset->Civs.size() > 0)
+    if (dataset->master_players.size() > 0)
     {
-        short FillingCiv = (dataset->Civs.size() > 1) ? 1 : 0;
-        Temp.Resources = dataset->Civs[FillingCiv].Resources;
-        Temp.UnitPointers = dataset->Civs[FillingCiv].UnitPointers;
-        Temp.Units = dataset->Civs[FillingCiv].Units;
+        short FillingCiv = (dataset->master_players.size() > 1) ? 1 : 0;
+        Temp.attributes = dataset->master_players[FillingCiv].attributes;
+        Temp.UnitPointers = dataset->master_players[FillingCiv].UnitPointers;
+        Temp.master_objects = dataset->master_players[FillingCiv].master_objects;
     }
-    dataset->Civs.push_back(Temp);
+    dataset->master_players.push_back(Temp);
     How2List = ListMode::ADD;
     OnCivCountChange();
     ListUnits(UnitCivID, false);
@@ -140,16 +140,16 @@ void AGE_Frame::OnCivsInsert(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    genie::Civ Temp;
+    genie::RGE_Master_Player Temp;
     Temp.setGameVersion(GenieVersion);
-    if (dataset->Civs.size() > 0)
+    if (dataset->master_players.size() > 0)
     {
-        short FillingCiv = (dataset->Civs.size() > 1) ? 1 : 0;
-        Temp.Resources = dataset->Civs[FillingCiv].Resources;
-        Temp.UnitPointers = dataset->Civs[FillingCiv].UnitPointers;
-        Temp.Units = dataset->Civs[FillingCiv].Units;
+        short FillingCiv = (dataset->master_players.size() > 1) ? 1 : 0;
+        Temp.attributes = dataset->master_players[FillingCiv].attributes;
+        Temp.UnitPointers = dataset->master_players[FillingCiv].UnitPointers;
+        Temp.master_objects = dataset->master_players[FillingCiv].master_objects;
     }
-    dataset->Civs.insert(dataset->Civs.begin() + CivIDs.front(), Temp);
+    dataset->master_players.insert(dataset->master_players.begin() + CivIDs.front(), Temp);
     OnCivCountChange();
     How2List = ListMode::INSNEW;
     ListUnits(UnitCivID, false);
@@ -164,7 +164,7 @@ void AGE_Frame::OnCivsDelete(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    DeleteFromList(dataset->Civs, CivIDs);
+    DeleteFromList(dataset->master_players, CivIDs);
     OnCivCountChange();
     ListUnits(0, false);
 }
@@ -178,7 +178,7 @@ void AGE_Frame::OnCivsCopy(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    CopyFromList(dataset->Civs, CivIDs, copies.Civ);
+    CopyFromList(dataset->master_players, CivIDs, copies.Civ);
     Civs_Civs_ListV->SetFocus();
 }
 
@@ -191,7 +191,7 @@ void AGE_Frame::OnCivsPaste(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    PasteToList(dataset->Civs, CivIDs, copies.Civ);
+    PasteToList(dataset->master_players, CivIDs, copies.Civ);
     OnCivCountChange();
     ListUnits(UnitCivID, false);
 }
@@ -205,14 +205,14 @@ void AGE_Frame::OnCivsPasteInsert(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    PasteInsertToList(dataset->Civs, CivIDs.front(), copies.Civ);
+    PasteInsertToList(dataset->master_players, CivIDs.front(), copies.Civ);
     OnCivCountChange();
     ListUnits(UnitCivID, false);
 }
 
 void AGE_Frame::OnCivCountChange()
 {
-    size_t CivCount = dataset->Civs.size();
+    size_t CivCount = dataset->master_players.size();
     //  Unit copying fixes.
     //  This messes copying if more than one window is opened!
     //  copies.Dat.Civs.resize(CivCount);
@@ -240,13 +240,13 @@ void AGE_Frame::OnCivCountChange()
     {
         if (GenieVersion < genie::GV_SWGB)
         {
-            Units_CivBoxes[loop]->SetLabel(dataset->Civs[loop].Name.substr(0, 2));
-            Units_CivBoxes[loop]->SetToolTip(dataset->Civs[loop].Name);
+            Units_CivBoxes[loop]->SetLabel(dataset->master_players[loop].name.substr(0, 2));
+            Units_CivBoxes[loop]->SetToolTip(dataset->master_players[loop].name);
         }
         else
         {
-            Units_CivBoxes[loop]->SetLabel(dataset->Civs[loop].Name2.substr(0, 2));
-            Units_CivBoxes[loop]->SetToolTip(dataset->Civs[loop].Name2);
+            Units_CivBoxes[loop]->SetLabel(dataset->master_players[loop].Name2.substr(0, 2));
+            Units_CivBoxes[loop]->SetToolTip(dataset->master_players[loop].Name2);
         }
     }
     ListCivs();
@@ -277,16 +277,16 @@ void AGE_Frame::ListResources(bool all)
     if (all)
     {
         resource_names.Clear();
-        resource_names.Alloc(1 + dataset->Civs.front().Resources.size());
+        resource_names.Alloc(1 + dataset->master_players.front().attributes.size());
         resource_names.Add("-1 - None");
     }
 
     if (!CivIDs.empty())
     {
-        for (size_t loop = 0; loop < dataset->Civs[CivIDs.front()].Resources.size(); ++loop)
+        for (size_t loop = 0; loop < dataset->master_players[CivIDs.front()].attributes.size(); ++loop)
         {
             std::string Name = std::format("{} - Value: {} - {}", FormatInt(loop),
-                FormatFloat(dataset->Civs[CivIDs.front()].Resources[loop]), GetResourceName(loop));
+                FormatFloat(dataset->master_players[CivIDs.front()].attributes[loop]), GetResourceName(loop));
             if (SearchMatches(Name))
             {
                 Civs_Resources_ListV->names.Add(Name);
@@ -324,7 +324,7 @@ void AGE_Frame::OnResourceSelect(wxCommandEvent &event)
     float *CivResourcePointer;
     for (size_t loop = selections; loop-- > 0;)
     {
-        CivResourcePointer = &dataset->Civs[CivIDs.front()].Resources[ResourceIDs[loop]];
+        CivResourcePointer = &dataset->master_players[CivIDs.front()].attributes[ResourceIDs[loop]];
         Civs_ResourceValue->prepend(CivResourcePointer);
     }
 
@@ -340,9 +340,9 @@ void AGE_Frame::OnResourcesAdd(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    for (size_t loop = 0; loop < dataset->Civs.size(); ++loop)
+    for (size_t loop = 0; loop < dataset->master_players.size(); ++loop)
     {
-        dataset->Civs[loop].Resources.push_back(0);
+        dataset->master_players[loop].attributes.push_back(0);
     }
     How2List = ListMode::ADD;
     ListResources();
@@ -357,9 +357,9 @@ void AGE_Frame::OnResourcesInsert(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    for (size_t loop = 0; loop < dataset->Civs.size(); ++loop)
+    for (size_t loop = 0; loop < dataset->master_players.size(); ++loop)
     {
-        dataset->Civs[loop].Resources.insert(dataset->Civs[loop].Resources.begin() + ResourceIDs.front(), 0);
+        dataset->master_players[loop].attributes.insert(dataset->master_players[loop].attributes.begin() + ResourceIDs.front(), 0);
     }
     How2List = ListMode::INSNEW;
     ListResources();
@@ -374,9 +374,9 @@ void AGE_Frame::OnResourcesDelete(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    for (size_t loop2 = 0; loop2 < dataset->Civs.size(); ++loop2)
+    for (size_t loop2 = 0; loop2 < dataset->master_players.size(); ++loop2)
     {
-        DeleteFromList(dataset->Civs[loop2].Resources, ResourceIDs);
+        DeleteFromList(dataset->master_players[loop2].attributes, ResourceIDs);
     }
     ListResources();
 }
@@ -390,7 +390,7 @@ void AGE_Frame::OnResourcesCopy(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    CopyFromList(dataset->Civs[CivIDs.front()].Resources, ResourceIDs, copies.Resource);
+    CopyFromList(dataset->master_players[CivIDs.front()].attributes, ResourceIDs, copies.Resource);
     Civs_Resources_ListV->SetFocus();
 }
 
@@ -403,7 +403,7 @@ void AGE_Frame::OnResourcesPaste(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    PasteToList(dataset->Civs[CivIDs.front()].Resources, ResourceIDs, copies.Resource, false);
+    PasteToList(dataset->master_players[CivIDs.front()].attributes, ResourceIDs, copies.Resource, false);
     ListResources();
 }
 
@@ -416,7 +416,7 @@ void AGE_Frame::OnResourcesPasteInsert(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    PasteInsertToList(dataset->Civs[CivIDs.front()].Resources, ResourceIDs.front(), copies.Resource);
+    PasteInsertToList(dataset->master_players[CivIDs.front()].attributes, ResourceIDs.front(), copies.Resource);
     ListResources();
 }
 
@@ -431,10 +431,10 @@ void AGE_Frame::OnResourcesCopyToAll(wxCommandEvent &event)
     wxBusyCursor WaitCursor;
     for (size_t loop = 0; loop < selections; ++loop)
     {
-        float Copy = dataset->Civs[CivIDs.front()].Resources[ResourceIDs[loop]];
-        for (size_t loop2 = 0; loop2 < dataset->Civs.size(); ++loop2)
+        float Copy = dataset->master_players[CivIDs.front()].attributes[ResourceIDs[loop]];
+        for (size_t loop2 = 0; loop2 < dataset->master_players.size(); ++loop2)
         {
-            dataset->Civs[loop2].Resources[ResourceIDs[loop]] = Copy;
+            dataset->master_players[loop2].attributes[ResourceIDs[loop]] = Copy;
         }
     }
 }
@@ -445,7 +445,7 @@ void AGE_Frame::CreateCivControls()
     Civs_Civs_Buttons = new wxGridSizer(3, 0, 0);
     Tab_Civs = new ATabPage(TabBar_Main);
 
-    Civs_Civs = new wxStaticBoxSizer(wxVERTICAL, Tab_Civs, "Civilizations");
+    Civs_Civs = new wxStaticBoxSizer(wxVERTICAL, Tab_Civs, "Master Players");
     Civs_Civs_Search = new wxTextCtrl(Tab_Civs, wxID_ANY);
     Civs_Civs_Search_R = new wxTextCtrl(Tab_Civs, wxID_ANY);
     Civs_Civs_ListV = new ProperList(Tab_Civs, ASize(200, 100));
@@ -464,7 +464,7 @@ void AGE_Frame::CreateCivControls()
     Civs_DataGrid2 = new wxBoxSizer(wxHORIZONTAL);
     Civs_DataGrid3 = new wxGridSizer(2, 0, 0);
     Civs_Name_Holder[0] = new wxBoxSizer(wxVERTICAL);
-    Civs_Name_Text[0] = new SolidText(Tab_Civs, " Internal Name");
+    Civs_Name_Text[0] = new SolidText(Tab_Civs, " Name");
     Civs_Name[0] = new StringControl(Tab_Civs, this, &uiGroupCiv, 20, false);
     Civs_Name_Holder[1] = new wxBoxSizer(wxVERTICAL);
     Civs_Name_Text[1] = new SolidText(Tab_Civs, " Internal Name 2");
@@ -474,18 +474,18 @@ void AGE_Frame::CreateCivControls()
     Civs_One = new NumberControl(CUByte, Tab_Civs, this, &uiGroupCiv);
     Civs_One->SetToolTip("Forced to use 1\n0   Default\n1   Player\n2   Gaia Player\n3   AI Player");
     Civs_GraphicSet_Holder = new wxBoxSizer(wxVERTICAL);
-    Civs_GraphicSet_Text = new SolidText(Tab_Civs, " Icon Set *");
+    Civs_GraphicSet_Text = new SolidText(Tab_Civs, " Culture *");
     Civs_GraphicSet = new NumberControl(CUByte, Tab_Civs, this, &uiGroupCiv, false);
     Civs_GraphicSet->SetToolTip(
-        "Building icon set (and trade cart graphics?)\nThis is actually an offset used to look up SLPs inside the DRS "
-        "file\nAoE 1: also determines the interface graphics used\nStar Wars: also determines unit and tech icons");
+        "Building icon set (and trade cart sprite?)\nThis is actually an offset used to look up SLPs inside the DRS "
+        "file\nAoE 1: also determines the interface culture used\nStar Wars: also determines unit and tech icons");
     Civs_TechTree_Holder = new wxBoxSizer(wxVERTICAL);
-    Civs_TechTree_Text = new SolidText(Tab_Civs, " Technology Tree");
+    Civs_TechTree_Text = new SolidText(Tab_Civs, " Tribe Effect");
     Civs_TechTree = new NumberControl(CShort, Tab_Civs, this, &uiGroupCiv);
     Civs_TechTree_ComboBox = new LinkedComboBox(Tab_Civs, Civs_TechTree, &tech_names);
     TechComboBoxList.push_back(Civs_TechTree_ComboBox);
     Civs_TeamBonus_Holder = new wxBoxSizer(wxVERTICAL);
-    Civs_TeamBonus_Text = new SolidText(Tab_Civs, " Team Bonus");
+    Civs_TeamBonus_Text = new SolidText(Tab_Civs, " Team Effect");
     Civs_TeamBonus = new NumberControl(CShort, Tab_Civs, this, &uiGroupCiv);
     Civs_TeamBonus_ComboBox = new LinkedComboBox(Tab_Civs, Civs_TeamBonus, &tech_names);
     TechComboBoxList.push_back(Civs_TeamBonus_ComboBox);
@@ -500,7 +500,7 @@ void AGE_Frame::CreateCivControls()
     Civs_Resources_Search = new wxTextCtrl(Tab_Civs, wxID_ANY);
     Civs_Resources_Search_R = new wxTextCtrl(Tab_Civs, wxID_ANY);
     Civs_ResourceValue_Holder = new wxBoxSizer(wxVERTICAL);
-    Civs_ResourceValue_Text = new SolidText(Tab_Civs, " Resource Value");
+    Civs_ResourceValue_Text = new SolidText(Tab_Civs, " Attribute Value");
     Civs_ResourceValue = new NumberControl(CFloat, Tab_Civs, this, nullptr, false);
     Civs_Resources_ListV = new ProperList(Tab_Civs, ASize(200, 100));
     Civs_Resources_Buttons = new wxGridSizer(3, 0, 0);
@@ -614,11 +614,11 @@ void AGE_Frame::CreateCivControls()
                 {
                     if (GenieVersion < genie::GV_SWGB)
                     {
-                        Units_CivBoxes[ID]->SetLabel(dataset->Civs[ID].Name.substr(0, 2));
+                        Units_CivBoxes[ID]->SetLabel(dataset->master_players[ID].name.substr(0, 2));
                     }
                     else
                     {
-                        Units_CivBoxes[ID]->SetLabel(dataset->Civs[ID].Name2.substr(0, 2));
+                        Units_CivBoxes[ID]->SetLabel(dataset->master_players[ID].Name2.substr(0, 2));
                     }
                 }
                 ListCivs();
@@ -631,11 +631,11 @@ void AGE_Frame::CreateCivControls()
             {
                 if (GenieVersion < genie::GV_SWGB)
                 {
-                    Units_CivBoxes[ID]->SetLabel(dataset->Civs[ID].Name.substr(0, 2));
+                    Units_CivBoxes[ID]->SetLabel(dataset->master_players[ID].name.substr(0, 2));
                 }
                 else
                 {
-                    Units_CivBoxes[ID]->SetLabel(dataset->Civs[ID].Name2.substr(0, 2));
+                    Units_CivBoxes[ID]->SetLabel(dataset->master_players[ID].Name2.substr(0, 2));
                 }
             }
             ListCivs();

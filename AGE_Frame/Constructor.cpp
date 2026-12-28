@@ -204,7 +204,7 @@ AGE_Frame::AGE_Frame(const wxString &title, short window, wxString aP) :
     SubMenu_Options->Check(eNeverHide, NeverHideAttributes);
 
     SubMenu_SLP = new wxMenu();
-    SubMenu_SLP->AppendCheckItem(eShowSLP, "Show &graphics");
+    SubMenu_SLP->AppendCheckItem(eShowSLP, "Show &sprites");
     SubMenu_SLP->Check(eShowSLP, ShowSLP);
     SubMenu_SLP->AppendCheckItem(eShowIcons, "Show &icons");
     SubMenu_SLP->Check(eShowIcons, ShowIcons);
@@ -284,18 +284,18 @@ AGE_Frame::AGE_Frame(const wxString &title, short window, wxString aP) :
 
     TabBar_Main->AddPage(Tab_Research, "Techs");
     TabBar_Main->AddPage(Tab_Techs, "Effects");
-    TabBar_Main->AddPage(Tab_TechTrees, "Tech Trees");
-    TabBar_Main->AddPage(Tab_Civs, "Civilizations");
-    TabBar_Main->AddPage(Tab_Units, "Units");
-    TabBar_Main->AddPage(Tab_UnitLine, "Unitlines");
-    TabBar_Main->AddPage(Tab_Graphics, "Graphics");
+    TabBar_Main->AddPage(Tab_TechTrees, "Tech Tree");
+    TabBar_Main->AddPage(Tab_Civs, "Players");
+    TabBar_Main->AddPage(Tab_Units, "Objects");
+    TabBar_Main->AddPage(Tab_UnitLine, "Unit Lines");
+    TabBar_Main->AddPage(Tab_Graphics, "Sprites");
     TabBar_Main->AddPage(Tab_Sounds, "Sounds");
     TabBar_Main->AddPage(Tab_General, "Map");
     TabBar_Main->AddPage(Tab_Terrains, "Terrains");
     TabBar_Main->AddPage(Tab_TerrainBorders, "Borders");
-    TabBar_Main->AddPage(Tab_TerrainRestrictions, "Terrain Tables");
-    TabBar_Main->AddPage(Tab_PlayerColors, "Colors");
-    TabBar_Main->AddPage(Tab_Unknown, "Maps");
+    TabBar_Main->AddPage(Tab_TerrainRestrictions, "Terrain Info");
+    TabBar_Main->AddPage(Tab_PlayerColors, "Color Tables");
+    TabBar_Main->AddPage(Tab_Unknown, "Map Data");
     TabBar_Main->ChangeSelection(4);
 
     FixSize(displayScaling);
@@ -334,7 +334,7 @@ AGE_Frame::AGE_Frame(const wxString &title, short window, wxString aP) :
 
         size_t edits = 0;
         GraphicCopies graphics;
-        for (size_t civ = 0; civ < dataset->Civs.size(); ++civ)
+        for (size_t civ = 0; civ < dataset->master_players.size(); ++civ)
         {
             if (Units_CivBoxes[civ]->IsChecked() && civ != UnitCivID)
             {
@@ -344,7 +344,7 @@ AGE_Frame::AGE_Frame(const wxString &title, short window, wxString aP) :
                     {
                         UnitsGraphicsCopy(graphics, civ, UnitIDs[loop]);
                     }
-                    dataset->Civs[civ].Units[UnitIDs[loop]] = dataset->Civs[UnitCivID].Units[UnitIDs[loop]];
+                    dataset->master_players[civ].master_objects[UnitIDs[loop]] = dataset->master_players[UnitCivID].master_objects[UnitIDs[loop]];
                     if (!CopyGraphics) // Let's paste graphics separately.
                     {
                         UnitsGraphicsPaste(graphics, civ, UnitIDs[loop]);

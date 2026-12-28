@@ -96,7 +96,7 @@ public:
 class Loader : public wxThread
 {
 public:
-    Loader(AGE_Frame *frame, genie::Terrain *tp) : wxThread()
+    Loader(AGE_Frame *frame, genie::RGE_Tile_Set *tp) : wxThread()
     {
         HostFrame = frame;
         TerrainPointer = tp;
@@ -104,7 +104,7 @@ public:
     ~Loader();
 
 private:
-    genie::Terrain *TerrainPointer;
+    genie::RGE_Tile_Set *TerrainPointer;
 
 protected:
     virtual ExitCode Entry();
@@ -165,7 +165,7 @@ private:
     void OnExitSLP(wxCloseEvent &event);
     void OnFrameButton(wxCommandEvent &event);
     void OnFrameMouse(wxMouseEvent &event);
-    void LoadTerrainFromSLPs(genie::Terrain *TerrainPointer)
+    void LoadTerrainFromSLPs(genie::RGE_Tile_Set *TerrainPointer)
     {
         TerrainLoader = new Loader(this, TerrainPointer);
         TerrainLoader->Create(); // Not needed in wxWidgets 3+
@@ -266,7 +266,7 @@ private:
     void OnDrawGraphicSLP(wxPaintEvent &event);
     void CalcDrawCenter(wxWindowBase *, int &, int &);
     void CalcAngle(AGE_SLP &);
-    void SetDisplayBearings(AGE_SLP &, const genie::GraphicDelta &);
+    void SetDisplayBearings(AGE_SLP &, const genie::RGE_Picture_List &);
     void OnDrawTechSLP(wxPaintEvent &event);
     void OnDrawBorderSLP(wxPaintEvent &event);
     void OnDrawPalette(wxPaintEvent &event);
@@ -430,7 +430,7 @@ private:
     void OnEffectCmdPaste(wxCommandEvent &event);
     void OnEffectCmdPasteInsert(wxCommandEvent &event);
     void OnEffectCmdCopyToTechs(wxCommandEvent &event);
-    std::string GetAttributeModifierDescription(const genie::EffectCommand &, std::string) const;
+    std::string GetAttributeModifierDescription(const genie::RGE_Effect_Command &, std::string) const;
     std::string GetEffectCmdName(int, int) const;
 
     void (*SetEffectTypeChoice)(LinkedComboBox *, short) = [](LinkedComboBox *, short)
@@ -583,8 +583,8 @@ private:
     void OnTTUnitUnitPasteInsert(wxCommandEvent &event);
     void OnTTUnitUnitCopyToUnits(wxCommandEvent &event);
 
-    void ListTTCommonItems(AGE_AreaTT84 &area, genie::techtree::Common *tt_cmn_ptr);
-    void SelectTTCommonItems(AGE_AreaTT84 &area, genie::techtree::Common *tt_cmn_ptr);
+    void ListTTCommonItems(AGE_AreaTT84 &area, genie::techtree::TRIBE_Preregs *tt_cmn_ptr);
+    void SelectTTCommonItems(AGE_AreaTT84 &area, genie::techtree::TRIBE_Preregs *tt_cmn_ptr);
     void ListTTUnitItems();
     void OnTTUnitItemSearch(wxCommandEvent &event);
     void OnTTUnitItemSelect(wxCommandEvent &event);

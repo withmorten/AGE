@@ -24,7 +24,7 @@ void AGE_Frame::OnAnimationMenuOption(wxCommandEvent &event)
             {
                 wxPoint parentPos = GetPosition();
                 parentPos.x += minWindowWidth;
-                slp_window = new wxFrame(this, wxID_ANY, "Sprites", parentPos, ASize(512, 600),
+                slp_window = new wxFrame(this, wxID_ANY, "Sprite view", parentPos, ASize(512, 600),
                     KeepViewOnTop ? (wxSTAY_ON_TOP | wxDEFAULT_FRAME_STYLE) : wxDEFAULT_FRAME_STYLE);
                 //slp_window->SetBackgroundStyle(wxBG_STYLE_SYSTEM);
                 slp_window->SetBackgroundColour(wxColour(240, 240, 240));
@@ -1084,7 +1084,7 @@ void AGE_Frame::OnFrameButton(wxCommandEvent &event)
             }
             else
             {
-                wxMessageBox("Choose a graphic from graphics tab", "SLP");
+                wxMessageBox("Choose a sprite from sprites tab", "SLP");
             }
             exportFrame = false;
             return;
@@ -1126,7 +1126,7 @@ void AGE_Frame::OnFrameButton(wxCommandEvent &event)
             }
             else
             {
-                wxMessageBox("Look at some graphic", "SLP");
+                wxMessageBox("Look at a sprite", "SLP");
             }
             return;
         }
@@ -1327,8 +1327,8 @@ void AGE_Frame::OnFrameKey(wxKeyEvent &event)
     {
         for (size_t i = 0; i < DeltaIDs.size(); ++i)
         {
-            dx[i] = &dataset->Graphics[GraphicIDs.front()].Deltas[DeltaIDs[i]].OffsetX;
-            dy[i] = &dataset->Graphics[GraphicIDs.front()].Deltas[DeltaIDs[i]].OffsetY;
+            dx[i] = &dataset->sprites[GraphicIDs.front()].draw_list[DeltaIDs[i]].offset_x;
+            dy[i] = &dataset->sprites[GraphicIDs.front()].draw_list[DeltaIDs[i]].offset_y;
         }
     }
     switch (event.GetKeyCode())

@@ -1,7 +1,7 @@
 #include "Common.h"
 #include "../AGE_Frame.h"
 
-std::vector<std::function<std::string(genie::Tech *)>> TechFilterFunctions;
+std::vector<std::function<std::string(genie::Tech_Tree *)>> TechFilterFunctions;
 bool UseTechName;
 
 std::string AGE_Frame::GetResearchName(int index, bool filter) const
@@ -11,24 +11,24 @@ std::string AGE_Frame::GetResearchName(int index, bool filter) const
     {
         for (auto &f : TechFilterFunctions)
         {
-            name += f(&dataset->Techs[index]) + ", ";
+            name += f(&dataset->tech_tree[index]) + ", ";
         }
     }
 
     if (UseTechName)
     {
-        std::string DynamicName = GetLocalizedString(dataset->Techs[index].LanguageDLLName, 64);
+        std::string DynamicName = GetLocalizedString(dataset->tech_tree[index].string_id, 64);
         if (!DynamicName.empty())
         {
             return name + DynamicName;
         }
     }
 
-    if (!dataset->Techs[index].Name.empty())
+    if (!dataset->tech_tree[index].name.empty())
     {
-        return name + dataset->Techs[index].Name;
+        return name + dataset->tech_tree[index].name;
     }
-    return name + "New Tech";
+    return name + "NULL";
 }
 
 void AGE_Frame::PrepTechSearch()
@@ -44,20 +44,20 @@ void AGE_Frame::PrepTechSearch()
         }
         wxString label = research_filters[selection];
 
-        if (label.compare("Internal Name") == 0)
+        if (label.compare("Name") == 0)
         {
             UseTechName = false;
             continue;
         }
-        else if (label.compare("Required Techs") == 0)
+        else if (label.compare("Pre Reqs") == 0)
         {
-            TechFilterFunctions.push_back([this](genie::Tech *tech_ptr)
+            TechFilterFunctions.push_back([this](genie::Tech_Tree *tech_ptr)
             {
                 std::string name;
                 bool hasFore = false;
                 for (size_t l2 = 0; l2 < tech_ptr->getRequiredTechsSize(); ++l2)
                 {
-                    if (tech_ptr->RequiredTechs[l2] != -1)
+                    if (tech_ptr->pre_reqs[l2] != -1)
                     {
                         if (hasFore)
                         {
@@ -68,22 +68,22 @@ void AGE_Frame::PrepTechSearch()
                             name += "R";
                             hasFore = true;
                         }
-                        name += FormatInt(tech_ptr->RequiredTechs[l2]);
+                        name += FormatInt(tech_ptr->pre_reqs[l2]);
                     }
                 }
                 return name.empty() ? "No R" : name;
             });
         }
-        else if (label.compare("Min. Req. Techs") == 0)
+        else if (label.compare("Pre Reqs Required") == 0)
         {
-            TechFilterFunctions.push_back([this](genie::Tech *tech_ptr)
+            TechFilterFunctions.push_back([this](genie::Tech_Tree *tech_ptr)
             {
-                return "MR " + FormatInt(tech_ptr->RequiredTechCount);
+                return "MR " + FormatInt(tech_ptr->pre_reqs_required);
             });
         }
-        else if (label.compare("Research Location") == 0)
+        else if (label.compare("Build Obj ID") == 0)
         {
-            TechFilterFunctions.push_back([this](genie::Tech *tech_ptr)
+            TechFilterFunctions.push_back([this](genie::Tech_Tree *tech_ptr)
             {
                 std::string name = "";
                 for (size_t i = 0; i < tech_ptr->ResearchLocations.size(); ++i)
@@ -95,7 +95,7 @@ void AGE_Frame::PrepTechSearch()
         }
         else if (label.compare("Research Time") == 0)
         {
-            TechFilterFunctions.push_back([this](genie::Tech *tech_ptr)
+            TechFilterFunctions.push_back([this](genie::Tech_Tree *tech_ptr)
             {
                 std::string name = "";
                 for (size_t i = 0; i < tech_ptr->ResearchLocations.size(); ++i)
@@ -107,72 +107,72 @@ void AGE_Frame::PrepTechSearch()
         }
         else if (label.compare("Effect") == 0)
         {
-            TechFilterFunctions.push_back([this](genie::Tech *tech_ptr)
+            TechFilterFunctions.push_back([this](genie::Tech_Tree *tech_ptr)
             {
-                return "E " + FormatInt(tech_ptr->EffectID);
+                return "E " + FormatInt(tech_ptr->effect);
             });
         }
-        else if (label.compare("Type") == 0)
+        else if (label.compare("Track") == 0)
         {
-            TechFilterFunctions.push_back([this](genie::Tech *tech_ptr)
+            TechFilterFunctions.push_back([this](genie::Tech_Tree *tech_ptr)
             {
-                return "T " + FormatInt(tech_ptr->Type);
+                return "T " + FormatInt(tech_ptr->track);
             });
         }
         else if (label.compare("Icon") == 0)
         {
-            TechFilterFunctions.push_back([this](genie::Tech *tech_ptr)
+            TechFilterFunctions.push_back([this](genie::Tech_Tree *tech_ptr)
             {
-                return "I " + FormatInt(tech_ptr->IconID);
+                return "I " + FormatInt(tech_ptr->icon);
             });
         }
-        else if (label.compare("Button") == 0)
+        else if (label.compare("Button Location") == 0)
         {
-            TechFilterFunctions.push_back([this](genie::Tech *tech_ptr)
-            {
-                std::string name = "";
-                for (size_t i = 0; i < tech_ptr->ResearchLocations.size(); ++i)
-                {
-                    name += std::format("B{} ", FormatInt(tech_ptr->ResearchLocations[i].ButtonID));
-                }
-                return name;
-            });
-        }
-        else if (label.compare("Lang Help") == 0)
-        {
-            TechFilterFunctions.push_back([this](genie::Tech *tech_ptr)
-            {
-                return "LH " + FormatInt(tech_ptr->LanguageDLLHelp);
-            });
-        }
-        else if (label.compare("Lang Tech Tree") == 0)
-        {
-            TechFilterFunctions.push_back([this](genie::Tech *tech_ptr)
-            {
-                return "LT " + FormatInt(tech_ptr->LanguageDLLTechTree);
-            });
-        }
-        else if (label.compare("Hotkey") == 0)
-        {
-            TechFilterFunctions.push_back([this](genie::Tech *tech_ptr)
+            TechFilterFunctions.push_back([this](genie::Tech_Tree *tech_ptr)
             {
                 std::string name = "";
                 for (size_t i = 0; i < tech_ptr->ResearchLocations.size(); ++i)
                 {
-                    name += std::format("HK{} ", FormatInt(tech_ptr->ResearchLocations[i].HotKeyID));
+                    name += std::format("B{} ", FormatInt(tech_ptr->ResearchLocations[i].button_location));
                 }
                 return name;
             });
         }
-        else if (label.compare("Cost Types") == 0)
+        else if (label.compare("Help String ID") == 0)
         {
-            TechFilterFunctions.push_back([this](genie::Tech *tech_ptr)
+            TechFilterFunctions.push_back([this](genie::Tech_Tree *tech_ptr)
+            {
+                return "LH " + FormatInt(tech_ptr->help_string_id);
+            });
+        }
+        else if (label.compare("Help Page ID") == 0)
+        {
+            TechFilterFunctions.push_back([this](genie::Tech_Tree *tech_ptr)
+            {
+                return "LT " + FormatInt(tech_ptr->help_page_id);
+            });
+        }
+        else if (label.compare("Hotkey ID") == 0)
+        {
+            TechFilterFunctions.push_back([this](genie::Tech_Tree *tech_ptr)
+            {
+                std::string name = "";
+                for (size_t i = 0; i < tech_ptr->ResearchLocations.size(); ++i)
+                {
+                    name += std::format("HK{} ", FormatInt(tech_ptr->ResearchLocations[i].hotkey_id));
+                }
+                return name;
+            });
+        }
+        else if (label.compare("Attributes") == 0)
+        {
+            TechFilterFunctions.push_back([this](genie::Tech_Tree *tech_ptr)
             {
                 std::string name;
                 bool hasFore = false;
                 for (size_t l2 = 0; l2 < 3; ++l2)
                 {
-                    if (tech_ptr->ResourceCosts[l2].Type != -1)
+                    if (tech_ptr->attribute_cost[l2].type != -1)
                     {
                         if (hasFore)
                         {
@@ -183,15 +183,15 @@ void AGE_Frame::PrepTechSearch()
                             name += "CT";
                             hasFore = true;
                         }
-                        name += FormatInt(tech_ptr->ResourceCosts[l2].Type);
+                        name += FormatInt(tech_ptr->attribute_cost[l2].type);
                     }
                 }
                 return name.empty() ? "No CT" : name;
             });
         }
-        else if (label.compare("Cost Amounts") == 0)
+        else if (label.compare("Attribute Costs") == 0)
         {
-            TechFilterFunctions.push_back([this](genie::Tech *tech_ptr)
+            TechFilterFunctions.push_back([this](genie::Tech_Tree *tech_ptr)
             {
                 std::string name;
                 bool hasFore = false;
@@ -206,14 +206,14 @@ void AGE_Frame::PrepTechSearch()
                         name += "CA";
                         hasFore = true;
                     }
-                    name += FormatInt(tech_ptr->ResourceCosts[l2].Amount);
+                    name += FormatInt(tech_ptr->attribute_cost[l2].amount);
                 }
                 return name;
             });
         }
-        else if (label.compare("Cost Uses") == 0)
+        else if (label.compare("Attributes Used") == 0)
         {
-            TechFilterFunctions.push_back([this](genie::Tech *tech_ptr)
+            TechFilterFunctions.push_back([this](genie::Tech_Tree *tech_ptr)
             {
                 std::string name;
                 bool hasFore = false;
@@ -228,35 +228,35 @@ void AGE_Frame::PrepTechSearch()
                         name += "CU";
                         hasFore = true;
                     }
-                    name += FormatInt(tech_ptr->ResourceCosts[l2].Flag);
+                    name += FormatInt(tech_ptr->attribute_cost[l2].flag);
                 }
                 return name;
             });
         }
-        else if (label.compare("Civilization") == 0)
+        else if (label.compare("Pre Req Civ") == 0)
         {
-            TechFilterFunctions.push_back([this](genie::Tech *tech_ptr)
+            TechFilterFunctions.push_back([this](genie::Tech_Tree *tech_ptr)
             {
-                return "C " + FormatInt(tech_ptr->Civ);
+                return "C " + FormatInt(tech_ptr->pre_req_civ);
             });
         }
-        else if (label.compare("Full Tech Mode") == 0)
+        else if (label.compare("Ignore Full Tech Flag") == 0)
         {
-            TechFilterFunctions.push_back([this](genie::Tech *tech_ptr)
+            TechFilterFunctions.push_back([this](genie::Tech_Tree *tech_ptr)
             {
-                return "F " + FormatInt(tech_ptr->FullTechMode);
+                return "F " + FormatInt(tech_ptr->pre_req_civ_ignore_full_tech_flag);
             });
         }
         else if (label.compare("Internal Name 2") == 0)
         {
-            TechFilterFunctions.push_back([this](genie::Tech *tech_ptr)
+            TechFilterFunctions.push_back([this](genie::Tech_Tree *tech_ptr)
             {
                 return tech_ptr->Name2;
             });
         }
         else if (label.compare("Repeatable") == 0)
         {
-            TechFilterFunctions.push_back([this](genie::Tech *tech_ptr)
+            TechFilterFunctions.push_back([this](genie::Tech_Tree *tech_ptr)
             {
                 return "L " + FormatInt(tech_ptr->Repeatable);
             });
@@ -288,11 +288,11 @@ void AGE_Frame::InitResearches(bool all)
     if (all)
     {
         research_names.Clear();
-        research_names.Alloc(1 + dataset->Techs.size());
+        research_names.Alloc(1 + dataset->tech_tree.size());
         research_names.Add("-1 - None");
     }
 
-    for (size_t loop = 0; loop < dataset->Techs.size(); ++loop)
+    for (size_t loop = 0; loop < dataset->tech_tree.size(); ++loop)
     {
         std::string Name = std::format("{} - {}", FormatInt(loop), GetResearchName(loop, true));
         if (SearchMatches(Name))
@@ -339,29 +339,29 @@ void AGE_Frame::OnResearchSelect(wxCommandEvent &event)
         box->clear();
     }
 
-    genie::Tech *ResearchPointer = 0;
+    genie::Tech_Tree *ResearchPointer = 0;
     for (size_t loop = selections; loop-- > 0;)
     {
-        ResearchPointer = &dataset->Techs[ResearchIDs[loop]];
+        ResearchPointer = &dataset->tech_tree[ResearchIDs[loop]];
 
         for (size_t loop2 = 0; loop2 < ResearchPointer->getRequiredTechsSize(); ++loop2)
         {
-            Research_RequiredTechs[loop2]->prepend(&ResearchPointer->RequiredTechs[loop2]);
+            Research_RequiredTechs[loop2]->prepend(&ResearchPointer->pre_reqs[loop2]);
         }
-        Research_RequiredTechCount->prepend(&ResearchPointer->RequiredTechCount);
-        Research_Resources[0]->prepend(&ResearchPointer->ResourceCosts[0].Type);
-        Research_Resources[1]->prepend(&ResearchPointer->ResourceCosts[1].Type);
-        Research_Resources[2]->prepend(&ResearchPointer->ResourceCosts[2].Type);
-        Research_Amount[0]->prepend(&ResearchPointer->ResourceCosts[0].Amount);
-        Research_Amount[1]->prepend(&ResearchPointer->ResourceCosts[1].Amount);
-        Research_Amount[2]->prepend(&ResearchPointer->ResourceCosts[2].Amount);
-        Research_Used[0]->prepend(&ResearchPointer->ResourceCosts[0].Flag);
-        Research_Used[1]->prepend(&ResearchPointer->ResourceCosts[1].Flag);
-        Research_Used[2]->prepend(&ResearchPointer->ResourceCosts[2].Flag);
+        Research_RequiredTechCount->prepend(&ResearchPointer->pre_reqs_required);
+        Research_Resources[0]->prepend(&ResearchPointer->attribute_cost[0].type);
+        Research_Resources[1]->prepend(&ResearchPointer->attribute_cost[1].type);
+        Research_Resources[2]->prepend(&ResearchPointer->attribute_cost[2].type);
+        Research_Amount[0]->prepend(&ResearchPointer->attribute_cost[0].amount);
+        Research_Amount[1]->prepend(&ResearchPointer->attribute_cost[1].amount);
+        Research_Amount[2]->prepend(&ResearchPointer->attribute_cost[2].amount);
+        Research_Used[0]->prepend(&ResearchPointer->attribute_cost[0].flag);
+        Research_Used[1]->prepend(&ResearchPointer->attribute_cost[1].flag);
+        Research_Used[2]->prepend(&ResearchPointer->attribute_cost[2].flag);
         if (GenieVersion >= genie::GV_AoKB)
         {
-            Research_Civ->prepend(&ResearchPointer->Civ);
-            Research_FullTechMode->prepend(&ResearchPointer->FullTechMode);
+            Research_Civ->prepend(&ResearchPointer->pre_req_civ);
+            Research_FullTechMode->prepend(&ResearchPointer->pre_req_civ_ignore_full_tech_flag);
             if (GenieVersion >= genie::GV_SWGB)
             {
                 Research_Name[1]->prepend(&ResearchPointer->Name2);
@@ -373,18 +373,18 @@ void AGE_Frame::OnResearchSelect(wxCommandEvent &event)
         }
         if (GenieVersion >= genie::GV_MATT)
         {
-            Research_LangDLLName->prepend(&ResearchPointer->LanguageDLLName);
-            Research_LangDLLDescription->prepend(&ResearchPointer->LanguageDLLDescription);
+            Research_LangDLLName->prepend(&ResearchPointer->string_id);
+            Research_LangDLLDescription->prepend(&ResearchPointer->string_id2);
         }
-        Research_TechID->prepend(&ResearchPointer->EffectID);
-        Research_Type->prepend(&ResearchPointer->Type);
-        Research_IconID->prepend(&ResearchPointer->IconID);
+        Research_TechID->prepend(&ResearchPointer->effect);
+        Research_Type->prepend(&ResearchPointer->track);
+        Research_IconID->prepend(&ResearchPointer->icon);
         if (GenieVersion >= genie::GV_AoEB)
         {
-            Research_LanguageDLLHelp->prepend(&ResearchPointer->LanguageDLLHelp);
-            Research_LanguageDLLName2->prepend(&ResearchPointer->LanguageDLLTechTree);
+            Research_LanguageDLLHelp->prepend(&ResearchPointer->help_string_id);
+            Research_LanguageDLLName2->prepend(&ResearchPointer->help_page_id);
         }
-        Research_Name[0]->prepend(&ResearchPointer->Name);
+        Research_Name[0]->prepend(&ResearchPointer->name);
     }
 
     ListTechResearchLocations();
@@ -394,23 +394,23 @@ void AGE_Frame::OnResearchSelect(wxCommandEvent &event)
 
     if (ResearchPointer && GenieVersion >= genie::GV_MATT)
     {
-        Research_DLL_LangDLLName->index = ResearchPointer->LanguageDLLName;
-        Research_DLL_LangDLLName->ChangeValue(GetLocalizedString(ResearchPointer->LanguageDLLName, 64));
-        Research_DLL_LangDLLDescription->index = ResearchPointer->LanguageDLLDescription;
-        Research_DLL_LangDLLDescription->ChangeValue(GetLocalizedString(ResearchPointer->LanguageDLLDescription, 128));
-        Research_DLL_HotKey->index = ResearchPointer->ResearchLocations.front().HotKeyID;
+        Research_DLL_LangDLLName->index = ResearchPointer->string_id;
+        Research_DLL_LangDLLName->ChangeValue(GetLocalizedString(ResearchPointer->string_id, 64));
+        Research_DLL_LangDLLDescription->index = ResearchPointer->string_id2;
+        Research_DLL_LangDLLDescription->ChangeValue(GetLocalizedString(ResearchPointer->string_id2, 128));
+        Research_DLL_HotKey->index = ResearchPointer->ResearchLocations.front().hotkey_id;
         Research_DLL_HotKey->ChangeValue(GetLocalizedString(Research_DLL_HotKey->index, 16));
         if (GenieVersion >= genie::GV_AoEB)
         {
             if (GenieVersion < genie::GV_AoKB)
             {
-                Research_DLL_LanguageDLLHelp->index = (uint16_t)ResearchPointer->LanguageDLLHelp;
-                Research_DLL_LanguageDLLName2->index = (uint16_t)ResearchPointer->LanguageDLLTechTree;
+                Research_DLL_LanguageDLLHelp->index = (uint16_t)ResearchPointer->help_string_id;
+                Research_DLL_LanguageDLLName2->index = (uint16_t)ResearchPointer->help_page_id;
             }
             else
             {
-                Research_DLL_LanguageDLLHelp->index = ResearchPointer->LanguageDLLHelp - 79000;
-                Research_DLL_LanguageDLLName2->index = ResearchPointer->LanguageDLLTechTree - 140000;
+                Research_DLL_LanguageDLLHelp->index = ResearchPointer->help_string_id - 79000;
+                Research_DLL_LanguageDLLName2->index = ResearchPointer->help_page_id - 140000;
             }
             Research_DLL_LanguageDLLHelp->ChangeValue(GetLocalizedString(Research_DLL_LanguageDLLHelp->index, 512));
             Research_LanguageDLLConverter[0]->ChangeValue(std::to_string(Research_DLL_LanguageDLLHelp->index));
@@ -419,17 +419,17 @@ void AGE_Frame::OnResearchSelect(wxCommandEvent &event)
         }
         if (GenieVersion >= genie::GV_CC)
         {
-            techSLP.slpID = swgbOffsets.icon_tech + dataset->Civs[UnitCivID].IconSet;
+            techSLP.slpID = swgbOffsets.icon_tech + dataset->master_players[UnitCivID].culture;
         }
         else if (GenieVersion == genie::GV_SWGB)
         {
-            techSLP.slpID = 50689 + dataset->Civs[UnitCivID].IconSet;
+            techSLP.slpID = 50689 + dataset->master_players[UnitCivID].culture;
         }
         else
         {
             techSLP.slpID = 50729;
         }
-        techSLP.frameID = ResearchPointer->IconID; // frame
+        techSLP.frameID = ResearchPointer->icon; // frame
     }
     else
     {
@@ -474,7 +474,7 @@ void AGE_Frame::OnResearchAdd(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    AddToList(dataset->Techs);
+    AddToList(dataset->tech_tree);
     ListResearches();
 }
 
@@ -487,7 +487,7 @@ void AGE_Frame::OnResearchInsert(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    InsertToList(dataset->Techs, ResearchIDs.front());
+    InsertToList(dataset->tech_tree, ResearchIDs.front());
     ListResearches();
 }
 
@@ -500,7 +500,7 @@ void AGE_Frame::OnResearchDelete(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    DeleteFromList(dataset->Techs, ResearchIDs);
+    DeleteFromList(dataset->tech_tree, ResearchIDs);
     ListResearches();
 }
 
@@ -513,7 +513,7 @@ void AGE_Frame::OnResearchCopy(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    CopyFromList(dataset->Techs, ResearchIDs, copies.Tech);
+    CopyFromList(dataset->tech_tree, ResearchIDs, copies.Tech);
     Research_Research_ListV->SetFocus();
 }
 
@@ -526,7 +526,7 @@ void AGE_Frame::OnResearchPaste(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    PasteToList(dataset->Techs, ResearchIDs, copies.Tech);
+    PasteToList(dataset->tech_tree, ResearchIDs, copies.Tech);
     ListResearches();
 }
 
@@ -539,7 +539,7 @@ void AGE_Frame::OnResearchPasteInsert(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    PasteInsertToList(dataset->Techs, ResearchIDs.front(), copies.Tech);
+    PasteInsertToList(dataset->tech_tree, ResearchIDs.front(), copies.Tech);
     ListResearches();
 }
 
@@ -562,7 +562,7 @@ void AGE_Frame::ResearchLangDLLConverter(wxCommandEvent &event)
         {
             DLLValue += 79000;
         }
-        dataset->Techs[ResearchIDs.front()].LanguageDLLHelp = DLLValue;
+        dataset->tech_tree[ResearchIDs.front()].help_string_id = DLLValue;
     }
     else
     {
@@ -574,7 +574,7 @@ void AGE_Frame::ResearchLangDLLConverter(wxCommandEvent &event)
         {
             DLLValue += 140000;
         }
-        dataset->Techs[ResearchIDs.front()].LanguageDLLTechTree = DLLValue;
+        dataset->tech_tree[ResearchIDs.front()].help_page_id = DLLValue;
     }
     wxCommandEvent e;
     OnResearchSelect(e);
@@ -585,7 +585,7 @@ void AGE_Frame::CreateResearchControls()
     Tab_Research = new ATabPage(TabBar_Main);
 
     Research_Main = new wxBoxSizer(wxHORIZONTAL);
-    Research_Research = new wxStaticBoxSizer(wxVERTICAL, Tab_Research, "Technologies");
+    Research_Research = new wxStaticBoxSizer(wxVERTICAL, Tab_Research, "Techs");
     Research_Research_Search = new wxTextCtrl(Tab_Research, wxID_ANY);
     Research_Research_UseAnd[0] = new wxCheckBox(Tab_Research, wxID_ANY, "And");
     Research_Research_Search_R = new wxTextCtrl(Tab_Research, wxID_ANY);
@@ -607,27 +607,27 @@ void AGE_Frame::CreateResearchControls()
     Research_Scroller = new AScrolled(Tab_Research);
     Research_ScrollSpace = new wxBoxSizer(wxVERTICAL);
     Research_Name_Holder[0] = new wxBoxSizer(wxVERTICAL);
-    Research_Name_Text[0] = new SolidText(Research_Scroller, " Internal Name");
+    Research_Name_Text[0] = new SolidText(Research_Scroller, " Name");
     Research_Name[0] = new StringControl(Research_Scroller, this, &uiGroupResearch, maxStringlength, false);
     Research_Name_Holder[1] = new wxBoxSizer(wxVERTICAL);
     Research_Name_Text[1] = new SolidText(Research_Scroller, " Internal Name 2");
     Research_Name[1] = new StringControl(Research_Scroller, this, &uiGroupResearch, maxStringlength, false);
     Research_LangDLLName_Holder = new wxBoxSizer(wxVERTICAL);
-    Research_LangDLLName_Text = new SolidText(Research_Scroller, " Language File Name *");
+    Research_LangDLLName_Text = new SolidText(Research_Scroller, " String ID *");
     Research_LangDLLName = new NumberControl(CShort, Research_Scroller, this, &uiGroupResearch, false);
     Research_LangDLLName->SetToolTip("Usual Technology File Pattern for The Conquerors\nName: 7000-7999\n"
                                      "Description: Name +1000\nHelp: Name +100000, in file Name +21000\n"
                                      "Tech tree: Name +150000, in file Name +10000");
     Research_DLL_LangDLLName = new TextIndexControl(Research_Scroller, ASize(200, 40));
     Research_LangDLLDescription_Holder = new wxBoxSizer(wxVERTICAL);
-    Research_LangDLLDescription_Text = new SolidText(Research_Scroller, " Language File Description");
+    Research_LangDLLDescription_Text = new SolidText(Research_Scroller, " String ID 2");
     Research_LangDLLDescription = new NumberControl(CShort, Research_Scroller, this, &uiGroupResearch, false);
     Research_DLL_LangDLLDescription = new TextIndexControl(Research_Scroller, ASize(320, 40));
     Research_DLL_HotKey = new TextIndexControl(Research_Scroller, ASize(100, 40));
 
     Research_LanguageDLLHelp_Holder = new wxBoxSizer(wxVERTICAL);
     Research_LanguageDLLName2_Holder = new wxBoxSizer(wxVERTICAL);
-    Research_LanguageDLLHelp_Text = new SolidText(Research_Scroller, " Language File Help *");
+    Research_LanguageDLLHelp_Text = new SolidText(Research_Scroller, " Help String ID *");
     Research_LanguageDLLHelp = new NumberControl(CLong, Research_Scroller, this, &uiGroupResearch, false);
     Research_LanguageDLLHelp->SetToolTip("100000 + Language File Name");
     Research_LanguageDLLConverter_Holder[0] = new wxBoxSizer(wxVERTICAL);
@@ -637,11 +637,11 @@ void AGE_Frame::CreateResearchControls()
     Research_LanguageDLLConverter[0]->SetToolTip(
         "Language popup text in file\nHit enter to get the correction into dat file");
     Research_DLL_LanguageDLLHelp = new TextIndexControl(Research_Scroller, ASize(610, 40));
-    Research_LanguageDLLName2_Text = new SolidText(Research_Scroller, " Lang File Tech Tree *");
+    Research_LanguageDLLName2_Text = new SolidText(Research_Scroller, " Help Page ID *");
     Research_LanguageDLLName2 = new NumberControl(CLong, Research_Scroller, this, &uiGroupResearch, false);
     Research_LanguageDLLName2->SetToolTip("150000 + Language File Name");
     Research_LanguageDLLConverter_Holder[1] = new wxBoxSizer(wxVERTICAL);
-    Research_LanguageDLLConverter_Text[1] = new SolidText(Research_Scroller, " Tech Tree Converter *");
+    Research_LanguageDLLConverter_Text[1] = new SolidText(Research_Scroller, " Help Page Converter *");
     Research_LanguageDLLConverter[1] = new wxTextCtrl(
         Research_Scroller, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_PROCESS_ENTER);
     Research_LanguageDLLConverter[1]->SetToolTip(
@@ -650,7 +650,7 @@ void AGE_Frame::CreateResearchControls()
 
     Research_RequiredTechArea_Holder = new wxBoxSizer(wxVERTICAL);
     Research_RequiredTechs_Holder = new wxGridSizer(6, 0, 5);
-    Research_RequiredTechArea_Text = new SolidText(Research_Scroller, " Required Techs");
+    Research_RequiredTechArea_Text = new SolidText(Research_Scroller, " Pre Reqs");
     Research_LangDLLArea_Holder = new wxBoxSizer(wxHORIZONTAL);
     Research_Misc2_Holder = new wxBoxSizer(wxHORIZONTAL);
     Research_Misc3_Holder = new wxBoxSizer(wxHORIZONTAL);
@@ -665,10 +665,10 @@ void AGE_Frame::CreateResearchControls()
         ResearchComboBoxList.push_back(Research_RequiredTechs_ComboBox[loop]);
     }
     Research_RequiredTechCount_Holder = new wxBoxSizer(wxVERTICAL);
-    Research_RequiredTechCount_Text = new SolidText(Research_Scroller, " Min Req Techs");
+    Research_RequiredTechCount_Text = new SolidText(Research_Scroller, " Pre Reqs Required");
     Research_RequiredTechCount = new NumberControl(CShort, Research_Scroller, this, &uiGroupResearch);
     Research_Type_Holder = new wxBoxSizer(wxVERTICAL);
-    Research_Type_Text = new SolidText(Research_Scroller, " Type *");
+    Research_Type_Text = new SolidText(Research_Scroller, " Track *");
     Research_Type = new NumberControl(CShort, Research_Scroller, this, &uiGroupResearch);
     Research_Type->SetToolTip("AoK+\n0   Normal\n2   Show progress in age bar.\nAoE/RoR: Used to track "
                               "similar\ntechnologies for modding purposes,\nwithout actual usage in the game.");
@@ -685,12 +685,12 @@ void AGE_Frame::CreateResearchControls()
     Research_TechID_ComboBox = new LinkedComboBox(Research_Scroller, Research_TechID, &tech_names);
     TechComboBoxList.push_back(Research_TechID_ComboBox);
     Research_Civ_Holder = new wxBoxSizer(wxVERTICAL);
-    Research_Civ_Text = new SolidText(Research_Scroller, " Civilization");
+    Research_Civ_Text = new SolidText(Research_Scroller, " Pre Req Civ");
     Research_Civ = new NumberControl(CShort, Research_Scroller, this, &uiGroupResearch);
     Research_Civ_ComboBox = new LinkedComboBox(Research_Scroller, Research_Civ, &civ_names);
     CivComboBoxList.push_back(Research_Civ_ComboBox);
     Research_FullTechMode_Holder = new wxBoxSizer(wxVERTICAL);
-    Research_FullTechMode_Text = new SolidText(Research_Scroller, " Full Tech Mode");
+    Research_FullTechMode_Text = new SolidText(Research_Scroller, " Ignore Full Tech Flag");
     Research_FullTechMode = new NumberControl(CShort, Research_Scroller, this, &uiGroupResearch);
     Research_FullTechMode_CheckBox = new LinkedCheckBox(Research_Scroller, "Available", Research_FullTechMode);
 
@@ -701,10 +701,10 @@ void AGE_Frame::CreateResearchControls()
         sizer = new wxBoxSizer(wxVERTICAL);
     }
     Research_Resources_Text =
-        new SolidText(Research_Scroller, "Type", wxALIGN_RIGHT | wxST_NO_AUTORESIZE, wxSize(90, -1));
+        new SolidText(Research_Scroller, "Attribute", wxALIGN_RIGHT | wxST_NO_AUTORESIZE, wxSize(90, -1));
     Research_Amount_Text =
         new SolidText(Research_Scroller, "Amount", wxALIGN_RIGHT | wxST_NO_AUTORESIZE, wxSize(90, -1));
-    Research_Used_Text = new SolidText(Research_Scroller, "Deduct", wxALIGN_RIGHT | wxST_NO_AUTORESIZE, wxSize(90, -1));
+    Research_Used_Text = new SolidText(Research_Scroller, "Used", wxALIGN_RIGHT | wxST_NO_AUTORESIZE, wxSize(90, -1));
     for (size_t loop = 0; loop < 3; ++loop)
     {
         Research_Resources[loop] = new NumberControl(CShort, Research_Scroller, this, &uiGroupResearch);
@@ -740,7 +740,7 @@ void AGE_Frame::CreateResearchControls()
         new wxButton(Research_Scroller, wxID_ANY, "Copy all to selected techs", wxDefaultPosition, wxSize(10, -1));
 
     ResearchLocations_UnitID_Holder = new wxBoxSizer(wxVERTICAL);
-    ResearchLocations_UnitID_Text = new SolidText(Research_Scroller, " Location");
+    ResearchLocations_UnitID_Text = new SolidText(Research_Scroller, " Build Obj ID");
     ResearchLocations_UnitID = new NumberControl(CShort, Research_Scroller, this, nullptr, false);
     ResearchLocations_UnitID_ComboBox =
         new LinkedComboBox(Research_Scroller, ResearchLocations_UnitID, &unit_names, false);
@@ -751,11 +751,11 @@ void AGE_Frame::CreateResearchControls()
     ResearchLocations_ResearchTime = new NumberControl(CShort, Research_Scroller, this, nullptr, false);
 
     ResearchLocations_ButtonID_Holder = new wxBoxSizer(wxVERTICAL);
-    ResearchLocations_ButtonID_Text = new SolidText(Research_Scroller, " Button");
+    ResearchLocations_ButtonID_Text = new SolidText(Research_Scroller, " Button Location");
     ResearchLocations_ButtonID = new NumberControl(CUByte, Research_Scroller, this, nullptr, false);
 
     ResearchLocations_HotkeyID_Holder = new wxBoxSizer(wxVERTICAL);
-    ResearchLocations_HotkeyID_Text = new SolidText(Research_Scroller, " Hotkey *");
+    ResearchLocations_HotkeyID_Text = new SolidText(Research_Scroller, " Hotkey ID *");
     ResearchLocations_HotkeyID = new NumberControl(CLong, Research_Scroller, this, nullptr, false);
     ResearchLocations_HotkeyID->SetToolTip("Gotta be same as hotkey in units.\nNo idea how this works");
 
@@ -1077,10 +1077,10 @@ void AGE_Frame::OnKillFocus_Research(wxFocusEvent &event)
 std::string AGE_Frame::GetTechResearchLocationName(int index) const
 {
     return std::format("Unit: {} - Time: {} - Button: {} - Hotkey: {}",
-        dataset->Techs[ResearchIDs.front()].ResearchLocations[index].LocationID,
-        dataset->Techs[ResearchIDs.front()].ResearchLocations[index].QueueTime,
-        dataset->Techs[ResearchIDs.front()].ResearchLocations[index].ButtonID,
-        dataset->Techs[ResearchIDs.front()].ResearchLocations[index].HotKeyID);
+        dataset->tech_tree[ResearchIDs.front()].ResearchLocations[index].LocationID,
+        dataset->tech_tree[ResearchIDs.front()].ResearchLocations[index].QueueTime,
+        dataset->tech_tree[ResearchIDs.front()].ResearchLocations[index].button_location,
+        dataset->tech_tree[ResearchIDs.front()].ResearchLocations[index].hotkey_id);
 }
 
 void AGE_Frame::OnTechResearchLocationsSearch(wxCommandEvent &event)
@@ -1098,7 +1098,7 @@ void AGE_Frame::ListTechResearchLocations()
     if (Techs_ListV->GetSelectedCount())
     {
         Research_ResearchLocations_Add->Enable(true);
-        for (size_t loop = 0; loop < dataset->Techs[ResearchIDs.front()].ResearchLocations.size(); ++loop)
+        for (size_t loop = 0; loop < dataset->tech_tree[ResearchIDs.front()].ResearchLocations.size(); ++loop)
         {
             std::string Name = std::format("{} - {}", FormatInt(loop), GetTechResearchLocationName(loop));
             if (SearchMatches(Name))
@@ -1135,12 +1135,12 @@ void AGE_Frame::OnTechResearchLocationSelect(wxCommandEvent &event)
         genie::ResearchLocation *ResearchLocationPointer;
         for (size_t sel = selections; sel-- > 0;)
         {
-            ResearchLocationPointer = &dataset->Techs[ResearchIDs.front()].ResearchLocations[ResearchLocationIDs[sel]];
+            ResearchLocationPointer = &dataset->tech_tree[ResearchIDs.front()].ResearchLocations[ResearchLocationIDs[sel]];
 
             ResearchLocations_UnitID->prepend(&ResearchLocationPointer->LocationID);
             ResearchLocations_ResearchTime->prepend(&ResearchLocationPointer->QueueTime);
-            ResearchLocations_ButtonID->prepend(&ResearchLocationPointer->ButtonID);
-            ResearchLocations_HotkeyID->prepend(&ResearchLocationPointer->HotKeyID);
+            ResearchLocations_ButtonID->prepend(&ResearchLocationPointer->button_location);
+            ResearchLocations_HotkeyID->prepend(&ResearchLocationPointer->hotkey_id);
         }
     }
 
@@ -1160,7 +1160,7 @@ void AGE_Frame::OnTechResearchLocationsAdd(wxCommandEvent &event)
     wxBusyCursor WaitCursor;
     genie::ResearchLocation Temp;
     Temp.setGameVersion(GenieVersion);
-    dataset->Techs[ResearchIDs.front()].ResearchLocations.push_back(Temp);
+    dataset->tech_tree[ResearchIDs.front()].ResearchLocations.push_back(Temp);
     How2List = ListMode::ADD;
     ListTechResearchLocations();
 }
@@ -1175,8 +1175,8 @@ void AGE_Frame::OnTechResearchLocationsInsert(wxCommandEvent &event)
     wxBusyCursor WaitCursor;
     genie::ResearchLocation Temp;
     Temp.setGameVersion(GenieVersion);
-    dataset->Techs[ResearchIDs.front()].ResearchLocations.insert(
-        dataset->Techs[ResearchIDs.front()].ResearchLocations.begin() + ResearchLocationIDs.front(), Temp);
+    dataset->tech_tree[ResearchIDs.front()].ResearchLocations.insert(
+        dataset->tech_tree[ResearchIDs.front()].ResearchLocations.begin() + ResearchLocationIDs.front(), Temp);
     How2List = ListMode::INSNEW;
     ListTechResearchLocations();
 }
@@ -1191,9 +1191,9 @@ void AGE_Frame::OnTechResearchLocationsDelete(wxCommandEvent &event)
 
     wxBusyCursor WaitCursor;
 
-    if (dataset->Techs[ResearchIDs.front()].ResearchLocations.size())
+    if (dataset->tech_tree[ResearchIDs.front()].ResearchLocations.size())
     {
-        DeleteFromList(dataset->Techs[ResearchIDs.front()].ResearchLocations, ResearchLocationIDs);
+        DeleteFromList(dataset->tech_tree[ResearchIDs.front()].ResearchLocations, ResearchLocationIDs);
     }
 
     ListTechResearchLocations();
@@ -1206,7 +1206,7 @@ void AGE_Frame::OnTechResearchLocationsCopy(wxCommandEvent &event)
         return;
     }
 
-    CopyFromList(dataset->Techs[ResearchIDs.front()].ResearchLocations, ResearchLocationIDs, copies.ResearchLocations);
+    CopyFromList(dataset->tech_tree[ResearchIDs.front()].ResearchLocations, ResearchLocationIDs, copies.ResearchLocations);
 
     Research_ResearchLocations_ListV->SetFocus();
 }
@@ -1218,7 +1218,7 @@ void AGE_Frame::OnTechResearchLocationsPaste(wxCommandEvent &event)
         return;
     }
 
-    PasteToList(dataset->Techs[ResearchIDs.front()].ResearchLocations, ResearchLocationIDs, copies.ResearchLocations);
+    PasteToList(dataset->tech_tree[ResearchIDs.front()].ResearchLocations, ResearchLocationIDs, copies.ResearchLocations);
 
     ListTechResearchLocations();
 }
@@ -1231,7 +1231,7 @@ void AGE_Frame::OnTechResearchLocationsPasteInsert(wxCommandEvent &event)
     }
 
     PasteInsertToList(
-        dataset->Techs[ResearchIDs.front()].ResearchLocations, ResearchLocationIDs.front(), copies.ResearchLocations);
+        dataset->tech_tree[ResearchIDs.front()].ResearchLocations, ResearchLocationIDs.front(), copies.ResearchLocations);
 
     ListTechResearchLocations();
 }
@@ -1240,6 +1240,6 @@ void AGE_Frame::OnTechResearchLocationsCopyToTechs(wxCommandEvent &event)
 {
     for (size_t loop = 1; loop < ResearchIDs.size(); ++loop)
     {
-        dataset->Techs[ResearchIDs[loop]].ResearchLocations = dataset->Techs[ResearchIDs.front()].ResearchLocations;
+        dataset->tech_tree[ResearchIDs[loop]].ResearchLocations = dataset->tech_tree[ResearchIDs.front()].ResearchLocations;
     }
 }

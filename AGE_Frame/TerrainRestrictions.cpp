@@ -31,11 +31,11 @@ void AGE_Frame::InitTerrainRestrictions(bool all)
     if (all)
     {
         restriction_names.Clear();
-        restriction_names.Alloc(1 + dataset->TerrainRestrictions.size());
+        restriction_names.Alloc(1 + dataset->terrains.size());
         restriction_names.Add("-1 - None");
     }
 
-    for (size_t loop = 0; loop < dataset->TerrainRestrictions.size(); ++loop)
+    for (size_t loop = 0; loop < dataset->terrains.size(); ++loop)
     {
         std::string Name = std::format("{} - {}", FormatInt(loop), GetTerrainRestrictionName(loop));
         if (SearchMatches(Name))
@@ -86,7 +86,7 @@ void AGE_Frame::OnTerrainRestrictionsTerrainSelect(wxCommandEvent &event)
     genie::TerrainRestriction *TerRestPointer;
     for (short rest = TerRestrictIDs.size(); rest-- > 0;)
     {
-        TerRestPointer = &dataset->TerrainRestrictions[TerRestrictIDs[rest]];
+        TerRestPointer = &dataset->terrains[TerRestrictIDs[rest]];
         for (size_t loop = selections; loop-- > 0;)
         {
             TerRestrict_Accessible->prepend(&TerRestPointer->PassableBuildableDmgMultiplier[TerRestrictTerIDs[loop]]);
@@ -94,13 +94,13 @@ void AGE_Frame::OnTerrainRestrictionsTerrainSelect(wxCommandEvent &event)
                 (GenieVersion >= genie::GV_Tapsa && GenieVersion <= genie::GV_LatestTap))
             {
                 TerRestrict_Graphics[0]->prepend(
-                    &TerRestPointer->TerrainPassGraphics[TerRestrictTerIDs[loop]].ExitTileSpriteID);
+                    &TerRestPointer->extra_terrain_info[TerRestrictTerIDs[loop]].exit_tile_sprite_id);
                 TerRestrict_Graphics[1]->prepend(
-                    &TerRestPointer->TerrainPassGraphics[TerRestrictTerIDs[loop]].EnterTileSpriteID);
+                    &TerRestPointer->extra_terrain_info[TerRestrictTerIDs[loop]].enter_tile_sprite_id);
                 TerRestrict_Graphics[2]->prepend(
-                    &TerRestPointer->TerrainPassGraphics[TerRestrictTerIDs[loop]].WalkTileSpriteID);
+                    &TerRestPointer->extra_terrain_info[TerRestrictTerIDs[loop]].walk_tile_sprite_id);
                 TerRestrict_Amount->prepend(
-                    &TerRestPointer->TerrainPassGraphics[TerRestrictTerIDs[loop]].WalkSpriteRate);
+                    &TerRestPointer->extra_terrain_info[TerRestrictTerIDs[loop]].walk_sprite_rate);
             }
         }
     }
@@ -124,7 +124,7 @@ void AGE_Frame::OnTerrainRestrictionsAdd(wxCommandEvent &event)
     {
         dataset->TerrainPassGraphicPointers.push_back(1);
     }
-    AddToList(dataset->TerrainRestrictions);
+    AddToList(dataset->terrains);
     ListTerrainRestrictions();
 }
 
@@ -142,7 +142,7 @@ void AGE_Frame::OnTerrainRestrictionsInsert(wxCommandEvent &event)
         dataset->TerrainPassGraphicPointers.insert(
             dataset->TerrainPassGraphicPointers.begin() + TerRestrictIDs.front(), 1);
     }
-    InsertToList(dataset->TerrainRestrictions, TerRestrictIDs.front());
+    InsertToList(dataset->terrains, TerRestrictIDs.front());
     ListTerrainRestrictions();
 }
 
@@ -159,7 +159,7 @@ void AGE_Frame::OnTerrainRestrictionsDelete(wxCommandEvent &event)
     {
         DeleteFromList(dataset->TerrainPassGraphicPointers, TerRestrictIDs);
     }
-    DeleteFromList(dataset->TerrainRestrictions, TerRestrictIDs);
+    DeleteFromList(dataset->terrains, TerRestrictIDs);
     ListTerrainRestrictions();
 }
 
@@ -176,7 +176,7 @@ void AGE_Frame::OnTerrainRestrictionsCopy(wxCommandEvent &event)
     {
         CopyFromList(dataset->TerrainPassGraphicPointers, TerRestrictIDs, copies.TRptr2);
     }
-    CopyFromList(dataset->TerrainRestrictions, TerRestrictIDs, copies.TerrainRestriction);
+    CopyFromList(dataset->terrains, TerRestrictIDs, copies.TerrainRestriction);
     TerRestrict_TerRestrict_ListV->SetFocus();
 }
 
@@ -194,7 +194,7 @@ void AGE_Frame::OnTerrainRestrictionsPaste(wxCommandEvent &event)
     {
         PasteToList(dataset->TerrainPassGraphicPointers, TerRestrictIDs, copies.TRptr2);
     }
-    PasteToList(dataset->TerrainRestrictions, TerRestrictIDs, copies.TerrainRestriction);
+    PasteToList(dataset->terrains, TerRestrictIDs, copies.TerrainRestriction);
     ListTerrainRestrictions();
 }
 
@@ -211,7 +211,7 @@ void AGE_Frame::OnTerrainRestrictionsPasteInsert(wxCommandEvent &event)
     {
         PasteInsertToList(dataset->TerrainPassGraphicPointers, TerRestrictIDs.front(), copies.TRptr2);
     }
-    PasteInsertToList(dataset->TerrainRestrictions, TerRestrictIDs.front(), copies.TerrainRestriction);
+    PasteInsertToList(dataset->terrains, TerRestrictIDs.front(), copies.TerrainRestriction);
     ListTerrainRestrictions();
 }
 
@@ -225,11 +225,11 @@ void AGE_Frame::OnTerrainRestrictionsTerrainCopy(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    CopyFromList(dataset->TerrainRestrictions[TerRestrictIDs.front()].PassableBuildableDmgMultiplier, TerRestrictTerIDs,
+    CopyFromList(dataset->terrains[TerRestrictIDs.front()].PassableBuildableDmgMultiplier, TerRestrictTerIDs,
         copies.TerrainRestrictionSubAccess);
     if (GenieVersion >= genie::GV_AoKA || (GenieVersion >= genie::GV_Tapsa && GenieVersion <= genie::GV_LatestTap))
     {
-        CopyFromList(dataset->TerrainRestrictions[TerRestrictIDs.front()].TerrainPassGraphics, TerRestrictTerIDs,
+        CopyFromList(dataset->terrains[TerRestrictIDs.front()].extra_terrain_info, TerRestrictTerIDs,
             copies.TerrainRestrictionSubGraphics);
     }
     TerRestrict_Terrains_ListV->SetFocus();
@@ -252,7 +252,7 @@ void AGE_Frame::OnTerrainRestrictionsTerrainPaste(wxCommandEvent &event)
         {
             for (size_t loop = 0; loop < CopyCount; ++loop)
             {
-                dataset->TerrainRestrictions[TerRestrictIDs.front()]
+                dataset->terrains[TerRestrictIDs.front()]
                     .PassableBuildableDmgMultiplier[TerRestrictTerIDs[loop]] = copies.TerrainRestrictionSubAccess[loop];
             }
             if (GenieVersion >= genie::GV_AoKA ||
@@ -261,7 +261,7 @@ void AGE_Frame::OnTerrainRestrictionsTerrainPaste(wxCommandEvent &event)
                 for (size_t loop = 0; loop < CopyCount; ++loop)
                 {
                     copies.TerrainRestrictionSubGraphics[loop].setGameVersion(GenieVersion);
-                    dataset->TerrainRestrictions[TerRestrictIDs.front()].TerrainPassGraphics[TerRestrictTerIDs[loop]] =
+                    dataset->terrains[TerRestrictIDs.front()].extra_terrain_info[TerRestrictTerIDs[loop]] =
                         copies.TerrainRestrictionSubGraphics[loop];
                 }
             }
@@ -270,14 +270,14 @@ void AGE_Frame::OnTerrainRestrictionsTerrainPaste(wxCommandEvent &event)
     else
     {
         if (CopyCount + TerRestrictTerIDs.front() >
-            dataset->TerrainRestrictions[TerRestrictIDs.front()].PassableBuildableDmgMultiplier.size())
+            dataset->terrains[TerRestrictIDs.front()].PassableBuildableDmgMultiplier.size())
         {
             CopyCount -= CopyCount + TerRestrictTerIDs.front() -
-                dataset->TerrainRestrictions[TerRestrictIDs.front()].PassableBuildableDmgMultiplier.size();
+                dataset->terrains[TerRestrictIDs.front()].PassableBuildableDmgMultiplier.size();
         }
         for (size_t loop = 0; loop < CopyCount; ++loop)
         {
-            dataset->TerrainRestrictions[TerRestrictIDs.front()]
+            dataset->terrains[TerRestrictIDs.front()]
                 .PassableBuildableDmgMultiplier[TerRestrictTerIDs.front() + loop] =
                 copies.TerrainRestrictionSubAccess[loop];
         }
@@ -286,8 +286,8 @@ void AGE_Frame::OnTerrainRestrictionsTerrainPaste(wxCommandEvent &event)
             for (size_t loop = 0; loop < CopyCount; ++loop)
             {
                 copies.TerrainRestrictionSubGraphics[loop].setGameVersion(GenieVersion);
-                dataset->TerrainRestrictions[TerRestrictIDs.front()]
-                    .TerrainPassGraphics[TerRestrictTerIDs.front() + loop] = copies.TerrainRestrictionSubGraphics[loop];
+                dataset->terrains[TerRestrictIDs.front()]
+                    .extra_terrain_info[TerRestrictTerIDs.front() + loop] = copies.TerrainRestrictionSubGraphics[loop];
             }
         }
     }
@@ -300,7 +300,7 @@ void AGE_Frame::CreateTerrainRestrictionControls()
 
     TerRestrict_Main = new wxBoxSizer(wxHORIZONTAL);
     TerRestrict_TerRestrict_Buttons = new wxGridSizer(3, 0, 0);
-    TerRestrict_TerRestrict = new wxStaticBoxSizer(wxVERTICAL, Tab_TerrainRestrictions, "Terrain Tables");
+    TerRestrict_TerRestrict = new wxStaticBoxSizer(wxVERTICAL, Tab_TerrainRestrictions, "Terrain Info");
     TerRestrict_TerRestrict_Search = new wxTextCtrl(Tab_TerrainRestrictions, wxID_ANY);
     TerRestrict_TerRestrict_Search_R = new wxTextCtrl(Tab_TerrainRestrictions, wxID_ANY);
     TerRestrict_TerRestrict_ListV = new ProperList(Tab_TerrainRestrictions, ASize(200, 100));
@@ -331,9 +331,9 @@ void AGE_Frame::CreateTerrainRestrictionControls()
         "You cannot build on it.\n > 0.05  You can build on it.\nDamage Multiplier:\n 0  Damage multiplier is 1.\n > 0 "
         " Damage multipler is as specified.\nStar Wars: < 1  Damage multiplier is 1.");
     TerRestrict_Graphics_Holder = new wxBoxSizer(wxVERTICAL);
-    TerRestrict_Graphics_Text[0] = new SolidText(Tab_TerrainRestrictions, " Exit Tile Graphic");
-    TerRestrict_Graphics_Text[1] = new SolidText(Tab_TerrainRestrictions, " Enter Tile Graphic");
-    TerRestrict_Graphics_Text[2] = new SolidText(Tab_TerrainRestrictions, " Walk Tile Graphic");
+    TerRestrict_Graphics_Text[0] = new SolidText(Tab_TerrainRestrictions, " Exit Tile Sprite");
+    TerRestrict_Graphics_Text[1] = new SolidText(Tab_TerrainRestrictions, " Enter Tile Sprite");
+    TerRestrict_Graphics_Text[2] = new SolidText(Tab_TerrainRestrictions, " Walk Tile Sprite");
     for (size_t loop = 0; loop < 3; ++loop)
     {
         TerRestrict_Graphics[loop] =
@@ -342,7 +342,7 @@ void AGE_Frame::CreateTerrainRestrictionControls()
             new LinkedComboBox(Tab_TerrainRestrictions, TerRestrict_Graphics[loop], &graphic_names);
         GraphicComboBoxList.push_back(TerRestrict_Graphics_ComboBox[loop]);
     }
-    TerRestrict_Amount_Text = new SolidText(Tab_TerrainRestrictions, " Walk Graphic Rate");
+    TerRestrict_Amount_Text = new SolidText(Tab_TerrainRestrictions, " Walk Sprite Rate");
     TerRestrict_Amount = new NumberControl(CFloat, Tab_TerrainRestrictions, this, &uiGroupRestriction);
 
     TerRestrict_TerRestrict_Buttons->Add(TerRestrict_Add, 1, wxEXPAND);

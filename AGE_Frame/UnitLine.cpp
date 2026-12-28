@@ -153,22 +153,22 @@ void AGE_Frame::OnUnitLinesPasteInsert(wxCommandEvent &event)
 std::string AGE_Frame::GetUnitLineUnitName(int Unit) const
 {
     std::string name = FormatInt(Unit) + " ";
-    if (dataset->Civs.front().Units.size() <= Unit)
+    if (dataset->master_players.front().master_objects.size() <= Unit)
     {
-        return name + "Nonexistent Unit";
+        return name + "NULL" /* Nonexistent Unit */;
     }
 
-    std::string DynamicName = GetLocalizedString(dataset->Civs.front().Units[Unit].LanguageDLLName, 64);
+    std::string DynamicName = GetLocalizedString(dataset->master_players.front().master_objects[Unit].string_id, 64);
     if (!DynamicName.empty())
     {
         return name + DynamicName;
     }
 
-    if (!dataset->Civs.front().Units[Unit].Name.empty())
+    if (!dataset->master_players.front().master_objects[Unit].name.empty())
     {
-        return name + dataset->Civs.front().Units[Unit].Name;
+        return name + dataset->master_players.front().master_objects[Unit].name;
     }
-    return name + "New Unit";
+    return name + "NULL" /* New Unit */;
 }
 
 void AGE_Frame::OnUnitLineUnitsSearch(wxCommandEvent &event)

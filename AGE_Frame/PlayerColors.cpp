@@ -12,7 +12,7 @@ std::string AGE_Frame::GetPlayerColorName(int index) const
 {
     if (GenieVersion < genie::GV_AoKE3)
     {
-        return dataset->PlayerColours[index].Name;
+        return dataset->color_tables[index].color_table_name;
     }
     return "Color " + FormatInt(index);
 }
@@ -30,10 +30,10 @@ void AGE_Frame::InitPlayerColors()
 
     Colors_Colors_ListV->Sweep();
     color_names.Clear();
-    color_names.Alloc(1 + dataset->PlayerColours.size());
+    color_names.Alloc(1 + dataset->color_tables.size());
     color_names.Add("-1 - None");
 
-    for (size_t loop = 0; loop < dataset->PlayerColours.size(); ++loop)
+    for (size_t loop = 0; loop < dataset->color_tables.size(); ++loop)
     {
         std::string Name = std::format("{} - {}", FormatInt(loop), GetPlayerColorName(loop));
         if (SearchMatches(Name))
@@ -61,28 +61,28 @@ void AGE_Frame::OnPlayerColorSelect(wxCommandEvent &event)
     }
     Colors_ID->clear();
 
-    genie::PlayerColour *PlayerColorPointer = 0;
+    genie::RGE_Color_Table *PlayerColorPointer = 0;
     for (size_t loop = selections; loop-- > 0;)
     {
-        PlayerColorPointer = &dataset->PlayerColours[ColorIDs[loop]];
+        PlayerColorPointer = &dataset->color_tables[ColorIDs[loop]];
 
-        Colors_ID->prepend(&PlayerColorPointer->ID);
-        Colors_MinimapColor->prepend(&PlayerColorPointer->MinimapColour);
+        Colors_ID->prepend(&PlayerColorPointer->id);
+        Colors_MinimapColor->prepend(&PlayerColorPointer->MiniMapColor1);
         if (GenieVersion < genie::GV_AoKE3) //  AoE and RoR
         {
-            Colors_Name->prepend(&PlayerColorPointer->Name);
-            Colors_ResourceID->prepend(&PlayerColorPointer->ResourceID);
-            Colors_Type->prepend(&PlayerColorPointer->Type);
+            Colors_Name->prepend(&PlayerColorPointer->color_table_name);
+            Colors_ResourceID->prepend(&PlayerColorPointer->resource_id);
+            Colors_Type->prepend(&PlayerColorPointer->type);
         }
         else //  Above AoE and RoR
         {
-            Colors_PlayerPalette->prepend(&PlayerColorPointer->PlayerColorBase);
+            Colors_PlayerPalette->prepend(&PlayerColorPointer->ColorTransformBase);
             Colors_OutlineColor->prepend(&PlayerColorPointer->UnitOutlineColor);
-            Colors_SelectionColor1->prepend(&PlayerColorPointer->UnitSelectionColor1);
-            Colors_SelectionColor2->prepend(&PlayerColorPointer->UnitSelectionColor2);
-            Colors_MinimapColor2->prepend(&PlayerColorPointer->MinimapColor2);
-            Colors_MinimapColor3->prepend(&PlayerColorPointer->MinimapColor3);
-            Colors_ReferenceID->prepend(&PlayerColorPointer->StatisticsText);
+            Colors_SelectionColor1->prepend(&PlayerColorPointer->SelectionColor1);
+            Colors_SelectionColor2->prepend(&PlayerColorPointer->SelectionColor2);
+            Colors_MinimapColor2->prepend(&PlayerColorPointer->MiniMapColor2);
+            Colors_MinimapColor3->prepend(&PlayerColorPointer->MiniMapColor3);
+            Colors_ReferenceID->prepend(&PlayerColorPointer->reference_id);
         }
     }
     SetStatusText(
@@ -95,7 +95,7 @@ void AGE_Frame::OnPlayerColorSelect(wxCommandEvent &event)
     Colors_ID->refill();
     if (PlayerColorPointer && !palettes.empty() && !palettes.front().empty())
     {
-        genie::Color minimap = palettes.front()[(uint8_t)PlayerColorPointer->MinimapColour];
+        genie::Color minimap = palettes.front()[(uint8_t)PlayerColorPointer->MiniMapColor1];
         setForeAndBackColors(Colors_MinimapColor, wxColour(minimap.r, minimap.g, minimap.b));
 
         if (GenieVersion < genie::GV_AoKE3)
@@ -105,14 +105,14 @@ void AGE_Frame::OnPlayerColorSelect(wxCommandEvent &event)
         else
         {
             playerColorID = (uint8_t)PlayerColorPointer->UnitOutlineColor;
-            playerColorStart = (uint8_t)PlayerColorPointer->PlayerColorBase;
+            playerColorStart = (uint8_t)PlayerColorPointer->ColorTransformBase;
 
             genie::Color playerColor = palettes.front()[playerColorID];
             genie::Color paletteStart = palettes.front()[playerColorStart];
-            genie::Color minimap2 = palettes.front()[(uint8_t)PlayerColorPointer->MinimapColor2];
-            genie::Color minimap3 = palettes.front()[(uint8_t)PlayerColorPointer->MinimapColor3];
-            genie::Color selection1 = palettes.front()[(uint8_t)PlayerColorPointer->UnitSelectionColor1];
-            genie::Color selection2 = palettes.front()[(uint8_t)PlayerColorPointer->UnitSelectionColor2];
+            genie::Color minimap2 = palettes.front()[(uint8_t)PlayerColorPointer->MiniMapColor2];
+            genie::Color minimap3 = palettes.front()[(uint8_t)PlayerColorPointer->MiniMapColor3];
+            genie::Color selection1 = palettes.front()[(uint8_t)PlayerColorPointer->SelectionColor1];
+            genie::Color selection2 = palettes.front()[(uint8_t)PlayerColorPointer->SelectionColor2];
 
             setForeAndBackColors(Colors_OutlineColor, wxColour(playerColor.r, playerColor.g, playerColor.b));
             setForeAndBackColors(Colors_PlayerPalette, wxColour(paletteStart.r, paletteStart.g, paletteStart.b));
@@ -169,7 +169,7 @@ void AGE_Frame::OnPlayerColorsAdd(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    AddToList(dataset->PlayerColours);
+    AddToList(dataset->color_tables);
     ListPlayerColors();
 }
 
@@ -182,7 +182,7 @@ void AGE_Frame::OnPlayerColorsInsert(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    InsertToList(dataset->PlayerColours, ColorIDs.front());
+    InsertToList(dataset->color_tables, ColorIDs.front());
     ListPlayerColors();
 }
 
@@ -195,7 +195,7 @@ void AGE_Frame::OnPlayerColorsDelete(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    DeleteFromList(dataset->PlayerColours, ColorIDs);
+    DeleteFromList(dataset->color_tables, ColorIDs);
     ListPlayerColors();
 }
 
@@ -208,7 +208,7 @@ void AGE_Frame::OnPlayerColorsCopy(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    CopyFromList(dataset->PlayerColours, ColorIDs, copies.PlayerColor);
+    CopyFromList(dataset->color_tables, ColorIDs, copies.PlayerColor);
     Colors_Colors_ListV->SetFocus();
     if (palettes.size())
     {
@@ -226,7 +226,7 @@ void AGE_Frame::OnPlayerColorsPaste(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    PasteToList(dataset->PlayerColours, ColorIDs, copies.PlayerColor);
+    PasteToList(dataset->color_tables, ColorIDs, copies.PlayerColor);
     ListPlayerColors();
 }
 
@@ -239,7 +239,7 @@ void AGE_Frame::OnPlayerColorsPasteInsert(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    PasteInsertToList(dataset->PlayerColours, ColorIDs.front(), copies.PlayerColor);
+    PasteInsertToList(dataset->color_tables, ColorIDs.front(), copies.PlayerColor);
     ListPlayerColors();
 }
 
@@ -248,7 +248,7 @@ void AGE_Frame::CreatePlayerColorControls()
     Colors_Main = new wxBoxSizer(wxHORIZONTAL);
     Tab_PlayerColors = new ATabPage(TabBar_Main);
 
-    Colors_Colors = new wxStaticBoxSizer(wxVERTICAL, Tab_PlayerColors, "Player Colors");
+    Colors_Colors = new wxStaticBoxSizer(wxVERTICAL, Tab_PlayerColors, "Color Tables");
     Colors_Colors_Search = new wxTextCtrl(Tab_PlayerColors, wxID_ANY);
     Colors_Colors_Search_R = new wxTextCtrl(Tab_PlayerColors, wxID_ANY);
     Colors_Colors_ListV = new ProperList(Tab_PlayerColors, ASize(200, 100));
@@ -275,18 +275,18 @@ void AGE_Frame::CreatePlayerColorControls()
     Colors_MinimapColor3_Holder = new wxBoxSizer(wxVERTICAL);
     Colors_Type_Holder = new wxBoxSizer(wxVERTICAL);
     Colors_ReferenceID_Holder = new wxBoxSizer(wxVERTICAL);
-    Colors_Name_Text = new SolidText(Tab_PlayerColors, " Filename");
+    Colors_Name_Text = new SolidText(Tab_PlayerColors, " Color Table Name");
     Colors_ID_Text = new SolidText(Tab_PlayerColors, " ID");
-    Colors_ResourceID_Text = new SolidText(Tab_PlayerColors, "DRS Resource *");
-    Colors_PlayerPalette_Text = new SolidText(Tab_PlayerColors, " Player Color Base *");
-    Colors_OutlineColor_Text = new SolidText(Tab_PlayerColors, " Outline Color *");
-    Colors_SelectionColor1_Text = new SolidText(Tab_PlayerColors, " Select Color 1 *");
-    Colors_SelectionColor2_Text = new SolidText(Tab_PlayerColors, " Select Color 2 *");
-    Colors_MinimapColor_Text = new SolidText(Tab_PlayerColors, " Minimap Color *");
+    Colors_ResourceID_Text = new SolidText(Tab_PlayerColors, "Resource ID *");
+    Colors_PlayerPalette_Text = new SolidText(Tab_PlayerColors, " Color Transf. Base *");
+    Colors_OutlineColor_Text = new SolidText(Tab_PlayerColors, " Unit Outline Color *");
+    Colors_SelectionColor1_Text = new SolidText(Tab_PlayerColors, " Selection Color 1 *");
+    Colors_SelectionColor2_Text = new SolidText(Tab_PlayerColors, " Selection Color 2 *");
+    Colors_MinimapColor_Text = new SolidText(Tab_PlayerColors, " Minimap Color 1 *");
     Colors_MinimapColor2_Text = new SolidText(Tab_PlayerColors, " Minimap Color 2 *");
     Colors_MinimapColor3_Text = new SolidText(Tab_PlayerColors, " Minimap Color 3 *");
     Colors_Type_Text = new SolidText(Tab_PlayerColors, " Type *");
-    Colors_ReferenceID_Text = new SolidText(Tab_PlayerColors, " Statistics Text");
+    Colors_ReferenceID_Text = new SolidText(Tab_PlayerColors, " Reference ID");
     Colors_Name = new StringControl(Tab_PlayerColors, this, &uiGroupColor, 30, false);
     Colors_ID = new NumberControl(CLong, Tab_PlayerColors, this, nullptr);
     Colors_ResourceID = new NumberControl(CShort, Tab_PlayerColors, this, &uiGroupColor);

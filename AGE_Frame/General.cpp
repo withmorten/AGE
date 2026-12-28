@@ -77,23 +77,23 @@ void AGE_Frame::OnMapsRefresh(wxCommandEvent &event)
     {
         box->clear();
     }
-    General_VFP->prepend(&dataset->TerrainBlock.VirtualFunctionPtr);
-    General_MapPointer->prepend(&dataset->TerrainBlock.MapPointer);
-    General_MapWidth->prepend(&dataset->TerrainBlock.MapWidth);
-    General_MapHeight->prepend(&dataset->TerrainBlock.MapHeight);
-    General_WorldWidth->prepend(&dataset->TerrainBlock.WorldWidth);
-    General_WorldHeight->prepend(&dataset->TerrainBlock.WorldHeight);
+    General_VFP->prepend(&dataset->map.VirtualFunctionPtr);
+    General_MapPointer->prepend(&dataset->map.map);
+    General_MapWidth->prepend(&dataset->map.map_width);
+    General_MapHeight->prepend(&dataset->map.map_height);
+    General_WorldWidth->prepend(&dataset->map.world_width);
+    General_WorldHeight->prepend(&dataset->map.world_height);
     if (GenieVersion >= genie::GV_AoE)
     {
-        General_TileSizesPadding->prepend(&dataset->TerrainBlock.PaddingTS);
+        General_TileSizesPadding->prepend(&dataset->map.PaddingTS);
     }
     for (size_t loop = 0, slot = 0; loop < genie::SharedTerrain::TILE_TYPE_COUNT; ++loop)
     {
-        General_TileSizes[slot++]->prepend(&dataset->TerrainBlock.TileSizes[loop].Width);
-        General_TileSizes[slot++]->prepend(&dataset->TerrainBlock.TileSizes[loop].Height);
+        General_TileSizes[slot++]->prepend(&dataset->map.tilesizes[loop].width);
+        General_TileSizes[slot++]->prepend(&dataset->map.tilesizes[loop].height);
         if (GenieVersion >= genie::GV_AoE)
         {
-            General_TileSizes[slot++]->prepend(&dataset->TerrainBlock.TileSizes[loop].DeltaY);
+            General_TileSizes[slot++]->prepend(&dataset->map.tilesizes[loop].y_delta);
         }
         else
         {
@@ -101,56 +101,56 @@ void AGE_Frame::OnMapsRefresh(wxCommandEvent &event)
         }
     }
 
-    MapRowOffset->prepend(&dataset->TerrainBlock.MapRowOffset);
+    MapRowOffset->prepend(&dataset->map.map_row_offset);
     if (GenieVersion >= genie::GV_AoKA)
     {
-        MapMinX->prepend(&dataset->TerrainBlock.MapMinX);
-        MapMinY->prepend(&dataset->TerrainBlock.MapMinY);
-        MapMaxX->prepend(&dataset->TerrainBlock.MapMaxX);
-        MapMaxY->prepend(&dataset->TerrainBlock.MapMaxY);
+        MapMinX->prepend(&dataset->map.map_min_x);
+        MapMinY->prepend(&dataset->map.map_min_y);
+        MapMaxX->prepend(&dataset->map.map_max_x);
+        MapMaxY->prepend(&dataset->map.map_max_y);
     }
     if (GenieVersion >= genie::GV_AoK)
     {
-        MapMaxXplus1->prepend(&dataset->TerrainBlock.MapMaxXplus1);
-        MapMaxYplus1->prepend(&dataset->TerrainBlock.MapMaxYplus1);
+        MapMaxXplus1->prepend(&dataset->map.map_max_xplus1);
+        MapMaxYplus1->prepend(&dataset->map.map_max_yplus1);
     }
-    MaxTerrain->prepend(&dataset->TerrainBlock.MaxTerrain);
-    TileWidth->prepend(&dataset->TerrainBlock.TileWidth);
-    TileHeight->prepend(&dataset->TerrainBlock.TileHeight);
-    TileHalfHeight->prepend(&dataset->TerrainBlock.TileHalfHeight);
-    TileHalfWidth->prepend(&dataset->TerrainBlock.TileHalfWidth);
-    ElevHeight->prepend(&dataset->TerrainBlock.ElevHeight);
-    CurRow->prepend(&dataset->TerrainBlock.CurRow);
-    CurCol->prepend(&dataset->TerrainBlock.CurCol);
-    BlockBegRow->prepend(&dataset->TerrainBlock.BlockBegRow);
-    BlockEndRow->prepend(&dataset->TerrainBlock.BlockEndRow);
-    BlockBegCol->prepend(&dataset->TerrainBlock.BlockBegCol);
-    BlockEndCol->prepend(&dataset->TerrainBlock.BlockEndCol);
-    SearchMapPtr->prepend(&dataset->TerrainBlock.SearchMapPtr);
-    SearchMapRowsPtr->prepend(&dataset->TerrainBlock.SearchMapRowsPtr);
-    AnyFrameChange->prepend(&dataset->TerrainBlock.AnyFrameChange);
-    MapVisibleFlag->prepend(&dataset->TerrainBlock.MapVisibleFlag);
-    FogFlag->prepend(&dataset->TerrainBlock.FogFlag);
+    MaxTerrain->prepend(&dataset->map.max_terrain);
+    TileWidth->prepend(&dataset->map.tile_width);
+    TileHeight->prepend(&dataset->map.tile_height);
+    TileHalfHeight->prepend(&dataset->map.tile_half_height);
+    TileHalfWidth->prepend(&dataset->map.tile_half_width);
+    ElevHeight->prepend(&dataset->map.elev_height);
+    CurRow->prepend(&dataset->map.cur_row);
+    CurCol->prepend(&dataset->map.cur_col);
+    BlockBegRow->prepend(&dataset->map.block_beg_row);
+    BlockEndRow->prepend(&dataset->map.block_end_row);
+    BlockBegCol->prepend(&dataset->map.block_beg_col);
+    BlockEndCol->prepend(&dataset->map.block_end_col);
+    SearchMapPtr->prepend(&dataset->map.search_map);
+    SearchMapRowsPtr->prepend(&dataset->map.search_map_rows);
+    AnyFrameChange->prepend(&dataset->map.any_frame_change);
+    MapVisibleFlag->prepend(&dataset->map.map_visible_flag);
+    FogFlag->prepend(&dataset->map.fog_flag);
 
-    for (size_t loop = 0; loop < dataset->TerrainBlock.SomeBytes.size(); ++loop)
+    for (size_t loop = 0; loop < dataset->map.SomeBytes.size(); ++loop)
     {
-        General_SomeBytes[loop]->prepend(&dataset->TerrainBlock.SomeBytes[loop]);
+        General_SomeBytes[loop]->prepend(&dataset->map.SomeBytes[loop]);
     }
-    for (size_t loop = 0; loop < dataset->TerrainBlock.SomeInt32.size(); ++loop)
+    for (size_t loop = 0; loop < dataset->map.SomeInt32.size(); ++loop)
     {
-        General_Something[loop]->prepend(&dataset->TerrainBlock.SomeInt32[loop]);
+        General_Something[loop]->prepend(&dataset->map.SomeInt32[loop]);
     }
-    RMS_MapsPtr->prepend(&dataset->RandomMaps.RandomMapsPtr);
+    RMS_MapsPtr->prepend(&dataset->random_map.RandomMapsPtr);
     if (GenieVersion >= genie::GV_AoKA)
     {
-        General_TTKnown[0]->prepend(&dataset->TimeSlice);
-        General_TTKnown[1]->prepend(&dataset->UnitKillRate);
-        General_TTKnown[2]->prepend(&dataset->UnitKillTotal);
-        General_TTKnown[3]->prepend(&dataset->UnitHitPointRate);
-        General_TTKnown[4]->prepend(&dataset->UnitHitPointTotal);
-        General_TTKnown[5]->prepend(&dataset->RazingKillRate);
-        General_TTKnown[6]->prepend(&dataset->RazingKillTotal);
-        General_TTKnown[7]->prepend(&dataset->TechTree.TotalUnitTechGroups);
+        General_TTKnown[0]->prepend(&dataset->time_slice);
+        General_TTKnown[1]->prepend(&dataset->unit_kill_rate);
+        General_TTKnown[2]->prepend(&dataset->unit_kill_total);
+        General_TTKnown[3]->prepend(&dataset->unit_hit_point_rate);
+        General_TTKnown[4]->prepend(&dataset->unit_hit_point_total);
+        General_TTKnown[5]->prepend(&dataset->razing_kill_rate);
+        General_TTKnown[6]->prepend(&dataset->razing_kill_total);
+        General_TTKnown[7]->prepend(&dataset->tech_tree_help.number_grps);
         if (GenieVersion >= genie::GV_SWGB)
         {
             General_WaypointSprite->prepend(&dataset->WaypointSprite);
@@ -266,10 +266,10 @@ void AGE_Frame::CreateGeneralControls()
     MaxTerrain_Text = new SolidText(General_Scroller, " Max Terrain");
     MaxTerrain = new NumberControl(CShort, General_Scroller, this, &uiGroupMaps);
     TileWidth_Sizer = new wxBoxSizer(wxVERTICAL);
-    TileWidth_Text = new SolidText(General_Scroller, " Tile Width");
+    TileWidth_Text = new SolidText(General_Scroller, " Map Tile Width");
     TileWidth = new NumberControl(CShort, General_Scroller, this, &uiGroupMaps);
     TileHeight_Sizer = new wxBoxSizer(wxVERTICAL);
-    TileHeight_Text = new SolidText(General_Scroller, " Tile Height");
+    TileHeight_Text = new SolidText(General_Scroller, " Map Tile Height");
     TileHeight = new NumberControl(CShort, General_Scroller, this, &uiGroupMaps);
     TileHalfHeight_Sizer = new wxBoxSizer(wxVERTICAL);
     TileHalfHeight_Text = new SolidText(General_Scroller, " Tile Half Height");
@@ -278,7 +278,7 @@ void AGE_Frame::CreateGeneralControls()
     TileHalfWidth_Text = new SolidText(General_Scroller, " Tile Half Width");
     TileHalfWidth = new NumberControl(CShort, General_Scroller, this, &uiGroupMaps);
     ElevHeight_Sizer = new wxBoxSizer(wxVERTICAL);
-    ElevHeight_Text = new SolidText(General_Scroller, " Elevation Height");
+    ElevHeight_Text = new SolidText(General_Scroller, " Elev Height");
     ElevHeight = new NumberControl(CShort, General_Scroller, this, &uiGroupMaps);
     CurRow_Sizer = new wxBoxSizer(wxVERTICAL);
     CurRow_Text = new SolidText(General_Scroller, " Current Row");
@@ -519,7 +519,7 @@ std::string AGE_Frame::GetRandomMapName(int index) const
 {
     if (GenieVersion >= genie::GV_AoK)
     {
-        return "Map " + FormatInt(dataset->RandomMaps.Maps[index].MapID);
+        return "Map " + FormatInt(dataset->random_map.maps[index].map_id);
     }
     std::string Name;
     switch (index)
@@ -536,7 +536,7 @@ std::string AGE_Frame::GetRandomMapName(int index) const
         case 9:  Name = "Gigantic ("; break;
         default: Name = "Map (";
     }
-    return Name + FormatInt(dataset->RandomMaps.Maps[index].MapID) + ")";
+    return Name + FormatInt(dataset->random_map.maps[index].map_id) + ")";
 }
 
 void AGE_Frame::ListRandomMaps()
@@ -552,7 +552,7 @@ void AGE_Frame::InitRandomMaps()
 
     Unknowns_ListV->Sweep();
 
-    for (size_t loop = 0; loop < dataset->RandomMaps.Maps.size(); ++loop)
+    for (size_t loop = 0; loop < dataset->random_map.maps.size(); ++loop)
     {
         std::string Name = std::format("{} - {}", FormatInt(loop), GetRandomMapName(loop));
         if (SearchMatches(Name))
@@ -573,21 +573,21 @@ void AGE_Frame::OnRandomMapSelect(wxCommandEvent &event)
     {
         box->clear();
     }
-    genie::MapInfo *map_ptr;
+    genie::RGE_Map_Data_Entry *map_ptr;
     for (size_t sel = selections; sel-- > 0;)
     {
-        map_ptr = &dataset->RandomMaps.Maps[RandomMapIDs[sel]];
+        map_ptr = &dataset->random_map.maps[RandomMapIDs[sel]];
 
-        RMS_MapID->prepend(&map_ptr->MapID);
-        RMS_LandData[0]->prepend(&map_ptr->BorderSouthWest);
-        RMS_LandData[1]->prepend(&map_ptr->BorderNorthWest);
-        RMS_LandData[2]->prepend(&map_ptr->BorderNorthEast);
-        RMS_LandData[3]->prepend(&map_ptr->BorderSouthEast);
-        RMS_LandData[4]->prepend(&map_ptr->BorderUsage);
-        RMS_LandData[5]->prepend(&map_ptr->WaterShape);
-        RMS_LandData[6]->prepend(&map_ptr->BaseTerrain);
-        RMS_LandData[7]->prepend(&map_ptr->LandCoverage);
-        RMS_LandData[8]->prepend(&map_ptr->UnusedID);
+        RMS_MapID->prepend(&map_ptr->map_id);
+        RMS_LandData[0]->prepend(&map_ptr->map_edge_buffer1);
+        RMS_LandData[1]->prepend(&map_ptr->map_edge_buffer2);
+        RMS_LandData[2]->prepend(&map_ptr->map_edge_buffer3);
+        RMS_LandData[3]->prepend(&map_ptr->map_edge_buffer4);
+        RMS_LandData[4]->prepend(&map_ptr->map_edge_fade);
+        RMS_LandData[5]->prepend(&map_ptr->land_placement_edge);
+        RMS_LandData[6]->prepend(&map_ptr->base_terrain);
+        RMS_LandData[7]->prepend(&map_ptr->grown_land_percent);
+        RMS_LandData[8]->prepend(&map_ptr->id);
         RMS_LandsPtr->prepend(&map_ptr->MapLandsPtr);
         RMS_TerrainsPtr->prepend(&map_ptr->MapTerrainsPtr);
         RMS_UnitsPtr->prepend(&map_ptr->MapUnitsPtr);
@@ -614,7 +614,7 @@ void AGE_Frame::OnRandomMapAdd(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    AddToList(dataset->RandomMaps.Maps);
+    AddToList(dataset->random_map.maps);
     ListRandomMaps();
 }
 
@@ -627,7 +627,7 @@ void AGE_Frame::OnRandomMapInsert(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    InsertToList(dataset->RandomMaps.Maps, RandomMapIDs.front());
+    InsertToList(dataset->random_map.maps, RandomMapIDs.front());
     ListRandomMaps();
 }
 
@@ -640,7 +640,7 @@ void AGE_Frame::OnRandomMapDelete(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    DeleteFromList(dataset->RandomMaps.Maps, RandomMapIDs);
+    DeleteFromList(dataset->random_map.maps, RandomMapIDs);
     ListRandomMaps();
 }
 
@@ -653,7 +653,7 @@ void AGE_Frame::OnRandomMapCopy(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    CopyFromList(dataset->RandomMaps.Maps, RandomMapIDs, copies.Map);
+    CopyFromList(dataset->random_map.maps, RandomMapIDs, copies.Map);
     Unknowns_Paste->Enable(true);
     Unknowns_PasteInsert->Enable(true);
     Unknowns_ListV->SetFocus();
@@ -668,7 +668,7 @@ void AGE_Frame::OnRandomMapPaste(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    PasteToList(dataset->RandomMaps.Maps, RandomMapIDs, copies.Map);
+    PasteToList(dataset->random_map.maps, RandomMapIDs, copies.Map);
     ListRandomMaps();
 }
 
@@ -681,7 +681,7 @@ void AGE_Frame::OnRandomMapPasteInsert(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    PasteInsertToList(dataset->RandomMaps.Maps, RandomMapIDs.front(), copies.Map);
+    PasteInsertToList(dataset->random_map.maps, RandomMapIDs.front(), copies.Map);
     ListRandomMaps();
 }
 
@@ -693,7 +693,7 @@ void AGE_Frame::OnMapLandSearch(wxCommandEvent &event)
 
 std::string AGE_Frame::GetMapLandName(int index) const
 {
-    return "Land " + FormatInt(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapLands[index].LandID);
+    return "Land " + FormatInt(dataset->random_map.maps[RandomMapIDs.front()].land[index].land_id);
 }
 
 void AGE_Frame::ListMapLands()
@@ -702,9 +702,9 @@ void AGE_Frame::ListMapLands()
 
     RMS_Land_ListV->Sweep();
 
-    if (!dataset->RandomMaps.Maps.empty() && !RandomMapIDs.empty())
+    if (!dataset->random_map.maps.empty() && !RandomMapIDs.empty())
     {
-        for (size_t loop = 0; loop < dataset->RandomMaps.Maps[RandomMapIDs.front()].MapLands.size(); ++loop)
+        for (size_t loop = 0; loop < dataset->random_map.maps[RandomMapIDs.front()].land.size(); ++loop)
         {
             std::string Name = std::format("{} - {}", FormatInt(loop), GetMapLandName(loop));
             if (SearchMatches(Name))
@@ -730,26 +730,26 @@ void AGE_Frame::OnMapLandSelect(wxCommandEvent &event)
         box->clear();
     }
 
-    genie::MapLand *land_ptr;
+    genie::RGE_Land_Data_Entry *land_ptr;
     for (size_t sel = selections; sel-- > 0;)
     {
-        land_ptr = &dataset->RandomMaps.Maps[RandomMapIDs.front()].MapLands[UnknownFSIDs[sel]];
+        land_ptr = &dataset->random_map.maps[RandomMapIDs.front()].land[UnknownFSIDs[sel]];
 
-        RMS_Land_LandID->prepend(&land_ptr->LandID);
-        RMS_Land_BaseTerrain->prepend(&land_ptr->Terrain);
-        RMS_Land_PlayerSpacing->prepend(&land_ptr->LandSpacing);
-        RMS_Land_BaseSize->prepend(&land_ptr->BaseSize);
-        RMS_Land_Zone->prepend(&land_ptr->Zone);
-        RMS_Land_PlacementType->prepend(&land_ptr->PlacementType);
+        RMS_Land_LandID->prepend(&land_ptr->land_id);
+        RMS_Land_BaseTerrain->prepend(&land_ptr->terrain_type);
+        RMS_Land_PlayerSpacing->prepend(&land_ptr->land_avoidance_tiles);
+        RMS_Land_BaseSize->prepend(&land_ptr->base_square_radius);
+        RMS_Land_Zone->prepend(&land_ptr->zone);
+        RMS_Land_PlacementType->prepend(&land_ptr->placement_type);
         RMS_Land_Padding1->prepend(&land_ptr->Padding1);
-        RMS_Land_X->prepend(&land_ptr->BaseX);
-        RMS_Land_Y->prepend(&land_ptr->BaseY);
-        RMS_Land_LandProportion->prepend(&land_ptr->LandProportion);
-        RMS_Land_ByPlayerFlag->prepend(&land_ptr->ByPlayerFlag);
+        RMS_Land_X->prepend(&land_ptr->x);
+        RMS_Land_Y->prepend(&land_ptr->y);
+        RMS_Land_LandProportion->prepend(&land_ptr->amount_of_land_used_percent);
+        RMS_Land_ByPlayerFlag->prepend(&land_ptr->by_player_flag);
         RMS_Land_Padding2->prepend(&land_ptr->Padding2);
-        RMS_Land_StartAreaRadius->prepend(&land_ptr->StartAreaRadius);
-        RMS_Land_TerrainEdgeFade->prepend(&land_ptr->TerrainEdgeFade);
-        RMS_Land_Clumpiness->prepend(&land_ptr->Clumpiness);
+        RMS_Land_StartAreaRadius->prepend(&land_ptr->radius);
+        RMS_Land_TerrainEdgeFade->prepend(&land_ptr->fade);
+        RMS_Land_Clumpiness->prepend(&land_ptr->clumpiness_factor);
     }
 
     for (AGETextCtrl *box : uiGroupRMBase)
@@ -767,7 +767,7 @@ void AGE_Frame::OnMapLandAdd(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    AddToList(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapLands);
+    AddToList(dataset->random_map.maps[RandomMapIDs.front()].land);
     ListMapLands();
 }
 
@@ -780,7 +780,7 @@ void AGE_Frame::OnMapLandInsert(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    InsertToList(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapLands, UnknownFSIDs.front());
+    InsertToList(dataset->random_map.maps[RandomMapIDs.front()].land, UnknownFSIDs.front());
     ListMapLands();
 }
 
@@ -793,7 +793,7 @@ void AGE_Frame::OnMapLandDelete(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    DeleteFromList(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapLands, UnknownFSIDs);
+    DeleteFromList(dataset->random_map.maps[RandomMapIDs.front()].land, UnknownFSIDs);
     ListMapLands();
 }
 
@@ -806,7 +806,7 @@ void AGE_Frame::OnMapLandCopy(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    CopyFromList(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapLands, UnknownFSIDs, copies.MapLand);
+    CopyFromList(dataset->random_map.maps[RandomMapIDs.front()].land, UnknownFSIDs, copies.MapLand);
     RMS_Land_Paste->Enable(true);
     RMS_Land_PasteInsert->Enable(true);
     RMS_Land_ListV->SetFocus();
@@ -821,7 +821,7 @@ void AGE_Frame::OnMapLandPaste(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    PasteToList(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapLands, UnknownFSIDs, copies.MapLand);
+    PasteToList(dataset->random_map.maps[RandomMapIDs.front()].land, UnknownFSIDs, copies.MapLand);
     ListMapLands();
 }
 
@@ -834,7 +834,7 @@ void AGE_Frame::OnMapLandPasteInsert(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    PasteInsertToList(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapLands, UnknownFSIDs.front(), copies.MapLand);
+    PasteInsertToList(dataset->random_map.maps[RandomMapIDs.front()].land, UnknownFSIDs.front(), copies.MapLand);
     ListMapLands();
 }
 
@@ -842,7 +842,7 @@ void AGE_Frame::OnMapLandCopyToMaps(wxCommandEvent &event)
 {
     for (size_t loop = 1; loop < RandomMapIDs.size(); ++loop)
     {
-        dataset->RandomMaps.Maps[RandomMapIDs[loop]].MapLands = dataset->RandomMaps.Maps[RandomMapIDs.front()].MapLands;
+        dataset->random_map.maps[RandomMapIDs[loop]].land = dataset->random_map.maps[RandomMapIDs.front()].land;
     }
 }
 
@@ -854,14 +854,14 @@ void AGE_Frame::OnMapTerrainSearch(wxCommandEvent &event)
 
 std::string AGE_Frame::GetMapTerrainName(int Terrain) const
 {
-    if (dataset->TerrainBlock.Terrains.size() <= Terrain)
+    if (dataset->map.terrain_types.size() <= Terrain)
     {
         return FormatInt(Terrain) + " Nonexistent Terrain";
     }
 
-    if (!dataset->TerrainBlock.Terrains[Terrain].Name.empty())
+    if (!dataset->map.terrain_types[Terrain].name.empty())
     {
-        return std::format("{} {}", FormatInt(Terrain), dataset->TerrainBlock.Terrains[Terrain].Name);
+        return std::format("{} {}", FormatInt(Terrain), dataset->map.terrain_types[Terrain].name);
     }
     return FormatInt(Terrain) + " New Terrain";
 }
@@ -872,12 +872,12 @@ void AGE_Frame::ListMapTerrains()
 
     RMS_Terrain_ListV->Sweep();
 
-    if (!dataset->RandomMaps.Maps.empty() && !RandomMapIDs.empty())
+    if (!dataset->random_map.maps.empty() && !RandomMapIDs.empty())
     {
-        for (size_t loop = 0; loop < dataset->RandomMaps.Maps[RandomMapIDs.front()].MapTerrains.size(); ++loop)
+        for (size_t loop = 0; loop < dataset->random_map.maps[RandomMapIDs.front()].terrain.size(); ++loop)
         {
             std::string Name = std::format("{} - {}", FormatInt(loop),
-                GetMapTerrainName(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapTerrains[loop].Terrain));
+                GetMapTerrainName(dataset->random_map.maps[RandomMapIDs.front()].terrain[loop].terrain_type));
             if (SearchMatches(Name))
             {
                 RMS_Terrain_ListV->names.Add(Name);
@@ -901,17 +901,17 @@ void AGE_Frame::OnMapTerrainSelect(wxCommandEvent &event)
         box->clear();
     }
 
-    genie::MapTerrain *terrain_ptr;
+    genie::RGE_Terrain_Data_Entry *terrain_ptr;
     for (size_t sel = selections; sel-- > 0;)
     {
-        terrain_ptr = &dataset->RandomMaps.Maps[RandomMapIDs.front()].MapTerrains[UnknownSSIDs[sel]];
+        terrain_ptr = &dataset->random_map.maps[RandomMapIDs.front()].terrain[UnknownSSIDs[sel]];
 
-        RMS_TerrainData[0]->prepend(&terrain_ptr->Proportion);
-        RMS_TerrainData[1]->prepend(&terrain_ptr->Terrain);
-        RMS_TerrainData[2]->prepend(&terrain_ptr->ClumpCount);
-        RMS_TerrainData[3]->prepend(&terrain_ptr->EdgeSpacing);
-        RMS_TerrainData[4]->prepend(&terrain_ptr->PlacementTerrain);
-        RMS_TerrainData[5]->prepend(&terrain_ptr->Clumpiness);
+        RMS_TerrainData[0]->prepend(&terrain_ptr->terrain_percent);
+        RMS_TerrainData[1]->prepend(&terrain_ptr->terrain_type);
+        RMS_TerrainData[2]->prepend(&terrain_ptr->clumps);
+        RMS_TerrainData[3]->prepend(&terrain_ptr->spacing);
+        RMS_TerrainData[4]->prepend(&terrain_ptr->base_terrain_type);
+        RMS_TerrainData[5]->prepend(&terrain_ptr->clumpiness_factor);
     }
 
     for (AGETextCtrl *box : uiGroupRMTerrain)
@@ -929,7 +929,7 @@ void AGE_Frame::OnMapTerrainAdd(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    AddToList(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapTerrains);
+    AddToList(dataset->random_map.maps[RandomMapIDs.front()].terrain);
     ListMapTerrains();
 }
 
@@ -942,7 +942,7 @@ void AGE_Frame::OnMapTerrainInsert(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    InsertToList(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapTerrains, UnknownSSIDs.front());
+    InsertToList(dataset->random_map.maps[RandomMapIDs.front()].terrain, UnknownSSIDs.front());
     ListMapTerrains();
 }
 
@@ -955,7 +955,7 @@ void AGE_Frame::OnMapTerrainDelete(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    DeleteFromList(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapTerrains, UnknownSSIDs);
+    DeleteFromList(dataset->random_map.maps[RandomMapIDs.front()].terrain, UnknownSSIDs);
     ListMapTerrains();
 }
 
@@ -968,7 +968,7 @@ void AGE_Frame::OnMapTerrainCopy(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    CopyFromList(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapTerrains, UnknownSSIDs, copies.MapTerrain);
+    CopyFromList(dataset->random_map.maps[RandomMapIDs.front()].terrain, UnknownSSIDs, copies.MapTerrain);
     RMS_Terrain_Paste->Enable(true);
     RMS_Terrain_PasteInsert->Enable(true);
     RMS_Terrain_ListV->SetFocus();
@@ -983,7 +983,7 @@ void AGE_Frame::OnMapTerrainPaste(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    PasteToList(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapTerrains, UnknownSSIDs, copies.MapTerrain);
+    PasteToList(dataset->random_map.maps[RandomMapIDs.front()].terrain, UnknownSSIDs, copies.MapTerrain);
     ListMapTerrains();
 }
 
@@ -997,7 +997,7 @@ void AGE_Frame::OnMapTerrainPasteInsert(wxCommandEvent &event)
 
     wxBusyCursor WaitCursor;
     PasteInsertToList(
-        dataset->RandomMaps.Maps[RandomMapIDs.front()].MapTerrains, UnknownSSIDs.front(), copies.MapTerrain);
+        dataset->random_map.maps[RandomMapIDs.front()].terrain, UnknownSSIDs.front(), copies.MapTerrain);
     ListMapTerrains();
 }
 
@@ -1005,8 +1005,8 @@ void AGE_Frame::OnMapTerrainCopyToMaps(wxCommandEvent &event)
 {
     for (size_t loop = 1; loop < RandomMapIDs.size(); ++loop)
     {
-        dataset->RandomMaps.Maps[RandomMapIDs[loop]].MapTerrains =
-            dataset->RandomMaps.Maps[RandomMapIDs.front()].MapTerrains;
+        dataset->random_map.maps[RandomMapIDs[loop]].terrain =
+            dataset->random_map.maps[RandomMapIDs.front()].terrain;
     }
 }
 
@@ -1022,12 +1022,12 @@ void AGE_Frame::ListMapUnits()
 
     RMS_Unit_ListV->Sweep();
 
-    if (!dataset->RandomMaps.Maps.empty() && !RandomMapIDs.empty())
+    if (!dataset->random_map.maps.empty() && !RandomMapIDs.empty())
     {
-        for (size_t loop = 0; loop < dataset->RandomMaps.Maps[RandomMapIDs.front()].MapUnits.size(); ++loop)
+        for (size_t loop = 0; loop < dataset->random_map.maps[RandomMapIDs.front()].objects.size(); ++loop)
         {
             std::string Name = std::format("{} - {}", FormatInt(loop),
-                GetUnitLineUnitName(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapUnits[loop].Unit));
+                GetUnitLineUnitName(dataset->random_map.maps[RandomMapIDs.front()].objects[loop].obj_id));
             if (SearchMatches(Name))
             {
                 RMS_Unit_ListV->names.Add(Name);
@@ -1051,24 +1051,24 @@ void AGE_Frame::OnMapUnitSelect(wxCommandEvent &event)
         box->clear();
     }
 
-    genie::MapUnit *object_ptr;
+    genie::RGE_Object_Data_Entry *object_ptr;
     for (size_t sel = selections; sel-- > 0;)
     {
-        object_ptr = &dataset->RandomMaps.Maps[RandomMapIDs.front()].MapUnits[UnknownTSIDs[sel]];
+        object_ptr = &dataset->random_map.maps[RandomMapIDs.front()].objects[UnknownTSIDs[sel]];
 
-        RMS_Unit_Unit->prepend(&object_ptr->Unit);
-        RMS_Unit_HostTerrain->prepend(&object_ptr->HostTerrain);
-        RMS_Unit_GroupPlacing->prepend(&object_ptr->GroupPlacing);
-        RMS_Unit_ScaleFlag->prepend(&object_ptr->ScaleFlag);
+        RMS_Unit_Unit->prepend(&object_ptr->obj_id);
+        RMS_Unit_HostTerrain->prepend(&object_ptr->terrain);
+        RMS_Unit_GroupPlacing->prepend(&object_ptr->group_flag);
+        RMS_Unit_ScaleFlag->prepend(&object_ptr->scale_flag);
         RMS_Unit_Padding1->prepend(&object_ptr->Padding1);
-        RMS_Unit_ObjectsPerPlayer->prepend(&object_ptr->ObjectsPerGroup);
-        RMS_Unit_Fluctuation->prepend(&object_ptr->Fluctuation);
-        RMS_Unit_GroupsPerPlayer->prepend(&object_ptr->GroupsPerPlayer);
-        RMS_Unit_GroupArea->prepend(&object_ptr->GroupArea);
-        RMS_Unit_PlayerID->prepend(&object_ptr->PlayerID);
-        RMS_Unit_SetPlaceForAllPlayers->prepend(&object_ptr->SetPlaceForAllPlayers);
-        RMS_Unit_MinDistanceToPlayers->prepend(&object_ptr->MinDistanceToPlayers);
-        RMS_Unit_MaxDistanceToPlayers->prepend(&object_ptr->MaxDistanceToPlayers);
+        RMS_Unit_ObjectsPerPlayer->prepend(&object_ptr->object_number_per_group);
+        RMS_Unit_Fluctuation->prepend(&object_ptr->object_number_varience);
+        RMS_Unit_GroupsPerPlayer->prepend(&object_ptr->number_of_groups);
+        RMS_Unit_GroupArea->prepend(&object_ptr->group_area);
+        RMS_Unit_PlayerID->prepend(&object_ptr->player_id);
+        RMS_Unit_SetPlaceForAllPlayers->prepend(&object_ptr->land_id);
+        RMS_Unit_MinDistanceToPlayers->prepend(&object_ptr->land_inner_radius);
+        RMS_Unit_MaxDistanceToPlayers->prepend(&object_ptr->land_outer_radius);
     }
 
     for (AGETextCtrl *box : uiGroupRMUnit)
@@ -1086,7 +1086,7 @@ void AGE_Frame::OnMapUnitAdd(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    AddToList(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapUnits);
+    AddToList(dataset->random_map.maps[RandomMapIDs.front()].objects);
     ListMapUnits();
 }
 
@@ -1099,7 +1099,7 @@ void AGE_Frame::OnMapUnitInsert(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    InsertToList(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapUnits, UnknownTSIDs.front());
+    InsertToList(dataset->random_map.maps[RandomMapIDs.front()].objects, UnknownTSIDs.front());
     ListMapUnits();
 }
 
@@ -1112,7 +1112,7 @@ void AGE_Frame::OnMapUnitDelete(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    DeleteFromList(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapUnits, UnknownTSIDs);
+    DeleteFromList(dataset->random_map.maps[RandomMapIDs.front()].objects, UnknownTSIDs);
     ListMapUnits();
 }
 
@@ -1125,7 +1125,7 @@ void AGE_Frame::OnMapUnitCopy(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    CopyFromList(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapUnits, UnknownTSIDs, copies.MapUnit);
+    CopyFromList(dataset->random_map.maps[RandomMapIDs.front()].objects, UnknownTSIDs, copies.MapUnit);
     RMS_Unit_Paste->Enable(true);
     RMS_Unit_PasteInsert->Enable(true);
     RMS_Unit_ListV->SetFocus();
@@ -1140,7 +1140,7 @@ void AGE_Frame::OnMapUnitPaste(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    PasteToList(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapUnits, UnknownTSIDs, copies.MapUnit);
+    PasteToList(dataset->random_map.maps[RandomMapIDs.front()].objects, UnknownTSIDs, copies.MapUnit);
     ListMapUnits();
 }
 
@@ -1153,7 +1153,7 @@ void AGE_Frame::OnMapUnitPasteInsert(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    PasteInsertToList(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapUnits, UnknownTSIDs.front(), copies.MapUnit);
+    PasteInsertToList(dataset->random_map.maps[RandomMapIDs.front()].objects, UnknownTSIDs.front(), copies.MapUnit);
     ListMapUnits();
 }
 
@@ -1161,7 +1161,7 @@ void AGE_Frame::OnMapUnitCopyToMaps(wxCommandEvent &event)
 {
     for (size_t loop = 1; loop < RandomMapIDs.size(); ++loop)
     {
-        dataset->RandomMaps.Maps[RandomMapIDs[loop]].MapUnits = dataset->RandomMaps.Maps[RandomMapIDs.front()].MapUnits;
+        dataset->random_map.maps[RandomMapIDs[loop]].objects = dataset->random_map.maps[RandomMapIDs.front()].objects;
     }
 }
 
@@ -1177,9 +1177,9 @@ void AGE_Frame::ListMapElevations()
 
     RMS_Elevation_ListV->Sweep();
 
-    if (!dataset->RandomMaps.Maps.empty() && !RandomMapIDs.empty())
+    if (!dataset->random_map.maps.empty() && !RandomMapIDs.empty())
     {
-        for (size_t loop = 0; loop < dataset->RandomMaps.Maps[RandomMapIDs.front()].MapElevations.size(); ++loop)
+        for (size_t loop = 0; loop < dataset->random_map.maps[RandomMapIDs.front()].elevation.size(); ++loop)
         {
             std::string Name = FormatInt(loop) + " - Elevation (useless)";
             if (SearchMatches(Name))
@@ -1205,17 +1205,17 @@ void AGE_Frame::OnMapElevationSelect(wxCommandEvent &event)
         box->clear();
     }
 
-    genie::MapElevation *elevation_ptr;
+    genie::RGE_Elevation_Data_Entry *elevation_ptr;
     for (size_t sel = selections; sel-- > 0;)
     {
-        elevation_ptr = &dataset->RandomMaps.Maps[RandomMapIDs.front()].MapElevations[Unknown4SIDs[sel]];
+        elevation_ptr = &dataset->random_map.maps[RandomMapIDs.front()].elevation[Unknown4SIDs[sel]];
 
-        RMS_ElevationData[0]->prepend(&elevation_ptr->Proportion);
-        RMS_ElevationData[1]->prepend(&elevation_ptr->Terrain);
-        RMS_ElevationData[2]->prepend(&elevation_ptr->ClumpCount);
-        RMS_ElevationData[3]->prepend(&elevation_ptr->BaseTerrain);
-        RMS_ElevationData[4]->prepend(&elevation_ptr->BaseElevation);
-        RMS_ElevationData[5]->prepend(&elevation_ptr->TileSpacing);
+        RMS_ElevationData[0]->prepend(&elevation_ptr->elevation_percent);
+        RMS_ElevationData[1]->prepend(&elevation_ptr->elevation);
+        RMS_ElevationData[2]->prepend(&elevation_ptr->clumps);
+        RMS_ElevationData[3]->prepend(&elevation_ptr->spacing);
+        RMS_ElevationData[4]->prepend(&elevation_ptr->base_terrain_type);
+        RMS_ElevationData[5]->prepend(&elevation_ptr->base_elevation_type);
     }
 
     for (AGETextCtrl *box : uiGroupRMUnknown)
@@ -1233,7 +1233,7 @@ void AGE_Frame::OnMapElevationAdd(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    AddToList(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapElevations);
+    AddToList(dataset->random_map.maps[RandomMapIDs.front()].elevation);
     ListMapElevations();
 }
 
@@ -1246,7 +1246,7 @@ void AGE_Frame::OnMapElevationInsert(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    InsertToList(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapElevations, Unknown4SIDs.front());
+    InsertToList(dataset->random_map.maps[RandomMapIDs.front()].elevation, Unknown4SIDs.front());
     ListMapElevations();
 }
 
@@ -1259,7 +1259,7 @@ void AGE_Frame::OnMapElevationDelete(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    DeleteFromList(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapElevations, Unknown4SIDs);
+    DeleteFromList(dataset->random_map.maps[RandomMapIDs.front()].elevation, Unknown4SIDs);
     ListMapElevations();
 }
 
@@ -1272,7 +1272,7 @@ void AGE_Frame::OnMapElevationCopy(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    CopyFromList(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapElevations, Unknown4SIDs, copies.MapElevation);
+    CopyFromList(dataset->random_map.maps[RandomMapIDs.front()].elevation, Unknown4SIDs, copies.MapElevation);
     RMS_Elevation_Paste->Enable(true);
     RMS_Elevation_PasteInsert->Enable(true);
     RMS_Elevation_ListV->SetFocus();
@@ -1287,7 +1287,7 @@ void AGE_Frame::OnMapElevationPaste(wxCommandEvent &event)
     }
 
     wxBusyCursor WaitCursor;
-    PasteToList(dataset->RandomMaps.Maps[RandomMapIDs.front()].MapElevations, Unknown4SIDs, copies.MapElevation);
+    PasteToList(dataset->random_map.maps[RandomMapIDs.front()].elevation, Unknown4SIDs, copies.MapElevation);
     ListMapElevations();
 }
 
@@ -1301,7 +1301,7 @@ void AGE_Frame::OnMapElevationPasteInsert(wxCommandEvent &event)
 
     wxBusyCursor WaitCursor;
     PasteInsertToList(
-        dataset->RandomMaps.Maps[RandomMapIDs.front()].MapElevations, Unknown4SIDs.front(), copies.MapElevation);
+        dataset->random_map.maps[RandomMapIDs.front()].elevation, Unknown4SIDs.front(), copies.MapElevation);
     ListMapElevations();
 }
 
@@ -1309,8 +1309,8 @@ void AGE_Frame::OnMapElevationCopyToMaps(wxCommandEvent &event)
 {
     for (size_t loop = 1; loop < RandomMapIDs.size(); ++loop)
     {
-        dataset->RandomMaps.Maps[RandomMapIDs[loop]].MapElevations =
-            dataset->RandomMaps.Maps[RandomMapIDs.front()].MapElevations;
+        dataset->random_map.maps[RandomMapIDs[loop]].elevation =
+            dataset->random_map.maps[RandomMapIDs.front()].elevation;
     }
 }
 
@@ -1328,7 +1328,7 @@ void AGE_Frame::CreateUnknownControls()
     RMS_MapsPtr = new NumberControl(CLong, Tab_Unknown, this, &uiGroupMaps, true, AGETextCtrl::LARGE);
     RMS_MapsPtr->SetToolTip(OVERWRITTEN);
 
-    Unknowns = new wxStaticBoxSizer(wxHORIZONTAL, Tab_Unknown, "Random Map Scripts (Required in AoE/RoR)");
+    Unknowns = new wxStaticBoxSizer(wxHORIZONTAL, Tab_Unknown, "Map Data");
     Unknowns_ListArea = new wxBoxSizer(wxVERTICAL);
     Unknowns_Search = new wxTextCtrl(Tab_Unknown, wxID_ANY);
     Unknowns_Search_R = new wxTextCtrl(Tab_Unknown, wxID_ANY);
@@ -1342,7 +1342,7 @@ void AGE_Frame::CreateUnknownControls()
     Unknowns_PasteInsert = new wxButton(Tab_Unknown, wxID_ANY, "Ins Copies", wxDefaultPosition, wxSize(10, -1));
 
     RMS_MapID_Holder = new wxBoxSizer(wxVERTICAL);
-    RMS_MapID_Text = new SolidText(RMS_Scroller, " Script Number");
+    RMS_MapID_Text = new SolidText(RMS_Scroller, " Map ID");
     RMS_MapID = new NumberControl(CLong, RMS_Scroller, this, &uiGroupRandomMap, false);
     RMS_LandData_Grid = new wxFlexGridSizer(5, 5, 5);
     for (size_t loop = 0; loop < RMS_LandData.size(); ++loop)
@@ -1351,21 +1351,21 @@ void AGE_Frame::CreateUnknownControls()
         RMS_LandData[loop] = new NumberControl(CLong, RMS_Scroller, this, &uiGroupRandomMap);
     }
     wxString MAPEDGEBUFFER = "Map Edge Buffer";
-    RMS_LandData_Text[0] = new SolidText(RMS_Scroller, " Border SW *");
+    RMS_LandData_Text[0] = new SolidText(RMS_Scroller, " Edge Buffer SW *");
     RMS_LandData[0]->SetToolTip(MAPEDGEBUFFER);
-    RMS_LandData_Text[1] = new SolidText(RMS_Scroller, " Border NW *");
+    RMS_LandData_Text[1] = new SolidText(RMS_Scroller, " Edge Buffer NW *");
     RMS_LandData[1]->SetToolTip(MAPEDGEBUFFER);
-    RMS_LandData_Text[2] = new SolidText(RMS_Scroller, " Border NE *");
+    RMS_LandData_Text[2] = new SolidText(RMS_Scroller, " Edge Buffer NE *");
     RMS_LandData[2]->SetToolTip(MAPEDGEBUFFER);
-    RMS_LandData_Text[3] = new SolidText(RMS_Scroller, " Border SE *");
+    RMS_LandData_Text[3] = new SolidText(RMS_Scroller, " Edge Buffer SE *");
     RMS_LandData[3]->SetToolTip(MAPEDGEBUFFER);
-    RMS_LandData_Text[4] = new SolidText(RMS_Scroller, " Border Usage % *");
+    RMS_LandData_Text[4] = new SolidText(RMS_Scroller, " Map Edge Fade *");
     RMS_LandData[4]->SetToolTip("Fuzzy map edges\n% of border area covered with non-base terrain");
-    RMS_LandData_Text[5] = new SolidText(RMS_Scroller, " Water Shape *");
+    RMS_LandData_Text[5] = new SolidText(RMS_Scroller, " Land Plac. Edge *");
     RMS_LandData[5]->SetToolTip("Land Placement Edge");
     RMS_LandData_Text[6] = new SolidText(RMS_Scroller, " Base Terrain *");
     RMS_LandData[6]->SetToolTip("Used on the borders as well");
-    RMS_LandData_Text[7] = new SolidText(RMS_Scroller, " Land Cover % *");
+    RMS_LandData_Text[7] = new SolidText(RMS_Scroller, " Grown Land % *");
     RMS_LandData[7]->SetToolTip("Can be over 100");
     RMS_LandData_Text[8] = new SolidText(RMS_Scroller, " Unused ID");
 
@@ -1390,15 +1390,15 @@ void AGE_Frame::CreateUnknownControls()
     RMS_Land_LandID_Text = new SolidText(RMS_Scroller, " Land ID");
     RMS_Land_LandID = new NumberControl(CLong, RMS_Scroller, this, &uiGroupRMBase, false);
     RMS_Land_BaseTerrain_Holder = new wxBoxSizer(wxVERTICAL);
-    RMS_Land_BaseTerrain_Text = new SolidText(RMS_Scroller, " Base Terrain");
+    RMS_Land_BaseTerrain_Text = new SolidText(RMS_Scroller, " Terrain Type");
     RMS_Land_BaseTerrain = new NumberControl(CUByte, RMS_Scroller, this, &uiGroupRMBase);
     RMS_Land_PlayerSpacing_Holder = new wxBoxSizer(wxVERTICAL);
-    RMS_Land_PlayerSpacing_Text = new SolidText(RMS_Scroller, " Land Spacing *");
+    RMS_Land_PlayerSpacing_Text = new SolidText(RMS_Scroller, " Avoidance Tiles *");
     RMS_Land_PlayerSpacing = new NumberControl(CLong, RMS_Scroller, this, &uiGroupRMBase);
     RMS_Land_PlayerSpacing->SetToolTip(
         "Non-base terrain (like river) space between players.\nIf too large, they won't be created.");
     RMS_Land_BaseSize_Holder = new wxBoxSizer(wxVERTICAL);
-    RMS_Land_BaseSize_Text = new SolidText(RMS_Scroller, " Base Size");
+    RMS_Land_BaseSize_Text = new SolidText(RMS_Scroller, " Base Square Radius");
     RMS_Land_BaseSize = new NumberControl(CLong, RMS_Scroller, this, &uiGroupRMBase);
 
     RMS_Land_Zone_Holder = new wxBoxSizer(wxVERTICAL);
@@ -1417,15 +1417,15 @@ void AGE_Frame::CreateUnknownControls()
     RMS_Land_Y = new NumberControl(CLong, RMS_Scroller, this, &uiGroupRMBase);
 
     RMS_Land_LandProportion_Holder = new wxBoxSizer(wxVERTICAL);
-    RMS_Land_LandProportion_Text = new SolidText(RMS_Scroller, " Land Proportion");
+    RMS_Land_LandProportion_Text = new SolidText(RMS_Scroller, " Land Used Percent");
     RMS_Land_LandProportion = new NumberControl(CUByte, RMS_Scroller, this, &uiGroupRMBase);
     RMS_Land_ByPlayerFlag_Holder = new wxBoxSizer(wxVERTICAL);
-    RMS_Land_ByPlayerFlag_Text = new SolidText(RMS_Scroller, " Player Placement *");
+    RMS_Land_ByPlayerFlag_Text = new SolidText(RMS_Scroller, " By Player Flag *");
     RMS_Land_ByPlayerFlag = new NumberControl(CUByte, RMS_Scroller, this, &uiGroupRMBase);
     RMS_Land_ByPlayerFlag->SetToolTip("0   Not by player\n1   By player, overlap\n2   By player, seperate");
 
     RMS_Land_StartAreaRadius_Holder = new wxBoxSizer(wxVERTICAL);
-    RMS_Land_StartAreaRadius_Text = new SolidText(RMS_Scroller, " Player Base Size *");
+    RMS_Land_StartAreaRadius_Text = new SolidText(RMS_Scroller, " Radius *");
     RMS_Land_StartAreaRadius = new NumberControl(CLong, RMS_Scroller, this, &uiGroupRMBase);
     RMS_Land_StartAreaRadius->SetToolTip(
         "This area cannot contain different elevations or terrains\nTerrain edge fading affects this");
@@ -1466,14 +1466,14 @@ void AGE_Frame::CreateUnknownControls()
         RMS_TerrainData_Holder[loop] = new wxBoxSizer(wxVERTICAL);
         RMS_TerrainData[loop] = new NumberControl(CLong, RMS_Scroller, this, &uiGroupRMTerrain, false);
     }
-    RMS_TerrainData_Text[0] = new SolidText(RMS_Scroller, " Proportion *");
+    RMS_TerrainData_Text[0] = new SolidText(RMS_Scroller, " Terrain Percent *");
     RMS_TerrainData[0]->SetToolTip("% of the total map area");
-    RMS_TerrainData_Text[1] = new SolidText(RMS_Scroller, " Terrain");
-    RMS_TerrainData_Text[2] = new SolidText(RMS_Scroller, " Clump Count *");
+    RMS_TerrainData_Text[1] = new SolidText(RMS_Scroller, " Terrain Type");
+    RMS_TerrainData_Text[2] = new SolidText(RMS_Scroller, " Clumps *");
     RMS_TerrainData[2]->SetToolTip("Clusters in the map");
     RMS_TerrainData_Text[3] = new SolidText(RMS_Scroller, " Terrain Spacing *");
     RMS_TerrainData[3]->SetToolTip("Minimum distance to another terrain");
-    RMS_TerrainData_Text[4] = new SolidText(RMS_Scroller, " Placement Terrain");
+    RMS_TerrainData_Text[4] = new SolidText(RMS_Scroller, " Base Terrain Type");
     RMS_TerrainData_Text[5] = new SolidText(RMS_Scroller, " Clumpiness Factor");
 
     RMSUnit = new wxStaticBoxSizer(wxHORIZONTAL, RMS_Scroller, "Units placed on the map (Some may appear anyway)");
@@ -1493,46 +1493,46 @@ void AGE_Frame::CreateUnknownControls()
 
     RMS_Unit_Unknown1_Grid = new wxFlexGridSizer(4, 5, 5);
     RMS_Unit_Unit_Holder = new wxBoxSizer(wxVERTICAL);
-    RMS_Unit_Unit_Text = new SolidText(RMS_Scroller, " Unit");
+    RMS_Unit_Unit_Text = new SolidText(RMS_Scroller, " Obj ID");
     RMS_Unit_Unit = new NumberControl(CLong, RMS_Scroller, this, &uiGroupRMUnit, false);
     RMS_Unit_HostTerrain_Holder = new wxBoxSizer(wxVERTICAL);
-    RMS_Unit_HostTerrain_Text = new SolidText(RMS_Scroller, " Placement Terrain");
+    RMS_Unit_HostTerrain_Text = new SolidText(RMS_Scroller, " Terrain");
     RMS_Unit_HostTerrain = new NumberControl(CLong, RMS_Scroller, this, &uiGroupRMUnit);
     RMS_Unit_GroupPlacing_Holder = new wxBoxSizer(wxVERTICAL);
-    RMS_Unit_GroupPlacing_Text = new SolidText(RMS_Scroller, " Group Mode *");
+    RMS_Unit_GroupPlacing_Text = new SolidText(RMS_Scroller, " Group Flag *");
     RMS_Unit_GroupPlacing = new NumberControl(CUByte, RMS_Scroller, this, &uiGroupRMUnit);
     RMS_Unit_GroupPlacing->SetToolTip("0   Single unit\n1   Place group\n2   Place cluster");
     RMS_Unit_ScaleFlag_Holder = new wxBoxSizer(wxVERTICAL);
-    RMS_Unit_ScaleFlag_Text = new SolidText(RMS_Scroller, " Scale by Map Size");
+    RMS_Unit_ScaleFlag_Text = new SolidText(RMS_Scroller, " Scale Flag");
     RMS_Unit_ScaleFlag = new NumberControl(CUByte, RMS_Scroller, this, &uiGroupRMUnit);
     RMS_Unit_ObjectsPerPlayer_Holder = new wxBoxSizer(wxVERTICAL);
-    RMS_Unit_ObjectsPerPlayer_Text = new SolidText(RMS_Scroller, " Units per Group");
+    RMS_Unit_ObjectsPerPlayer_Text = new SolidText(RMS_Scroller, " Obj. No. per Group");
     RMS_Unit_ObjectsPerPlayer = new NumberControl(CLong, RMS_Scroller, this, &uiGroupRMUnit);
     RMS_Unit_Fluctuation_Holder = new wxBoxSizer(wxVERTICAL);
-    RMS_Unit_Fluctuation_Text = new SolidText(RMS_Scroller, " Fluctuation *");
+    RMS_Unit_Fluctuation_Text = new SolidText(RMS_Scroller, " Obj. No. Varience *");
     RMS_Unit_Fluctuation = new NumberControl(CLong, RMS_Scroller, this, &uiGroupRMUnit);
     RMS_Unit_Fluctuation->SetToolTip("Max randomness in the number of units per group");
     RMS_Unit_GroupsPerPlayer_Holder = new wxBoxSizer(wxVERTICAL);
-    RMS_Unit_GroupsPerPlayer_Text = new SolidText(RMS_Scroller, " Groups per Player");
+    RMS_Unit_GroupsPerPlayer_Text = new SolidText(RMS_Scroller, " Number of Groups");
     RMS_Unit_GroupsPerPlayer = new NumberControl(CLong, RMS_Scroller, this, &uiGroupRMUnit);
     RMS_Unit_GroupArea_Holder = new wxBoxSizer(wxVERTICAL);
-    RMS_Unit_GroupArea_Text = new SolidText(RMS_Scroller, " Group Radius *");
+    RMS_Unit_GroupArea_Text = new SolidText(RMS_Scroller, " Group Area *");
     RMS_Unit_GroupArea = new NumberControl(CLong, RMS_Scroller, this, &uiGroupRMUnit);
     RMS_Unit_GroupArea->SetToolTip("Max distance from the center of the group");
     RMS_Unit_PlayerID_Holder = new wxBoxSizer(wxVERTICAL);
-    RMS_Unit_PlayerID_Text = new SolidText(RMS_Scroller, " Player # *");
+    RMS_Unit_PlayerID_Text = new SolidText(RMS_Scroller, " Player ID *");
     RMS_Unit_PlayerID = new NumberControl(CLong, RMS_Scroller, this, &uiGroupRMUnit);
     RMS_Unit_PlayerID->SetToolTip("-1 for every player");
     RMS_Unit_SetPlaceForAllPlayers_Holder = new wxBoxSizer(wxVERTICAL);
-    RMS_Unit_SetPlaceForAllPlayers_Text = new SolidText(RMS_Scroller, " Base Land # *");
+    RMS_Unit_SetPlaceForAllPlayers_Text = new SolidText(RMS_Scroller, " Land ID *");
     RMS_Unit_SetPlaceForAllPlayers = new NumberControl(CLong, RMS_Scroller, this, &uiGroupRMUnit);
     RMS_Unit_SetPlaceForAllPlayers->SetToolTip(
         "0+  Place on all matching lands\n-1   Place anywhere\n-2   Avoid land spots");
     RMS_Unit_MinDistanceToPlayers_Holder = new wxBoxSizer(wxVERTICAL);
-    RMS_Unit_MinDistanceToPlayers_Text = new SolidText(RMS_Scroller, " Min Dist to Players");
+    RMS_Unit_MinDistanceToPlayers_Text = new SolidText(RMS_Scroller, " Land Inner Radius");
     RMS_Unit_MinDistanceToPlayers = new NumberControl(CLong, RMS_Scroller, this, &uiGroupRMUnit);
     RMS_Unit_MaxDistanceToPlayers_Holder = new wxBoxSizer(wxVERTICAL);
-    RMS_Unit_MaxDistanceToPlayers_Text = new SolidText(RMS_Scroller, " Max Dist to Players *");
+    RMS_Unit_MaxDistanceToPlayers_Text = new SolidText(RMS_Scroller, " Land Outer Radius *");
     RMS_Unit_MaxDistanceToPlayers = new NumberControl(CLong, RMS_Scroller, this, &uiGroupRMUnit);
     RMS_Unit_MaxDistanceToPlayers->SetToolTip(
         "Don't use 0 here for units that are owned at start.\n0 is okay for other units "
@@ -1563,14 +1563,14 @@ void AGE_Frame::CreateUnknownControls()
         RMS_ElevationData_Holder[loop] = new wxBoxSizer(wxVERTICAL);
         RMS_ElevationData[loop] = new NumberControl(CLong, RMS_Scroller, this, &uiGroupRMUnknown, false);
     }
-    RMS_ElevationData_Text[0] = new SolidText(RMS_Scroller, " Proportion *");
+    RMS_ElevationData_Text[0] = new SolidText(RMS_Scroller, " Elevation Percent *");
     RMS_ElevationData[0]->SetToolTip("% of the total map area");
-    RMS_ElevationData_Text[1] = new SolidText(RMS_Scroller, " Terrain");
-    RMS_ElevationData_Text[2] = new SolidText(RMS_Scroller, " Clump Count *");
+    RMS_ElevationData_Text[1] = new SolidText(RMS_Scroller, " Elevation");
+    RMS_ElevationData_Text[2] = new SolidText(RMS_Scroller, " Clumps *");
     RMS_ElevationData[2]->SetToolTip("Clusters in the map");
-    RMS_ElevationData_Text[3] = new SolidText(RMS_Scroller, " Base Terrain");
-    RMS_ElevationData_Text[4] = new SolidText(RMS_Scroller, " Base Elevation");
-    RMS_ElevationData_Text[5] = new SolidText(RMS_Scroller, " Tile Spacing");
+    RMS_ElevationData_Text[3] = new SolidText(RMS_Scroller, " Spacing");
+    RMS_ElevationData_Text[4] = new SolidText(RMS_Scroller, " Base Terrain Type");
+    RMS_ElevationData_Text[5] = new SolidText(RMS_Scroller, " Base Elevation Type");
 
     wxGridSizer *pointers_box = new wxFlexGridSizer(4, 0, 5);
     RMS_LandsPtr_Text = new SolidText(RMS_Scroller, " Lands Pointer *");

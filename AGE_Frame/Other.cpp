@@ -383,7 +383,7 @@ void AGE_Frame::OnOpen(wxCommandEvent &)
         wxBusyCursor WaitCursor;
 
         dataset = new genie::DatFile();
-        genie::Terrain::setTerrainCount(ResizeTerrains ? CustomTerrains : 0);
+        genie::RGE_Tile_Set::setTerrainCount(ResizeTerrains ? CustomTerrains : 0);
 #ifndef NDEBUG
         dataset->setVerboseMode(true);
 #endif
@@ -653,69 +653,69 @@ void AGE_Frame::OnOpen(wxCommandEvent &)
         wxBusyCursor WaitCursor;
 
         // No research gaia fix. Not needed due to better auto copy. Noobs could use manual auto copy!
-        if (dataset->Civs.size() > 1)
+        if (dataset->master_players.size() > 1)
         {
-            for (size_t loop = dataset->Civs.front().Units.size(); loop-- > 0;)
+            for (size_t loop = dataset->master_players.front().master_objects.size(); loop-- > 0;)
             {
-                dataset->Civs.front().Units[loop].Enabled = dataset->Civs[1].Units[loop].Enabled;
+                dataset->master_players.front().master_objects[loop].available = dataset->master_players[1].master_objects[loop].available;
             }
         }
         // Pointers contain useless data, which the game overrides anyway.
         // ID and pointer fixes.
-        for (size_t loop = dataset->Civs.size(); loop-- > 0;)
+        for (size_t loop = dataset->master_players.size(); loop-- > 0;)
         {
-            for (size_t loop2 = dataset->Civs[loop].Units.size(); loop2-- > 0;)
+            for (size_t loop2 = dataset->master_players[loop].master_objects.size(); loop2-- > 0;)
             {
-                if (dataset->Civs[loop].UnitPointers[loop2] != 0)
+                if (dataset->master_players[loop].UnitPointers[loop2] != 0)
                 {
-                    dataset->Civs[loop].UnitPointers[loop2] = 1;
-                    dataset->Civs[loop].Units[loop2].ID = loop2;
+                    dataset->master_players[loop].UnitPointers[loop2] = 1;
+                    dataset->master_players[loop].master_objects[loop2].id = loop2;
                     if (GenieVersion >= genie::GV_AoE)
                     {
-                        dataset->Civs[loop].Units[loop2].CopyID = loop2;
+                        dataset->master_players[loop].master_objects[loop2].copy_id = loop2;
                     }
                     if (GenieVersion >= genie::GV_AoK)
                     {
-                        dataset->Civs[loop].Units[loop2].BaseID = loop2;
+                        dataset->master_players[loop].master_objects[loop2].base_id = loop2;
                     }
-                    if (dataset->Civs[loop].Units[loop2].Type >= 40 && dataset->Civs[loop].Units[loop2].Type <= 80)
+                    if (dataset->master_players[loop].master_objects[loop2].master_type >= 40 && dataset->master_players[loop].master_objects[loop2].master_type <= 80)
                     {
                         if (GenieVersion >= genie::GV_C2 && GenieVersion <= genie::GV_LatestDE2)
                         {
-                            auto it = std::find_if(dataset->Civs[loop].Units[loop2].Bird.DropSites.rbegin(),
-                                dataset->Civs[loop].Units[loop2].Bird.DropSites.rend(), [](int i)
+                            auto it = std::find_if(dataset->master_players[loop].master_objects[loop2].Action.drop_site.rbegin(),
+                                dataset->master_players[loop].master_objects[loop2].Action.drop_site.rend(), [](int i)
                             {
                                 return i != -1;
                             });
-                            if (it != dataset->Civs[loop].Units[loop2].Bird.DropSites.rend())
+                            if (it != dataset->master_players[loop].master_objects[loop2].Action.drop_site.rend())
                             {
-                                size_t size = dataset->Civs[loop].Units[loop2].Bird.DropSites.size() -
-                                    (it - dataset->Civs[loop].Units[loop2].Bird.DropSites.rbegin());
-                                dataset->Civs[loop].Units[loop2].Bird.DropSites.resize(size);
+                                size_t size = dataset->master_players[loop].master_objects[loop2].Action.drop_site.size() -
+                                    (it - dataset->master_players[loop].master_objects[loop2].Action.drop_site.rbegin());
+                                dataset->master_players[loop].master_objects[loop2].Action.drop_site.resize(size);
                             }
                             else
                             {
-                                dataset->Civs[loop].Units[loop2].Bird.DropSites.clear();
+                                dataset->master_players[loop].master_objects[loop2].Action.drop_site.clear();
                             }
                         }
                         else if (GenieVersion < genie::GV_AoK)
                         {
-                            for (size_t loop3 = dataset->Civs[loop].Units[loop2].Bird.TaskList.size(); loop3-- > 0;)
+                            for (size_t loop3 = dataset->master_players[loop].master_objects[loop2].Action.tasks.size(); loop3-- > 0;)
                             {
-                                dataset->Civs[loop].Units[loop2].Bird.TaskList[loop3].ID = loop3;
+                                dataset->master_players[loop].master_objects[loop2].Action.tasks[loop3].id = loop3;
                             }
                         }
                     }
                 }
             }
         }
-        for (size_t loop = dataset->PlayerColours.size(); loop-- > 0;)
+        for (size_t loop = dataset->color_tables.size(); loop-- > 0;)
         {
-            dataset->PlayerColours[loop].ID = loop;
+            dataset->color_tables[loop].id = loop;
         }
-        for (size_t loop = dataset->Sounds.size(); loop-- > 0;)
+        for (size_t loop = dataset->sounds.size(); loop-- > 0;)
         {
-            dataset->Sounds[loop].ID = loop;
+            dataset->sounds[loop].id = loop;
         }
         if (GenieVersion >= genie::GV_SWGB)
         {
@@ -726,16 +726,16 @@ void AGE_Frame::OnOpen(wxCommandEvent &)
         }
         if (GenieVersion >= genie::GV_AoE)
         {
-            for (size_t loop = dataset->Graphics.size(); loop-- > 0;)
+            for (size_t loop = dataset->sprites.size(); loop-- > 0;)
             {
                 if (dataset->GraphicPointers[loop] != 0)
                 {
                     dataset->GraphicPointers[loop] = 1;
-                    dataset->Graphics[loop].ID = loop;
+                    dataset->sprites[loop].id = loop;
                 }
             }
         }
-        for (size_t loop = dataset->TerrainRestrictions.size(); loop-- > 0;)
+        for (size_t loop = dataset->terrains.size(); loop-- > 0;)
         {
             if (dataset->FloatPtrTerrainTables[loop] != 0)
             {
@@ -776,21 +776,21 @@ void AGE_Frame::OnGameVersionChange()
     if (DataOpened) // Hiding stuff according to the game version should be here.
     {
         // Some general tab handling
-        for (size_t loop = dataset->TerrainBlock.getSomethingSize(); loop < General_Something.size(); ++loop)
+        for (size_t loop = dataset->map.getSomethingSize(); loop < General_Something.size(); ++loop)
         {
             General_Something[loop]->Show(false);
         }
-        for (size_t loop = dataset->TerrainBlock.getBytesSize(); loop < General_SomeBytes.size(); ++loop)
+        for (size_t loop = dataset->map.getBytesSize(); loop < General_SomeBytes.size(); ++loop)
         {
             General_SomeBytes[loop]->Show(false);
         }
 
         // Show these always now
-        for (size_t loop = 0; loop < dataset->TerrainBlock.getSomethingSize(); ++loop)
+        for (size_t loop = 0; loop < dataset->map.getSomethingSize(); ++loop)
         {
             General_Something[loop]->Show(true);
         }
-        for (size_t loop = 0; loop < dataset->TerrainBlock.getBytesSize(); ++loop)
+        for (size_t loop = 0; loop < dataset->map.getBytesSize(); ++loop)
         {
             General_SomeBytes[loop]->Show(true);
         }
@@ -922,7 +922,7 @@ void AGE_Frame::OnGameVersionChange()
         Units_HeadUnit_Holder->Show(show);
         TerRestrict_Graphics_Holder->Show(show);
         TechTrees_Main->Show(show);
-        TabBar_Main->SetPageText(2, show ? "Tech Trees" : "AoK+ only");
+        TabBar_Main->SetPageText(2, show ? "Tech Tree" : "AoK+ only");
 
         // AoK Beta ->
         show = (GenieVersion >= genie::GV_AoKB) ? true : false;
@@ -1008,7 +1008,7 @@ void AGE_Frame::OnGameVersionChange()
         Units_Unitline_Holder->Show(show);
         Units_MinTechLevel_Holder->Show(show);
         UnitLines_Main->Show(show);
-        TabBar_Main->SetPageText(5, show ? "Unitlines" : "SW only");
+        TabBar_Main->SetPageText(5, show ? "Unit Lines" : "SW only");
         Civs_SUnknown1_Holder->Show(show);
         General_Variables1_Holder->Show(show);
         Terrains_Phantom_Holder->Show(!show);
@@ -1380,7 +1380,7 @@ void AGE_Frame::OnSave(wxCommandEvent &)
         SetStatusText("Saving dat file...", 0);
         wxBusyCursor WaitCursor;
         // Workaround for multiple windows.
-        genie::Terrain::setTerrainCount(ResizeTerrains ? CustomTerrains : 0);
+        genie::RGE_Tile_Set::setTerrainCount(ResizeTerrains ? CustomTerrains : 0);
 
         // Can save as different game version
         genie::GameVersion SaveGenieVersion = EditorVersionAsGameVersion(SaveGameVersion);
@@ -1391,13 +1391,13 @@ void AGE_Frame::OnSave(wxCommandEvent &)
                 if (GenieVersion < genie::GV_C15)
                 {
                     // Thanks Maimi.
-                    for (size_t civ = 0; civ < dataset->Civs.size(); ++civ)
+                    for (size_t civ = 0; civ < dataset->master_players.size(); ++civ)
                     {
-                        for (size_t unit = 0; unit < dataset->UnitHeaders.size(); ++unit)
+                        for (size_t unit = 0; unit < dataset->tasks.size(); ++unit)
                         {
-                            if (dataset->Civs[civ].Units[unit].Type >= 40)
+                            if (dataset->master_players[civ].master_objects[unit].master_type >= 40)
                             {
-                                dataset->Civs[civ].Units[unit].Bird.TaskList = dataset->UnitHeaders[unit].TaskList;
+                                dataset->master_players[civ].master_objects[unit].Action.tasks = dataset->tasks[unit].list;
                             }
                         }
                     }
@@ -1422,19 +1422,19 @@ void AGE_Frame::OnSave(wxCommandEvent &)
         if (GenieVersion != genie::GV_TCV && GenieVersion != genie::GV_CCV && GenieVersion != genie::GV_CCV2)
         {
             // A fix that should never be needed
-            int TerrainsInData = dataset->TerrainBlock.Terrains.size();
+            int TerrainsInData = dataset->map.terrain_types.size();
             int BordersInTerrains = 0;
             for (int terrain = 0; terrain < TerrainsInData; ++terrain)
             {
-                BordersInTerrains += dataset->TerrainBlock.Terrains[terrain].Borders.size();
+                BordersInTerrains += dataset->map.terrain_types[terrain].borders.size();
             }
             BordersInTerrains /= TerrainsInData;
             if (TerrainsInData != BordersInTerrains)
             {
                 wxMessageBox(std::format("Send file to Tapsa for repair!\nTerrains: {}\nBorders: {}\nLoaded game "
                                          "version: {}\nTerrain game version: {}",
-                    TerrainsInData, BordersInTerrains, static_cast<int>(dataset->TerrainBlock.getGameVersion()),
-                    static_cast<int>(dataset->TerrainBlock.Terrains.front().getGameVersion())));
+                    TerrainsInData, BordersInTerrains, static_cast<int>(dataset->map.getGameVersion()),
+                    static_cast<int>(dataset->map.terrain_types.front().getGameVersion())));
             }
             // <-- ends here
         }
@@ -1996,14 +1996,14 @@ void AGE_Frame::OnMenuOption(wxCommandEvent &event)
             obj_csv.Clear();
 
             slp_csv.AddLine("SLP,PicFilename,Name,NumFrames,NumFacets,FrameDuration,ReplayDelay");
-            for (size_t sprite = 0; sprite < dataset->Graphics.size(); ++sprite)
+            for (size_t sprite = 0; sprite < dataset->sprites.size(); ++sprite)
             {
                 if (dataset->GraphicPointers[sprite])
                 {
-                    slp_csv.AddLine(std::format("{},{},{},{},{},{},{}", dataset->Graphics[sprite].SLP,
-                        dataset->Graphics[sprite].FileName, dataset->Graphics[sprite].Name,
-                        dataset->Graphics[sprite].FrameCount, dataset->Graphics[sprite].AngleCount,
-                        dataset->Graphics[sprite].FrameDuration, dataset->Graphics[sprite].ReplayDelay));
+                    slp_csv.AddLine(std::format("{},{},{},{},{},{},{}", dataset->sprites[sprite].resource_id,
+                        dataset->sprites[sprite].pict_name, dataset->sprites[sprite].name,
+                        dataset->sprites[sprite].frame_num, dataset->sprites[sprite].facet_num,
+                        dataset->sprites[sprite].duration, dataset->sprites[sprite].pause_between_loops));
                 }
             }
 
@@ -2013,23 +2013,23 @@ void AGE_Frame::OnMenuOption(wxCommandEvent &event)
             std::function<void(size_t)> sprite_checker = [&](size_t sprite)
             {
                 ++depth;
-                if (sprite < dataset->Graphics.size() && dataset->GraphicPointers[sprite])
+                if (sprite < dataset->sprites.size() && dataset->GraphicPointers[sprite])
                 {
-                    if (!dataset->Graphics[sprite].FileName.empty())
+                    if (!dataset->sprites[sprite].pict_name.empty())
                     {
-                        obj_csv.AddLine(std::format("{},{},{},{},{},{},{},{},{},{}", dataset->Civs[civ].Name,
-                            dataset->Civs[civ].IconSet, unit, dataset->Civs[civ].Units[unit].Name,
-                            GetLocalizedString(dataset->Civs[civ].Units[unit].LanguageDLLName, 24),
+                        obj_csv.AddLine(std::format("{},{},{},{},{},{},{},{},{},{}", dataset->master_players[civ].name,
+                            dataset->master_players[civ].culture, unit, dataset->master_players[civ].master_objects[unit].name,
+                            GetLocalizedString(dataset->master_players[civ].master_objects[unit].string_id, 24),
                             //dataset->Civs[civ].Units[unit].OcclusionMode,
-                            dataset->Graphics[sprite].Name, dataset->Graphics[sprite].FileName,
-                            dataset->Graphics[sprite].Layer, dataset->Graphics[sprite].FrameCount,
-                            dataset->Graphics[sprite].AngleCount));
+                            dataset->sprites[sprite].name, dataset->sprites[sprite].pict_name,
+                            dataset->sprites[sprite].draw_level, dataset->sprites[sprite].frame_num,
+                            dataset->sprites[sprite].facet_num));
                     }
                     if (depth == 1)
                     {
-                        for (size_t delta = 0; delta < dataset->Graphics[sprite].Deltas.size(); ++delta)
+                        for (size_t delta = 0; delta < dataset->sprites[sprite].draw_list.size(); ++delta)
                         {
-                            sprite_checker(dataset->Graphics[sprite].Deltas[delta].GraphicID);
+                            sprite_checker(dataset->sprites[sprite].draw_list[delta].picture_num);
                         }
                     }
                 }
@@ -2037,66 +2037,66 @@ void AGE_Frame::OnMenuOption(wxCommandEvent &event)
             };
 
             //obj_csv.AddLine("Civ,IconSet,UnitID,Name,LangNameID,LangName,LangHKID,Hotkey");
-            for (civ = 0; civ < dataset->Civs.size(); ++civ)
+            for (civ = 0; civ < dataset->master_players.size(); ++civ)
             {
-                for (unit = 0; unit < dataset->Civs[civ].Units.size(); ++unit)
+                for (unit = 0; unit < dataset->master_players[civ].master_objects.size(); ++unit)
                 {
                     //int langname = dataset->Civs[civ].Units[unit].LanguageDLLName;
                     //int hotkey = dataset->Civs[civ].Units[unit].HotKey;
 
                     //if(dataset->Civs[civ].Units[unit].OcclusionMode)
-                    if (dataset->Civs[civ].UnitPointers[unit] != 0)
+                    if (dataset->master_players[civ].UnitPointers[unit] != 0)
                     {
                         // Gather information about all the graphics unit uses.
-                        sprite_checker(dataset->Civs[civ].Units[unit].StandingGraphic.first);
-                        sprite_checker(dataset->Civs[civ].Units[unit].StandingGraphic.second);
-                        sprite_checker(dataset->Civs[civ].Units[unit].DyingGraphic);
-                        sprite_checker(dataset->Civs[civ].Units[unit].UndeadGraphic);
-                        for (size_t sprite = 0; sprite < dataset->Civs[civ].Units[unit].DamageGraphics.size(); ++sprite)
+                        sprite_checker(dataset->master_players[civ].master_objects[unit].sprite.first);
+                        sprite_checker(dataset->master_players[civ].master_objects[unit].sprite.second);
+                        sprite_checker(dataset->master_players[civ].master_objects[unit].death_sprite);
+                        sprite_checker(dataset->master_players[civ].master_objects[unit].undead_sprite);
+                        for (size_t sprite = 0; sprite < dataset->master_players[civ].master_objects[unit].damage_sprites.size(); ++sprite)
                         {
-                            sprite_checker(dataset->Civs[civ].Units[unit].DamageGraphics[sprite].GraphicID);
+                            sprite_checker(dataset->master_players[civ].master_objects[unit].damage_sprites[sprite].sprite);
                         }
-                        switch ((short)dataset->Civs[civ].Units[unit].Type)
+                        switch ((short)dataset->master_players[civ].master_objects[unit].master_type)
                         {
                             case 80:
-                                sprite_checker(dataset->Civs[civ].Units[unit].Building.ConstructionGraphicID);
-                                sprite_checker(dataset->Civs[civ].Units[unit].Building.DestructionGraphicID);
-                                sprite_checker(dataset->Civs[civ].Units[unit].Building.DestructionRubbleGraphicID);
-                                sprite_checker(dataset->Civs[civ].Units[unit].Building.SnowGraphicID);
+                                sprite_checker(dataset->master_players[civ].master_objects[unit].Tribe_Building.construction_sprite);
+                                sprite_checker(dataset->master_players[civ].master_objects[unit].Tribe_Building.DestructionGraphicID);
+                                sprite_checker(dataset->master_players[civ].master_objects[unit].Tribe_Building.DestructionRubbleGraphicID);
+                                sprite_checker(dataset->master_players[civ].master_objects[unit].Tribe_Building.snow_sprite);
                             case 70:
-                                sprite_checker(dataset->Civs[civ].Units[unit].Creatable.GarrisonGraphic);
-                                sprite_checker(dataset->Civs[civ].Units[unit].Creatable.SpecialGraphic);
+                                sprite_checker(dataset->master_players[civ].master_objects[unit].Tribe_Combat.garrison_sprite);
+                                sprite_checker(dataset->master_players[civ].master_objects[unit].Tribe_Combat.special_attack_sprite_id);
                             case 60:
-                            case 50: sprite_checker(dataset->Civs[civ].Units[unit].Type50.AttackGraphic);
+                            case 50: sprite_checker(dataset->master_players[civ].master_objects[unit].Combat.fight_sprite);
                             case 40:
                                 if (GenieVersion != genie::GV_RoR && GameVersion != EV_Tapsa)
                                 {
-                                    for (size_t task = 0; task < dataset->UnitHeaders[unit].TaskList.size(); ++task)
+                                    for (size_t task = 0; task < dataset->tasks[unit].list.size(); ++task)
                                     {
-                                        sprite_checker(dataset->UnitHeaders[unit].TaskList[task].MovingGraphicID);
-                                        sprite_checker(dataset->UnitHeaders[unit].TaskList[task].ProceedingGraphicID);
-                                        sprite_checker(dataset->UnitHeaders[unit].TaskList[task].WorkingGraphicID);
-                                        sprite_checker(dataset->UnitHeaders[unit].TaskList[task].CarryingGraphicID);
+                                        sprite_checker(dataset->tasks[unit].list[task].move_sprite);
+                                        sprite_checker(dataset->tasks[unit].list[task].work_sprite);
+                                        sprite_checker(dataset->tasks[unit].list[task].work_sprite2);
+                                        sprite_checker(dataset->tasks[unit].list[task].carry_sprite);
                                     }
                                 }
                                 else
                                 {
-                                    for (size_t task = 0; task < dataset->Civs[civ].Units[unit].Bird.TaskList.size();
+                                    for (size_t task = 0; task < dataset->master_players[civ].master_objects[unit].Action.tasks.size();
                                         ++task)
                                     {
                                         sprite_checker(
-                                            dataset->Civs[civ].Units[unit].Bird.TaskList[task].MovingGraphicID);
+                                            dataset->master_players[civ].master_objects[unit].Action.tasks[task].move_sprite);
                                         sprite_checker(
-                                            dataset->Civs[civ].Units[unit].Bird.TaskList[task].ProceedingGraphicID);
+                                            dataset->master_players[civ].master_objects[unit].Action.tasks[task].work_sprite);
                                         sprite_checker(
-                                            dataset->Civs[civ].Units[unit].Bird.TaskList[task].WorkingGraphicID);
+                                            dataset->master_players[civ].master_objects[unit].Action.tasks[task].work_sprite2);
                                         sprite_checker(
-                                            dataset->Civs[civ].Units[unit].Bird.TaskList[task].CarryingGraphicID);
+                                            dataset->master_players[civ].master_objects[unit].Action.tasks[task].carry_sprite);
                                     }
                                 }
                             case 30:
-                                sprite_checker(dataset->Civs[civ].Units[unit].DeadFish.WalkingGraphic);
-                                sprite_checker(dataset->Civs[civ].Units[unit].DeadFish.RunningGraphic);
+                                sprite_checker(dataset->master_players[civ].master_objects[unit].Moving.move_sprite);
+                                sprite_checker(dataset->master_players[civ].master_objects[unit].Moving.run_sprite);
                         }
                     }
                 }

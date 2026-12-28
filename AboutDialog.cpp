@@ -43,10 +43,10 @@ AboutDialog::AboutDialog(wxWindow *parent, const wxFont &font) :
         "http://aok.heavengames.com/cgi-bin/forums/display.cgi?action=st&fn=9&tn=44059&st=recent&f=9,44059,0,365",
         wxDefaultPosition, wxDefaultSize, wxNO_BORDER | wxHL_CONTEXTMENU | wxHL_ALIGN_LEFT);
     wxHyperlinkCtrl *SourceLinkGUI =
-        new wxHyperlinkCtrl(this, wxID_ANY, "Tapsa/AGE on GitHub", "https://github.com/Tapsa/AGE", wxDefaultPosition,
+        new wxHyperlinkCtrl(this, wxID_ANY, "withmorten/AGE on GitHub", "https://github.com/withmorten/AGE", wxDefaultPosition,
             wxDefaultSize, wxNO_BORDER | wxHL_CONTEXTMENU | wxHL_ALIGN_LEFT);
     wxHyperlinkCtrl *SourceLinkFIO =
-        new wxHyperlinkCtrl(this, wxID_ANY, "Tapsa/genieutils on GitHub", "https://github.com/Tapsa/genieutils",
+        new wxHyperlinkCtrl(this, wxID_ANY, "withmorten/genieutils on GitHub", "https://github.com/withmorten/genieutils",
             wxDefaultPosition, wxDefaultSize, wxNO_BORDER | wxHL_CONTEXTMENU | wxHL_ALIGN_LEFT);
 
     wxBoxSizer *MainRight = new wxBoxSizer(wxHORIZONTAL);

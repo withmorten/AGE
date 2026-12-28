@@ -11,50 +11,50 @@ void AGE_Frame::FillListsBasedOnGameVersion()
     // When changing this, edit all 4 other places too
     task_names.Add("Unused Ability/Invalid Ability"); // Selection 0
     task_names.Add("0: None");
-    task_names.Add("1: Move to");
-    task_names.Add(GenieVersion < genie::GV_AoKA ? "2: None" : "2: Follow");
-    task_names.Add("3: Garrison");
-    task_names.Add("4: Explore");
-    task_names.Add("5: Gather/Rebuild");
+    task_names.Add("1: RGE_Move_To");
+    task_names.Add(GenieVersion < genie::GV_AoKA ? "2: None" : "2: RGE_Follow");
+    task_names.Add("3: RGE_Enter");
+    task_names.Add("4: RGE_Explore");
+    task_names.Add("5: RGE_Gather");
     task_names.Add("6: Deleted (Graze)");
-    task_names.Add("7: Combat");
-    task_names.Add("8: Shoot");
-    task_names.Add("9: Attack");
-    task_names.Add("10: Fly");
+    task_names.Add("7: RGE_Combat");
+    task_names.Add("8: RGE_Missile");
+    task_names.Add("9: RGE_Attack");
+    task_names.Add("10: RGE_Bird");
     task_names.Add("11: Deleted (Scare/Hunt)");
-    task_names.Add("12: Unload (Boat-Like)");
-    task_names.Add(GenieVersion < genie::GV_AoKA ? "13: None" : "13: Guard");
+    task_names.Add("12: RGE_Transport");
+    task_names.Add(GenieVersion < genie::GV_AoKA ? "13: None" : "13: RGE_Guard");
     task_names.Add(
-        GenieVersion < genie::GV_Cysion || GenieVersion > genie::GV_LatestDE2 ? "14: None" : "14: Unload Over Wall");
-    task_names.Add("20: Deleted (Escape)");
-    task_names.Add("21: Make");
-    task_names.Add("101: Build");
-    task_names.Add("102: Make a Unit");
-    task_names.Add("103: Make a Tech");
-    task_names.Add("104: Convert");
-    task_names.Add("105: Heal");
-    task_names.Add("106: Repair");
-    task_names.Add("107: Get Auto-converted");
-    task_names.Add("108: Discovery Artifact");
-    task_names.Add("109: Deleted");
-    task_names.Add("110: Hunt");
-    task_names.Add("111: Trade");
-    task_names.Add("120: Generate Wonder Victory");
+        GenieVersion < genie::GV_Cysion || GenieVersion > genie::GV_LatestDE2 ? "14: None" : "14: HD RGE_TransportOverWall");
+    task_names.Add("20: RGE_Run_Away");
+    task_names.Add("21: RGE_Make");
+    task_names.Add("101: TRIBE_Build");
+    task_names.Add("102: TRIBE_Make_Obj");
+    task_names.Add("103: TRIBE_Make_Tech");
+    task_names.Add("104: TRIBE_Convert");
+    task_names.Add("105: TRIBE_Heal");
+    task_names.Add("106: TRIBE_Repair");
+    task_names.Add("107: TRIBE_Artifact");
+    task_names.Add("108: TRIBE_Discovery_Artifact");
+    task_names.Add("109: TRIBE_Explore");
+    task_names.Add("110: TRIBE_Hunt");
+    task_names.Add("111: TRIBE_Trade");
+    task_names.Add("120: TRIBE_Wonder");
     if (GenieVersion >= genie::GV_AoKA)
     {
-        task_names.Add("121: Deselect when Tasked (Farm)");
-        task_names.Add("122: Loot (Gather)");
-        task_names.Add("123: Housing");
-        task_names.Add("124: Pack");
-        task_names.Add("125: Unpack & Attack");
+        task_names.Add("121: TRIBE_Farm");
+        task_names.Add("122: TRIBE_Gather");
+        task_names.Add("123: TRIBE_Housing");
+        task_names.Add("124: TRIBE_Pack");
+        task_names.Add("125: TRIBE_Unpack");
         task_names.Add("130: Deleted");
-        task_names.Add("131: Off-Map Trade");
-        task_names.Add("132: Pickup Unit");
-        task_names.Add("133: Charge Attack");
-        task_names.Add("134: Transform Unit");
-        task_names.Add("135: Kidnap Unit");
-        task_names.Add("136: Deposit Unit");
-        task_names.Add("149: Shear");
+        task_names.Add("131: TRIBE_Offboard_Trade");
+        task_names.Add("132: TRIBE_Pickup_Relic");
+        task_names.Add("133: TRIBE_Charge");
+        task_names.Add("134: TRIBE_Unit_Transform");
+        task_names.Add("135: TRIBE_Capture");
+        task_names.Add("136: TRIBE_Deliver_Relic");
+        task_names.Add("149: TRIBE_Shepherd");
         if (GenieVersion <= genie::GV_LatestDE2)
         {
             if (GenieVersion == genie::GV_Cysion)
@@ -252,34 +252,34 @@ void AGE_Frame::FillListsBasedOnGameVersion()
     effect_attribute_names.Add("No Attribute/Invalid Attribute"); // Selection 0
     effect_attribute_names.Add("0 - Hit Points");                 // Selection 1
     effect_attribute_names.Add("1 - Line of Sight");
-    effect_attribute_names.Add("2 - Garrison Capacity");
-    effect_attribute_names.Add("3 - Unit Size X");
-    effect_attribute_names.Add("4 - Unit Size Y");
-    effect_attribute_names.Add("5 - Movement Speed (types 20-80)");
-    effect_attribute_names.Add("6 - Rotation Speed (types 30-80)");
+    effect_attribute_names.Add("2 - Obj Max");
+    effect_attribute_names.Add("3 - Radius X");
+    effect_attribute_names.Add("4 - Radius Y");
+    effect_attribute_names.Add("5 - Speed (RGE_Animated)");
+    effect_attribute_names.Add("6 - Turn Speed (RGE_Moving)");
     effect_attribute_names.Add("7 - Unused");
     if (GenieVersion < genie::GV_AoKA)
     {
-        effect_attribute_names.Add("8 - Armor (no multiply, types 50-80)");
-        effect_attribute_names.Add("9 - Attack (no multiply, types 50-80)");
+        effect_attribute_names.Add("8 - Armor (no multiply, RGE_Combat)");
+        effect_attribute_names.Add("9 - Weapon (no multiply, RGE_Combat)");
     }
     else
     {
-        effect_attribute_names.Add("8 - Armor (types 50-80)");
-        effect_attribute_names.Add("9 - Attack (types 50-80)");
+        effect_attribute_names.Add("8 - Armor (RGE_Combat)");
+        effect_attribute_names.Add("9 - Weapon (RGE_Combat)");
     }
-    effect_attribute_names.Add("10 - Attack Reload Time (types 50-80)");
-    effect_attribute_names.Add("11 - Accuracy Percent (types 50-80)");
-    effect_attribute_names.Add("12 - Max Range (types 50-80)");
-    effect_attribute_names.Add("13 - Work Rate (types 30-80)");
-    effect_attribute_names.Add("14 - Carry Capacity");
-    effect_attribute_names.Add("15 - Base Armor (types 50-80)");
-    effect_attribute_names.Add("16 - Projectile Unit (types 50-80)");
-    effect_attribute_names.Add("17 - Icon/Graphics Angle (type 80)");
-    effect_attribute_names.Add("18 - Terrain Defense Bonus (always sets, types 50-80)");
+    effect_attribute_names.Add("10 - Speed of Attack (RGE_Combat)");
+    effect_attribute_names.Add("11 - Base Hit Chance (RGE_Combat)");
+    effect_attribute_names.Add("12 - Weapon Range (RGE_Combat)");
+    effect_attribute_names.Add("13 - Work Rate (RGE_Action)");
+    effect_attribute_names.Add("14 - Attribute Max Amount");
+    effect_attribute_names.Add("15 - Base Armor (RGE_Combat)");
+    effect_attribute_names.Add("16 - Missile ID (RGE_Combat)");
+    effect_attribute_names.Add("17 - Building Facet (TRIBE_Building)");
+    effect_attribute_names.Add("18 - Defense Terrain Bonus (always sets, RGE_Combat)");
     if (GenieVersion >= genie::GV_AoEB)
     {
-        effect_attribute_names.Add("19 - Enable Smart Projectiles (type 60)");
+        effect_attribute_names.Add("19 - Targeting Type (RGE_Missile)");
     }
     else
     {
@@ -287,103 +287,103 @@ void AGE_Frame::FillListsBasedOnGameVersion()
     }
     if (GenieVersion >= genie::GV_AoKA)
     {
-        effect_attribute_names.Add("20 - Min Range (types 50-80)");
-        effect_attribute_names.Add("21 - Amount of 1st resource storage");
-        effect_attribute_names.Add("22 - Blast Width (types 50-80)");
-        effect_attribute_names.Add("23 - Search Radius (types 40-80)");
+        effect_attribute_names.Add("20 - Min. Weapon Range (RGE_Combat)");
+        effect_attribute_names.Add("21 - Attribute Amount Held (First)");
+        effect_attribute_names.Add("22 - Area Effect Range (RGE_Combat)");
+        effect_attribute_names.Add("23 - Search Radius (RGE_Action)");
         if (isAoE2DE)
         {
-            effect_attribute_names.Add("24 - Hidden Damage Resistance (types 50-80)");
-            effect_attribute_names.Add("25 - Icon");
-            effect_attribute_names.Add("26 - Amount of 2nd resource storage");
-            effect_attribute_names.Add("27 - Amount of 3rd resource storage");
-            effect_attribute_names.Add("28 - Fog Visibility");
-            effect_attribute_names.Add("29 - Occlusion Mode");
-            effect_attribute_names.Add("30 - Garrison Type (type 80)");
+            effect_attribute_names.Add("24 - Hidden Damage Resistance (RGE_Combat)");
+            effect_attribute_names.Add("25 - Button Pict");
+            effect_attribute_names.Add("26 - Attribute Amount Held (Second)");
+            effect_attribute_names.Add("27 - Attribute Amount Held (Third)");
+            effect_attribute_names.Add("28 - Fog Flag");
+            effect_attribute_names.Add("29 - Occlusion Flag");
+            effect_attribute_names.Add("30 - Garrison Units (TRIBE_Building)");
             effect_attribute_names.Add("31 - Unknown");
-            effect_attribute_names.Add("32 - Unit Size Z");
+            effect_attribute_names.Add("32 - Radius Z");
             effect_attribute_names.Add("33 - Can Be Built On");
-            effect_attribute_names.Add("34 - Foundation Terrain (type 80)");
-            effect_attribute_names.Add("40 - Hero Status (types 70-80)");
-            effect_attribute_names.Add("41 - Frame Delay (types 50-80)");
-            effect_attribute_names.Add("42 - Train Location (types 70-80)");
-            effect_attribute_names.Add("43 - Train Button (types 70-80)");
-            effect_attribute_names.Add("44 - Blast Attack Level (types 50-80)");
-            effect_attribute_names.Add("45 - Blast Defense Level");
-            effect_attribute_names.Add("46 - Displayed Attack (types 50-80)");
-            effect_attribute_names.Add("47 - Displayed Range (types 50-80)");
-            effect_attribute_names.Add("48 - Displayed Melee Armor (types 50-80)");
-            effect_attribute_names.Add("49 - Displayed Pierce Armor (types 70-80)");
-            effect_attribute_names.Add("50 - Unit Name String");
-            effect_attribute_names.Add("51 - Unit Short Description String");
+            effect_attribute_names.Add("34 - On Build Make Tile (TRIBE_Building)");
+            effect_attribute_names.Add("40 - Hero Flag (TRIBE_Combat)");
+            effect_attribute_names.Add("41 - Fire Missile at Frame (RGE_Combat)");
+            effect_attribute_names.Add("42 - ID of Building Obj (TRIBE_Combat)");
+            effect_attribute_names.Add("43 - Button Location (TRIBE_Combat)");
+            effect_attribute_names.Add("44 - Area Effect Level (RGE_Combat)");
+            effect_attribute_names.Add("45 - Area Effect Object Level");
+            effect_attribute_names.Add("46 - Orig. Weapon (RGE_Combat)");
+            effect_attribute_names.Add("47 - Orig. Weapon Range (RGE_Combat)");
+            effect_attribute_names.Add("48 - Orig. Armor (RGE_Combat)");
+            effect_attribute_names.Add("49 - Orig. Pierce Armor (TRIBE_Combat)");
+            effect_attribute_names.Add("50 - String ID");
+            effect_attribute_names.Add("51 - String ID 2");
             effect_attribute_names.Add("52 - Unused");
-            effect_attribute_names.Add("53 - Terrain Restriction");
-            effect_attribute_names.Add("54 - Unit Trait");
-            effect_attribute_names.Add("55 - Unit Civilization");
-            effect_attribute_names.Add("56 - Unit Trait Piece");
-            effect_attribute_names.Add("57 - Dead Unit");
-            effect_attribute_names.Add("58 - Hotkey");
-            effect_attribute_names.Add("59 - Maximum Charge (types 70-80)");
-            effect_attribute_names.Add("60 - Recharge Rate (types 70-80)");
-            effect_attribute_names.Add("61 - Charge Event (types 70-80)");
-            effect_attribute_names.Add("62 - Charge Type (types 70-80)");
-            effect_attribute_names.Add("63 - Combat Ability (types 50-80)");
-            effect_attribute_names.Add("64 - Attack Dispersion (types 50-80)");
-            effect_attribute_names.Add("65 - Secondary Projectile Unit (types 70-80)");
+            effect_attribute_names.Add("53 - Terrain");
+            effect_attribute_names.Add("54 - Object Flags");
+            effect_attribute_names.Add("55 - Unused");
+            effect_attribute_names.Add("56 - Object Flags (DE2)");
+            effect_attribute_names.Add("57 - Death Spawn Obj ID");
+            effect_attribute_names.Add("58 - Hotkey ID");
+            effect_attribute_names.Add("59 - Maximum Charge (TRIBE_Combat)");
+            effect_attribute_names.Add("60 - Recharge Rate (TRIBE_Combat)");
+            effect_attribute_names.Add("61 - Charge Event (TRIBE_Combat)");
+            effect_attribute_names.Add("62 - Charge Type (TRIBE_Combat)");
+            effect_attribute_names.Add("63 - Break off Combat (RGE_Combat)");
+            effect_attribute_names.Add("64 - Missed Missile Spread (RGE_Combat)");
+            effect_attribute_names.Add("65 - Volley Missile ID (TRIBE_Combat)");
             effect_attribute_names.Add("66 - Blood Unit");
-            effect_attribute_names.Add("67 - Projectile Hit Mode (type 60)");
-            effect_attribute_names.Add("68 - Projectile Vanish Mode (type 60)");
-            effect_attribute_names.Add("69 - Projectile Arc (type 60)");
-            effect_attribute_names.Add("70 - Attack Graphic (types 50-80)");
-            effect_attribute_names.Add("71 - Standing Graphic");
-            effect_attribute_names.Add("72 - Second Standing Graphic");
-            effect_attribute_names.Add("73 - Dying Graphic");
-            effect_attribute_names.Add("74 - Undead Graphic");
-            effect_attribute_names.Add("75 - Walking Graphic (types 30-80)");
-            effect_attribute_names.Add("76 - Running Graphic (types 30-80)");
-            effect_attribute_names.Add("77 - Special Graphic (types 70-80)");
+            effect_attribute_names.Add("67 - Missile Hit Info (RGE_Missile)");
+            effect_attribute_names.Add("68 - Missile Die Info (RGE_Missile)");
+            effect_attribute_names.Add("69 - Ballistics Ratio (RGE_Missile)");
+            effect_attribute_names.Add("70 - Fight Sprite (RGE_Combat)");
+            effect_attribute_names.Add("71 - Sprite");
+            effect_attribute_names.Add("72 - Sprite 2");
+            effect_attribute_names.Add("73 - Death Sprite");
+            effect_attribute_names.Add("74 - Undead Sprite");
+            effect_attribute_names.Add("75 - Move Sprite (RGE_Moving)");
+            effect_attribute_names.Add("76 - Run Sprite (RGE_Moving)");
+            effect_attribute_names.Add("77 - Special Attack Sprite (TRIBE_Combat)");
         }
-        effect_attribute_names.Add("100 - Resource Costs (types 70-80)");
-        effect_attribute_names.Add("101 - Train Time (types 70-80)");
-        effect_attribute_names.Add("102 - Total Missiles (types 70-80)");
-        effect_attribute_names.Add("103 - Food Costs (types 70-80)");
+        effect_attribute_names.Add("100 - Build Inventory (TRIBE_Combat)");
+        effect_attribute_names.Add("101 - Build Pts. Required (TRIBE_Combat)");
+        effect_attribute_names.Add("102 - Volley Fire Amount (TRIBE_Combat)");
+        effect_attribute_names.Add("103 - Build Inventory Food (TRIBE_Combat)");
         if (GenieVersion < genie::GV_SWGB)
         {
-            effect_attribute_names.Add("104 - Wood Costs (types 70-80)");
-            effect_attribute_names.Add("105 - Gold Costs (types 70-80)");
-            effect_attribute_names.Add("106 - Stone Costs (types 70-80)");
+            effect_attribute_names.Add("104 - Build Inventory Wood (TRIBE_Combat)");
+            effect_attribute_names.Add("105 - Build Inventory Gold (TRIBE_Combat)");
+            effect_attribute_names.Add("106 - Build Inventory Stone (TRIBE_Combat)");
         }
         else
         {
-            effect_attribute_names.Add("104 - Carbon Costs (types 70-80)");
-            effect_attribute_names.Add("105 - Nova Costs (types 70-80)");
-            effect_attribute_names.Add("106 - Ore Costs (types 70-80)");
+            effect_attribute_names.Add("104 - Build Inventory Carbon (TRIBE_Combat)");
+            effect_attribute_names.Add("105 - Build Inventory Nova (TRIBE_Combat)");
+            effect_attribute_names.Add("106 - Build Inventory Ore (TRIBE_Combat)");
         }
-        effect_attribute_names.Add("107 - Max Total Missiles (types 70-80)");
+        effect_attribute_names.Add("107 - Max Attacks in Volley (TRIBE_Combat)");
         if (GenieVersion >= genie::GV_AoKB)
         {
-            effect_attribute_names.Add("108 - Garrison Heal Rate (type 80)");
+            effect_attribute_names.Add("108 - Garrison Heal Rate (TRIBE_Building)");
         }
         if (GenieVersion >= genie::GV_Cysion && GenieVersion <= genie::GV_LatestDE2)
         {
-            effect_attribute_names.Add("109 - Regeneration Rate (types 40-80)");
+            effect_attribute_names.Add("109 - Regeneration Rate (RGE_Action)");
         }
         if (isAoE2DE)
         {
-            effect_attribute_names.Add("110 - Population (types 70-80)");
-            effect_attribute_names.Add("111 - Minimum Conversion Time Modifier (types 70-80)");
-            effect_attribute_names.Add("112 - Maximum Conversion Time Modifier (types 70-80)");
-            effect_attribute_names.Add("113 - Conversion Chance Modifier (types 70-80)");
-            effect_attribute_names.Add("114 - Formation Category (types 70-80)");
-            effect_attribute_names.Add("115 - Area Damage (types 50-80)");
+            effect_attribute_names.Add("110 - Build Inventory, Population (TRIBE_Combat)");
+            effect_attribute_names.Add("111 - Minimum Conversion Time Modifier (TRIBE_Combat)");
+            effect_attribute_names.Add("112 - Maximum Conversion Time Modifier (TRIBE_Combat)");
+            effect_attribute_names.Add("113 - Conversion Chance Modifier (TRIBE_Combat)");
+            effect_attribute_names.Add("114 - Formation Category (TRIBE_Combat)");
+            effect_attribute_names.Add("115 - Area Damage (RGE_Combat)");
         }
     }
     else
     {
-        effect_attribute_names.Add("100 - Resource Costs (types 70-80)");
+        effect_attribute_names.Add("100 - Build Inventory (TRIBE_Combat)");
         if (GenieVersion >= genie::GV_RoR)
         {
-            effect_attribute_names.Add("101 - Population (set only)");
+            effect_attribute_names.Add("101 - Build Inventory, Population (set only, TRIBE_Combat)");
         }
     }
     Effects_C_ComboBox->Flash();
@@ -547,14 +547,14 @@ void AGE_Frame::FillListsBasedOnGameVersion()
     }
     else if (GenieVersion < genie::GV_SWGB)
     {
-        graphicset_names.Add("0 Unused");
+        graphicset_names.Add("0 Invalid");
         // AoK
-        graphicset_names.Add("1 Central Europeans");
-        graphicset_names.Add("2 West Europeans");
-        graphicset_names.Add("3 East Asians");
-        graphicset_names.Add("4 Arabs");
+        graphicset_names.Add("1 East European");
+        graphicset_names.Add("2 West European");
+        graphicset_names.Add("3 Far Eastern");
+        graphicset_names.Add("4 Middle Eastern");
         // + TC
-        graphicset_names.Add("5 Americans");
+        graphicset_names.Add("5 New World");
         // + FE
         if (GenieVersion >= genie::GV_Cysion)
         {
@@ -569,7 +569,7 @@ void AGE_Frame::FillListsBasedOnGameVersion()
     else
     {
         // SWGB
-        graphicset_names.Add("0 Unused");
+        graphicset_names.Add("0 Invalid");
         graphicset_names.Add("1 Galactic Empire");
         graphicset_names.Add("2 Gungans");
         graphicset_names.Add("3 Rebels");
@@ -2495,70 +2495,70 @@ void AGE_Frame::FillListsBasedOnGameVersion()
 
     unit_filters.Clear();
     unit_filters.Add("*Choose*");
-    unit_filters.Add("Type");
+    unit_filters.Add("Master Type");
     unit_filters.Add("ID");
-    unit_filters.Add("Language File Name");
-    unit_filters.Add("Language File Creation");
-    unit_filters.Add("Class");
-    unit_filters.Add("Standing Graphics");
-    unit_filters.Add("Dying Graphics");
-    unit_filters.Add("Undead Mode");
+    unit_filters.Add("String ID");
+    unit_filters.Add("String ID 2");
+    unit_filters.Add("Object Group");
+    unit_filters.Add("Sprite");
+    unit_filters.Add("Death / Undead Sprite");
+    unit_filters.Add("Undead Flag");
     unit_filters.Add("Hit Points");
     unit_filters.Add("Line of Sight");
-    unit_filters.Add("Garrison Capacity");
-    unit_filters.Add("Collision Size XY");
-    unit_filters.Add("Collision Size Z");
-    unit_filters.Add("Train Sound");
-    unit_filters.Add("Dead Unit");
+    unit_filters.Add("Obj Max");
+    unit_filters.Add("Radius XY");
+    unit_filters.Add("Radius Z");
+    unit_filters.Add("Created Sound");
+    unit_filters.Add("Death Spawn Obj ID");
     unit_filters.Add("Sort Number");
     unit_filters.Add("Can be Built on");
-    unit_filters.Add("Icon");
-    unit_filters.Add("Hide in Editor");
-    unit_filters.Add("Portrait Picture");
+    unit_filters.Add("Button Pict");
+    unit_filters.Add("Hide in Scenario Editor");
+    unit_filters.Add("Portrait Pict");
     unit_filters.Add("Available");
-    unit_filters.Add("Placement Side Terrain x2");
-    unit_filters.Add("Placement Terrain x2");
-    unit_filters.Add("Clearance Size XY");
-    unit_filters.Add("Hill Mode");
-    unit_filters.Add("Fog Visibility");
-    unit_filters.Add("Terrain Table");
-    unit_filters.Add("Fly Mode");
-    unit_filters.Add("Resource Capacity");
-    unit_filters.Add("Resource Decay");
-    unit_filters.Add("Blast Defense Level");
+    unit_filters.Add("Tile Req 1 / 2");
+    unit_filters.Add("Center Tile Req 1 / 2");
+    unit_filters.Add("Construction Radius XY");
+    unit_filters.Add("Elevation Flag");
+    unit_filters.Add("Fog Flag");
+    unit_filters.Add("Terrain");
+    unit_filters.Add("Movement Type");
+    unit_filters.Add("Attribute Max Amount");
+    unit_filters.Add("Attribute Rot");
+    unit_filters.Add("Area Effect Object Level");
     unit_filters.Add("Combat Level");
-    unit_filters.Add("Interaction Mode");
-    unit_filters.Add("Minimap Mode");
-    unit_filters.Add("Interface Kind");
-    unit_filters.Add("Multiple Attribute Mode");
-    unit_filters.Add("Minimap Color");
-    unit_filters.Add("Resource Storages");
-    unit_filters.Add("Damage Graphic Count");
-    unit_filters.Add("Damage Graphics");
-    unit_filters.Add("Selection Sound");
-    unit_filters.Add("Dying Sound");
+    unit_filters.Add("Select Level");
+    unit_filters.Add("Map Draw Level");
+    unit_filters.Add("Unit Level");
+    unit_filters.Add("Multiple Attribute Mod");
+    unit_filters.Add("Map Color");
+    unit_filters.Add("Attributes Held");
+    unit_filters.Add("Damage Sprite Count");
+    unit_filters.Add("Damage Sprites");
+    unit_filters.Add("Selected Sound");
+    unit_filters.Add("Death Sound");
     unit_filters.Add("Attack Reaction");
     unit_filters.Add("Convert Terrain");
-    unit_filters.Add("Internal Name");
+    unit_filters.Add("Name");
     unit_filters.Add("Internal Name 2");
     if (GenieVersion >= genie::GV_AoEB)
     {
-        unit_filters.Add("Language File Help");
-        unit_filters.Add("Language File Hot Key Text");
-        unit_filters.Add("Hot Key");
+        unit_filters.Add("Help String ID");
+        unit_filters.Add("Help Page ID");
+        unit_filters.Add("Hotkey ID");
         unit_filters.Add("Recyclable");
-        unit_filters.Add("Gatherable");
-        unit_filters.Add("Doppelganger on Death");
-        unit_filters.Add("Gather Group");
-        unit_filters.Add("Selection Effect");
-        unit_filters.Add("Editor Selection Color");
-        unit_filters.Add("Selection Size XY");
-        unit_filters.Add("Selection Size Z");
+        unit_filters.Add("Track as Resource");
+        unit_filters.Add("Create Doppleganger on Death");
+        unit_filters.Add("Resource Group");
+        unit_filters.Add("Draw Flag");
+        unit_filters.Add("Draw Color");
+        unit_filters.Add("Outline Radius XY");
+        unit_filters.Add("Outline Radius Z");
         unit_filters.Add("Copy ID");
         if (GenieVersion >= genie::GV_AoKE3)
         {
             unit_filters.Add("Damage Sound");
-            unit_filters.Add("Occlusion Mode");
+            unit_filters.Add("Occlusion Flag");
             if (GenieVersion >= genie::GV_AoKA)
             {
                 unit_filters.Add("Base ID");
@@ -2567,7 +2567,7 @@ void AGE_Frame::FillListsBasedOnGameVersion()
                     unit_filters.Add("Disabled");
                     if (GenieVersion >= genie::GV_TC)
                     {
-                        unit_filters.Add("Trait");
+                        unit_filters.Add("Object Flags");
                         unit_filters.Add("Civilization");
                         unit_filters.Add("Nothing");
                         if (GenieVersion >= genie::GV_SWGB)
@@ -2592,49 +2592,49 @@ void AGE_Frame::FillListsBasedOnGameVersion()
 
     unit_filters.Add("Speed");
     unit_filters.Add("Tracking ID");
-    unit_filters.Add("Walking Graphics");
-    unit_filters.Add("Rotation Speed");
+    unit_filters.Add("Move / Run Sprite");
+    unit_filters.Add("Turn Speed");
     unit_filters.Add("Size Class");
-    unit_filters.Add("Trailing Unit");
-    unit_filters.Add("Trailing Unit Mode");
-    unit_filters.Add("Trailing Unit Density");
+    unit_filters.Add("Obj Trail ID");
+    unit_filters.Add("Obj Trail Options");
+    unit_filters.Add("Obj Trail Spacing");
     unit_filters.Add("Move Algorithm");
     unit_filters.Add("Default Task");
     unit_filters.Add("Search Radius");
     unit_filters.Add("Work Rate");
     unit_filters.Add("Drop Site Count");
     unit_filters.Add("Drop Sites");
-    unit_filters.Add("Task Swap Group");
-    unit_filters.Add("Attack Sound");
+    unit_filters.Add("Task by Group");
+    unit_filters.Add("Command Sound");
     unit_filters.Add("Move Sound");
     unit_filters.Add("Run Pattern");
     unit_filters.Add("Task Count");
     unit_filters.Add("Tasks");
     unit_filters.Add("Base Armor");
-    unit_filters.Add("Attack Count");
-    unit_filters.Add("Attacks");
-    unit_filters.Add("Armor Count");
+    unit_filters.Add("Weapon Num");
+    unit_filters.Add("Weapons");
+    unit_filters.Add("Armor Num");
     unit_filters.Add("Armors");
-    unit_filters.Add("Terrain Defense Bonus");
-    unit_filters.Add("Max Range");
-    unit_filters.Add("Blast Width");
-    unit_filters.Add("Reload Time");
-    unit_filters.Add("Projectile Unit");
-    unit_filters.Add("Accuracy Percent");
+    unit_filters.Add("Defense Terrain Bonus");
+    unit_filters.Add("Weapon Range");
+    unit_filters.Add("Area Effect Range");
+    unit_filters.Add("Speed of Attack");
+    unit_filters.Add("Missile ID");
+    unit_filters.Add("Base Hit Chance");
     unit_filters.Add("Break off Combat");
-    unit_filters.Add("Frame Delay");
-    unit_filters.Add("Graphic Displacement");
-    unit_filters.Add("Blast Attack Level");
-    unit_filters.Add("Min Range");
-    unit_filters.Add("Attack Graphic");
-    unit_filters.Add("Displayed Melee Armor");
-    unit_filters.Add("Displayed Attack");
-    unit_filters.Add("Displayed Range");
-    unit_filters.Add("Displayed Reload Time");
+    unit_filters.Add("Fire Missile at Frame");
+    unit_filters.Add("Weapon Offset");
+    unit_filters.Add("Area Effect Level");
+    unit_filters.Add("Minimum Weapon Range");
+    unit_filters.Add("Fight Sprite");
+    unit_filters.Add("Orig. Armor");
+    unit_filters.Add("Orig. Weapon");
+    unit_filters.Add("Orig. Weapon Range");
+    unit_filters.Add("Orig. Speed of Attack");
     if (GenieVersion >= genie::GV_AoKB)
     {
         unit_filters.Add("Rotation Angles");
-        unit_filters.Add("Attack Dispersion");
+        unit_filters.Add("Missed Missile Spread");
         if (isAoE2DE)
         {
             unit_filters.Add("Train Wave Works Sound");
@@ -2650,46 +2650,46 @@ void AGE_Frame::FillListsBasedOnGameVersion()
             unit_filters.Add("Friendly Fire Damage");
             unit_filters.Add("Interrupt Frame");
             unit_filters.Add("Garrison Firepower");
-            unit_filters.Add("Attack Graphic 2");
+            unit_filters.Add("Fight Sprite 2");
         }
     }
 
-    unit_filters.Add("Projectile Type");
-    unit_filters.Add("Smart Mode");
-    unit_filters.Add("Hit Mode");
-    unit_filters.Add("Vanish Mode");
+    unit_filters.Add("Missile Type");
+    unit_filters.Add("Targeting Type");
+    unit_filters.Add("Missile Hit Info");
+    unit_filters.Add("Missile Die Info");
     unit_filters.Add("Area Effect Specials");
-    unit_filters.Add("Projectile Arc");
+    unit_filters.Add("Ballistics Ratio");
 
-    unit_filters.Add("Resource Costs");
-    unit_filters.Add("Train Time");
-    unit_filters.Add("Train Location");
-    unit_filters.Add("Train Button");
-    unit_filters.Add("Displayed Pierce Armor");
+    unit_filters.Add("Build Inventory");
+    unit_filters.Add("Build Pts Required");
+    unit_filters.Add("ID of Building Obj");
+    unit_filters.Add("Button Location");
+    unit_filters.Add("Orig. Pierce Armor");
     if (GenieVersion >= genie::GV_AoKE3)
     {
         unit_filters.Add("Rear Attack Modifier");
         unit_filters.Add("Flank Attack Modifier");
-        unit_filters.Add("Creatable Type");
-        unit_filters.Add("Total Projectiles");
-        unit_filters.Add("Max Total Projectiles");
-        unit_filters.Add("Projectile Spawning Area");
-        unit_filters.Add("Secondary Projectile Unit");
-        unit_filters.Add("Special Graphic");
-        unit_filters.Add("Special Ability");
+        unit_filters.Add("Tribe Unit Type");
+        unit_filters.Add("Volley Fire Amount");
+        unit_filters.Add("Max Attacks in Volley");
+        unit_filters.Add("Volley Spread");
+        unit_filters.Add("Volley Missile ID");
+        unit_filters.Add("Special Attack Sprite");
+        unit_filters.Add("Special Attack Flag");
         if (GenieVersion >= genie::GV_AoKB)
         {
-            unit_filters.Add("Hero Mode");
-            unit_filters.Add("Garrison Graphic");
+            unit_filters.Add("Hero Flag");
+            unit_filters.Add("Garrison Sprite");
             if (isAoE2DE)
             {
-                unit_filters.Add("Spawning Graphic");
-                unit_filters.Add("Upgrade Graphic");
+                unit_filters.Add("Spawning Sprite");
+                unit_filters.Add("Upgrade Sprite");
                 unit_filters.Add("Max Charge");
                 unit_filters.Add("Recharge Rate");
                 unit_filters.Add("Charge Event");
                 unit_filters.Add("Charge Type");
-                unit_filters.Add("Hero Glow Graphic");
+                unit_filters.Add("Hero Glow Sprite");
                 unit_filters.Add("Min Conversion Time Mod");
                 unit_filters.Add("Max Conversion Time Mod");
                 unit_filters.Add("Conversion Chance Mod");
@@ -2701,43 +2701,43 @@ void AGE_Frame::FillListsBasedOnGameVersion()
                 unit_filters.Add("Short Tooltip");
                 unit_filters.Add("Long Tooltip");
                 unit_filters.Add("Button Action");
-                unit_filters.Add("Idle Attack Graphic");
+                unit_filters.Add("Idle Attack Sprite");
             }
         }
     }
 
-    unit_filters.Add("Construction Graphic");
-    unit_filters.Add("Adjacent Mode");
-    unit_filters.Add("Graphics Angle");
-    unit_filters.Add("Disappears After Built");
-    unit_filters.Add("Stack Unit");
-    unit_filters.Add("Foundation Terrain");
-    unit_filters.Add("Old Overlay");
-    unit_filters.Add("Tech");
+    unit_filters.Add("Construction Sprite");
+    unit_filters.Add("Building Connect Flag");
+    unit_filters.Add("Building Facet");
+    unit_filters.Add("Build and Go Away");
+    unit_filters.Add("On Build Make Obj");
+    unit_filters.Add("On Build Make Tile");
+    unit_filters.Add("On Build Make Overlay");
+    unit_filters.Add("On Build Make Tech");
     unit_filters.Add("Construction Sound");
     if (GenieVersion >= genie::GV_AoKE3)
     {
         unit_filters.Add("Can Burn");
-        unit_filters.Add("Annexes");
-        unit_filters.Add("Transform Unit");
-        unit_filters.Add("Transform Sound");
-        unit_filters.Add("Garrison Type");
+        unit_filters.Add("Linked IDs");
+        unit_filters.Add("Open Close ID");
+        unit_filters.Add("Open Close Sound");
+        unit_filters.Add("Garrison Units");
         unit_filters.Add("Garrison Heal Rate");
         unit_filters.Add("Garrison Repair Rate");
-        unit_filters.Add("Pile Unit");
-        unit_filters.Add("Looting Table");
+        unit_filters.Add("Salvage ID");
+        unit_filters.Add("Pillage Attr");
         if (GenieVersion >= genie::GV_AoKA)
         {
-            unit_filters.Add("Head Unit");
+            unit_filters.Add("Construction ID");
             if (GenieVersion >= genie::GV_TC)
             {
-                unit_filters.Add("Snow Graphic");
+                unit_filters.Add("Snow Sprite");
                 if (isAoE2DE)
                 {
-                    unit_filters.Add("Foundation Destruction Graphic");
-                    unit_filters.Add("Foundation Rubble Graphic");
-                    unit_filters.Add("Researching Graphic");
-                    unit_filters.Add("Research Completed Graphic");
+                    unit_filters.Add("Foundation Destruction Sprite");
+                    unit_filters.Add("Foundation Rubble Sprite");
+                    unit_filters.Add("Researching Sprite");
+                    unit_filters.Add("Research Completed Sprite");
                     unit_filters.Add("Transform Wave Works Sound");
                     unit_filters.Add("Construction Wave Works Sound");
                 }
@@ -2748,26 +2748,26 @@ void AGE_Frame::FillListsBasedOnGameVersion()
 
     research_filters.Clear();
     research_filters.Add("*Choose*");
-    research_filters.Add("Lang File Name");
-    research_filters.Add("Internal Name");
-    research_filters.Add("Required Techs");
-    research_filters.Add("Min. Req. Techs");
-    research_filters.Add("Research Location");
+    research_filters.Add("String ID");
+    research_filters.Add("Name");
+    research_filters.Add("Pre Reqs");
+    research_filters.Add("Pre Reqs Required");
+    research_filters.Add("Build Obj ID");
     research_filters.Add("Research Time");
     research_filters.Add("Effect");
-    research_filters.Add("Type");
+    research_filters.Add("Track");
     research_filters.Add("Icon");
-    research_filters.Add("Button");
-    research_filters.Add("Lang Help");
-    research_filters.Add("Lang Tech Tree");
-    research_filters.Add("Hotkey");
-    research_filters.Add("Cost Types");
-    research_filters.Add("Cost Amounts");
-    research_filters.Add("Cost Uses");
+    research_filters.Add("Button Location");
+    research_filters.Add("Help String ID");
+    research_filters.Add("Help Page ID");
+    research_filters.Add("Hotkey ID");
+    research_filters.Add("Attributes");
+    research_filters.Add("Attribute Costs");
+    research_filters.Add("Attributes Used");
     if (GenieVersion >= genie::GV_AoK)
     {
-        research_filters.Add("Civilization");
-        research_filters.Add("Full Tech Mode");
+        research_filters.Add("Pre Req Civ");
+        research_filters.Add("Ignore Full Tech Flag");
         if (GenieVersion >= genie::GV_SWGB)
         {
             research_filters.Add("Internal Name 2");
@@ -2781,26 +2781,26 @@ void AGE_Frame::FillListsBasedOnGameVersion()
 
     terrain_filters.Clear();
     terrain_filters.Add("*Choose*");
-    terrain_filters.Add("Internal Name");
-    terrain_filters.Add("Sprite Name");
-    terrain_filters.Add("Sprite");
-    terrain_filters.Add("Enabled");
+    terrain_filters.Add("Name");
+    terrain_filters.Add("Pict Name");
+    terrain_filters.Add("Resource ID");
+    terrain_filters.Add("Loaded");
     terrain_filters.Add("Random");
     terrain_filters.Add("Shape Pointer");
     terrain_filters.Add("Sound");
-    terrain_filters.Add("Colors");
-    terrain_filters.Add("Cliff Colors");
+    terrain_filters.Add("Map Colors");
+    terrain_filters.Add("Map Cliff Colors");
     terrain_filters.Add("Passable Terrain");
     terrain_filters.Add("Impassable Terrain");
-    terrain_filters.Add("Frame Count");
-    terrain_filters.Add("Angle Count");
+    terrain_filters.Add("Tile Count");
+    terrain_filters.Add("Tile Animations");
     terrain_filters.Add("Terrain to Draw");
-    terrain_filters.Add("Terrain Dimensions");
-    terrain_filters.Add("Terrain Units Used");
+    terrain_filters.Add("Rows / Cols");
+    terrain_filters.Add("Num Obj Type");
     if (GenieVersion >= genie::GV_AoKB || isAoE1DE)
     {
-        terrain_filters.Add("Blend Priority");
-        terrain_filters.Add("Blend Type");
+        terrain_filters.Add("Draw Level");
+        terrain_filters.Add("Draw Class");
     }
     if (isAoE2DE || isAoE1DE)
     {
@@ -2822,33 +2822,33 @@ void AGE_Frame::FillListsBasedOnGameVersion()
 
     graphic_filters.Clear();
     graphic_filters.Add("*Choose*");
-    graphic_filters.Add("Internal Name");
-    graphic_filters.Add("Sprite Name");
-    graphic_filters.Add("Sprite");
-    graphic_filters.Add("Disabler");
-    graphic_filters.Add("Old Color Flag");
-    graphic_filters.Add("Layer");
-    graphic_filters.Add("Player Color Forcer");
-    graphic_filters.Add("Transparent Picking");
-    graphic_filters.Add("Sound");
-    graphic_filters.Add("Coordinates");
-    graphic_filters.Add("Delta Count");
-    graphic_filters.Add("Angle Sounds Used");
-    graphic_filters.Add("Angle Sounds");
-    graphic_filters.Add("Frames per Angle");
-    graphic_filters.Add("Angle Count");
-    graphic_filters.Add("New Speed");
+    graphic_filters.Add("Name");
+    graphic_filters.Add("Pict Name");
+    graphic_filters.Add("Resource ID");
+    graphic_filters.Add("Loaded");
+    graphic_filters.Add("Color Flag");
+    graphic_filters.Add("Draw Level");
+    graphic_filters.Add("Color Table");
+    graphic_filters.Add("Transparent Picking Flag");
+    graphic_filters.Add("Main Sound");
+    graphic_filters.Add("Box");
+    graphic_filters.Add("Draw List Num");
+    graphic_filters.Add("Micro Man Sound");
+    graphic_filters.Add("Sound List");
+    graphic_filters.Add("Frame Num");
+    graphic_filters.Add("Facet Num");
+    graphic_filters.Add("Base Speed");
     graphic_filters.Add("Frame Duration");
-    graphic_filters.Add("Replay Delay");
-    graphic_filters.Add("Sequence Type");
-    graphic_filters.Add("Mirroring Mode");
+    graphic_filters.Add("Pause Between Loops");
+    graphic_filters.Add("Flag");
+    graphic_filters.Add("Mirror Flag");
     if (isAoE1DE)
     {
         graphic_filters.Add("First Frame");
     }
     if (GenieVersion >= genie::GV_AoKB)
     {
-        graphic_filters.Add("Old Editor Flag");
+        graphic_filters.Add("Editor Flag");
         if (isAoE2DE)
         {
             graphic_filters.Add("Wave Works Sound");
@@ -2861,13 +2861,13 @@ void AGE_Frame::FillListsBasedOnGameVersion()
 
     soundfile_filters.Clear();
     soundfile_filters.Add("*Choose*");
-    soundfile_filters.Add("Filename");
-    soundfile_filters.Add("DRS");
-    soundfile_filters.Add("Probability");
+    soundfile_filters.Add("Name");
+    soundfile_filters.Add("Resource ID");
+    soundfile_filters.Add("Percent");
     if (GenieVersion >= genie::GV_AoKE3)
     {
-        soundfile_filters.Add("Civilization");
-        soundfile_filters.Add("Icon Set");
+        soundfile_filters.Add("Player ID");
+        soundfile_filters.Add("Culture");
     }
     soundfile_filters.Sort();
     RemoveUnusedFilters();
